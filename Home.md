@@ -38,5 +38,9 @@ Topics:
 
   _Sit down and let me tell you..._
 
+* Design and Implementation
+
+  _Pay a lot of attention to the man behind the curtain_
+
 
 
