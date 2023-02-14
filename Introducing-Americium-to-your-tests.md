@@ -90,7 +90,7 @@ trials.withLimit(1000).supplyTo(x -> {
 });
 ```
 
-What happens? We see test failures, culminating in a final exception:
+What happens? We see a test failure:
 
 ```
 java.lang.AssertionError: 
