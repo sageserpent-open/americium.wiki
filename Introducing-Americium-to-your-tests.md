@@ -98,9 +98,99 @@ Expected: <-46367>
      but: was <46262>
 ```
 
+Clearly there has been arithmetic overflow and thus wraparound when the test case was squared. Let's modify that test a little to peek at what's going on...
 
+```java
+trials.withLimit(1000).supplyTo(x -> {
+    final int xSquared = x * x;
 
+    try {
+        assertThat(xSquared / x, equalTo(x));
+    } catch (Throwable e) {
+        System.out.println(e);
+        throw e;
+    }
+});
+```
 
+Now we see this:
 
+```
+java.lang.AssertionError: 
+Expected: <797772800>
+     but: was <1>
+java.lang.AssertionError: 
+Expected: <637157859>
+     but: was <2>
+java.lang.AssertionError: 
+Expected: <179318108>
+     but: was <-9>
+java.lang.AssertionError: 
+Expected: <83665336>
+     but: was <-23>
+java.lang.AssertionError: 
+Expected: <72142783>
+     but: was <-1>
+java.lang.AssertionError: 
+Expected: <58037089>
+     but: was <23>
+java.lang.AssertionError: 
+Expected: <9360959>
+     but: was <174>
+java.lang.AssertionError: 
+Expected: <8098142>
+     but: was <5>
+java.lang.AssertionError: 
+Expected: <7867278>
+     but: was <-90>
+java.lang.AssertionError: 
+Expected: <7611507>
+     but: was <29>
+java.lang.AssertionError: 
+Expected: <1873786>
+     but: was <1113>
+java.lang.AssertionError: 
+Expected: <1002214>
+     but: was <-588>
+java.lang.AssertionError: 
+Expected: <890081>
+     but: was <2213>
+java.lang.AssertionError: 
+Expected: <480682>
+     but: was <-1816>
+java.lang.AssertionError: 
+Expected: <252673>
+     but: was <-2298>
+java.lang.AssertionError: 
+Expected: <-142617>
+     but: was <7959>
+java.lang.AssertionError: 
+Expected: <99081>
+     but: was <12384>
+java.lang.AssertionError: 
+Expected: <-49681>
+     but: was <36769>
+java.lang.AssertionError: 
+Expected: <-48964>
+     but: was <38752>
+java.lang.AssertionError: 
+Expected: <-46976>
+     but: was <44452>
+java.lang.AssertionError: 
+Expected: <46686>
+     but: was <-45310>
+java.lang.AssertionError: 
+Expected: <-46367>
+     but: was <46262>
+```
 
+Americium notices the very first failing trial, where a whopping 797772800 was squared, then goes into _shrinkage_ mode, where it tries to maximise the shrinkage of the test case that causes the test to fail, resulting in the test case of -46367 that we saw earlier. While it is shrinking, it intercepts the exceptions thrown by the test and keeps going; once it has settled on a final failing test case, it propagates the exception out of the call to `.supplyTo`, so by default, you will see the _maximally shrunk_ test case.
+
+The reason for using phrase 'maximally shrunk' and not just plain 'minimised' is that there is no guarantee that the test case is truly a minimum - there may be values that are even more shrunk, nor have we have discussed what we would mean by minimum yet - in this case the values **ascended** as shrinkage increased, because they were negative to start with.
+
+Doing some trial and error manual testing yields the best shrinkage of -46341. If we increase the limit in the test above from 1000 to 1500, we will find that Americium roots out the best value of -46341, but even so, that first maximally shrunk case of -46367 wasn't bad. In fact, Americium can shrink down to -47445 if run with a miserly limit of 10 trials.
+
+The moral of the story is, if you want to get good shrinkage of your failing test case, give Americium a high enough limit - experiment with it.
+
+The eagle-eyed will observe that more test cases can be supplied to the test than the limit if a failure is observed. We'll get to that in the section about shrinkage, but for now, the rule is simply that as long as the trials all succeed, Americium will not supply more test cases than the limit.
 
