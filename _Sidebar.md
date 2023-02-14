@@ -34,6 +34,10 @@ Topics:
 
   _Oh, that bunch?_
 
+* [[Arrived from Scalacheck?]]
+
+ _Welcome to Americium - here are some tips on how to blend in with the locals_
+
 * [[How did this come about?]]
 
   _Sit down and let me tell you..._
@@ -41,3 +45,4 @@ Topics:
 * [[Design and Implementation]]
 
   _Yes, do pay attention to the man behind the curtain_
+
