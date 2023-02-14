@@ -8,7 +8,7 @@ Topics:
 
 * [[Multi-parameter tests]]
 
- _Supplying independently varying test cases to a trial_
+  _Supplying independently varying test cases to a trial_
 
 * [[Variations in making a trials instance]]
 
