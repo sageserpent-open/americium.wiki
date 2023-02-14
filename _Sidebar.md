@@ -6,6 +6,10 @@ Topics:
   
   _Building up `Trials`, supplying test cases to tests, feeding several parameters to a test execution_
 
+* [[Building up test cases]]
+
+  _Mapping, filtering and flat-mapping_
+
 * [[Reproducing a failing test case quickly]]
 
   _Recipes and recipe hashes_
