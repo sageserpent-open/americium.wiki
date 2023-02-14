@@ -8,7 +8,7 @@ Topics:
 
 * [[Building up test cases]]
 
-  _Mapping, filtering and flat-mapping_
+  _Collections, mapping, filtering and flat-mapping_
 
 * [[Reproducing a failing test case quickly]]
 
