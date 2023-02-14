@@ -6,6 +6,10 @@ Topics:
   
   _Trials, supplying test cases to tests, shrinkage in action_
 
+* [[Multi-parameter tests]]
+
+ _Supplying independently varying test cases to a trial_
+
 * [[Variations in making a trials instance]]
 
   _Choices, alternation, special cases_
