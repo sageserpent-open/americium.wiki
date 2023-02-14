@@ -6,6 +6,10 @@ Topics:
   
   _Building up `Trials`, supplying test cases to tests, shrinkage in action_
 
+* [[Variations in making a trials instance]]
+
+  _Choices, alternation, special cases_
+
 * [[Building up test cases]]
 
   _Collections, mapping, filtering and flat-mapping_
