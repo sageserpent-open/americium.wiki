@@ -26,18 +26,18 @@ Topics:
 
   _Resistance is useless_
 
-* Techniques
+* [[Techniques]]
 
   _Impress your friends with sleights of hand_
 
-* The competition
+* [[The competition]]
 
   _Oh, that bunch?_
 
-* How did this come about?
+* [[How did this come about?]]
 
   _Sit down and let me tell you..._
 
-* Design and Implementation
+* [[Design and Implementation]]
 
   _Yes, do pay attention to the man behind the curtain_
