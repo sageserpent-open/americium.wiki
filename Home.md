@@ -16,7 +16,7 @@ Topics:
 
 * Configuration buttons, dials and levers
 
-  _Because you want to do it_
+  _Seeding, complexity, controlling shrinking_
 
 * Awkward tests
 
@@ -40,7 +40,7 @@ Topics:
 
 * Design and Implementation
 
-  _Pay a lot of attention to the man behind the curtain_
+  _Yes, do pay attention to the man behind the curtain_
 
 
 
