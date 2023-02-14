@@ -81,8 +81,6 @@ import static org.hamcrest.MatcherAssert.assertThat;
 
 final Trials<Integer> trials = Trials.api().integers();
 
-final Trials<Integer> trials = Trials.api().integers();
-
 trials.withLimit(1000).supplyTo(x -> {
     final int xSquared = x * x;
 
