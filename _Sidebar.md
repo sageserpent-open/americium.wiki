@@ -4,7 +4,7 @@ Topics:
 
 * [[Introducing Americium to your tests]]
   
-  _Building up `Trials`, supplying test cases to tests, shrinkage in action_
+  _Trials, supplying test cases to tests, shrinkage in action_
 
 * [[Variations in making a trials instance]]
 
