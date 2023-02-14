@@ -2,11 +2,11 @@ Start here: [Project README](https://github.com/sageserpent-open/americium)
 
 Topics: 
 
-* Introducing Americium to your tests
+* [[Introducing Americium to your tests]]
   
   _Building up `Trials`, supplying test cases to tests, feeding several parameters to a test execution_
 
-* Reproducing a failing test case quickly
+* [[Reproducing a failing test case quickly]]
 
   _Recipes and recipe hashes_
 
