@@ -81,19 +81,23 @@ import static org.hamcrest.MatcherAssert.assertThat;
 
 final Trials<Integer> trials = Trials.api().integers();
 
+final Trials<Integer> trials = Trials.api().integers();
+
 trials.withLimit(1000).supplyTo(x -> {
     final int xSquared = x * x;
 
-    try {
-        assertThat(xSquared / x, equalTo(x));
-    } catch (Throwable e) {
-        System.out.println(e);
-        throw e;
-    }
+    assertThat(xSquared / x, equalTo(x));
 });
 ```
 
-What happens? We see test failures, culminating in ....
+What happens? We see test failures, culminating in a final exception:
+
+```
+java.lang.AssertionError: 
+Expected: <-46367>
+     but: was <46262>
+```
+
 
 
 
