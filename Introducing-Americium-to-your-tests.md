@@ -46,7 +46,7 @@ final Trials<Integer> trials = Trials.api().integers();
 trials.withLimit(20).supplyTo(System.out::println);
 ```
 
-That overload of `.integers` uses a default range spanning the entire domain of integer values; the combination will churn out:
+That overload of `.integers` uses a default range spanning the entire domain of integer values, so this combination will churn out:
 
 ```
 797772800
@@ -72,4 +72,31 @@ That overload of `.integers` uses a default range spanning the entire domain of 
 ```
 
 There are a lot of integers, they will not repeat, so we need the limit to tell Americium that we're happy that it has tested enough or else it would have to slog through all 2^32 values. In fact, we cannot avoid the limit - the `.supplyTo` method belongs to another generic interface `SupplyToSyntax<Case>`, and we get that via the bridging call to `.withLimit`, so we're sure some limit is enforced.
+
+Let's make the test more exciting:
+
+```java
+import static org.hamcrest.CoreMatchers.equalTo;
+import static org.hamcrest.MatcherAssert.assertThat;
+
+final Trials<Integer> trials = Trials.api().integers();
+
+trials.withLimit(1000).supplyTo(x -> {
+    final int xSquared = x * x;
+
+    try {
+        assertThat(xSquared / x, equalTo(x));
+    } catch (Throwable e) {
+        System.out.println(e);
+        throw e;
+    }
+});
+```
+
+What happens? We see test failures, culminating in ....
+
+
+
+
+
 
