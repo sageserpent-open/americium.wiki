@@ -10,19 +10,19 @@ Topics:
 
   _Recipes and recipe hashes_
 
-* All about shrinkage
+* [[All about shrinkage]]
 
   _What it means and how it is achieved_
 
-* Configuration buttons, dials and levers
+* [[Configuration buttons, dials and levers]]
 
   _Seeding, complexity, controlling shrinking_
 
-* Awkward tests
+* [[Awkward tests]]
 
   _Sometimes the test doesn't even want to run itself_
 
-* JUnit5 Integration
+* [[JUnit5 Integration]]
 
   _Resistance is useless_
 
