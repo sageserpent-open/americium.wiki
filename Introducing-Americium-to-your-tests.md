@@ -1,4 +1,4 @@
-# _Building up Trials, supplying test cases to tests, feeding several parameters to a test execution_
+# _Building up Trials, supplying test cases to tests, shrinkage in action_
 
 Americium's API is built around the `Trials<Case>` generic interface. A trials instance supplies test case data fed to a test that takes a single test case as a parameter; the test repeatedly carries out a _trial_ of whatever it tests using varying test cases.
 
