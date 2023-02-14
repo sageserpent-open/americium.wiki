@@ -1,3 +1,2 @@
-# Mapping, filtering and flat-mapping
-
+# _Collections, mapping, filtering and flat-mapping_
 Placeholder
