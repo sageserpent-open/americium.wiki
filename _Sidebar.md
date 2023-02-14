@@ -4,7 +4,7 @@ Topics:
 
 * [[Introducing Americium to your tests]]
   
-  _Building up `Trials`, supplying test cases to tests, feeding several parameters to a test execution_
+  _Building up `Trials`, supplying test cases to tests, shrinkage in action_
 
 * [[Building up test cases]]
 
