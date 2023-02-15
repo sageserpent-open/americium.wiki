@@ -12,7 +12,7 @@ Topics:
 
 * [[Building up test cases]]
 
-  _Collections, mapping, filtering and flat-mapping_
+  _Collections, mapping, filtering, flat-mapping and recursion_
 
 * [[Multi-parameter tests]]
 
