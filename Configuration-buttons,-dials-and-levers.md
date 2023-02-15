@@ -1,3 +1,3 @@
-# _Seeding, complexity, controlling shrinking_
+# _Case limit strategies, seeding, complexity, controlling shrinking_
 
 Placeholder
