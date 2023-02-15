@@ -149,6 +149,8 @@ Observe that odd numbers occur roughly twice as often as even numbers:
 31
 ``` 
 
+Those pesky eagle-eyed readers will note that 19 is duplicated in the output! This is subtle, it comes down to Americium not actually enforcing uniqueness of _test cases_ for reasons that will become clear in the next topic - rather it enforces uniqueness in the manner in which a test case was internally derived. That uniqueness actually holds because the weighting is implemented as if the weighted alternatives were duplicated in proportion to their weights - this means that the implementation picks doesn't try to unfairly 'cycle' weighted alternatives to make up the frequency, instead it picks fairly (and randomly) between all of the duplicates.
+
 There is a `TrialsApi.chooseWithWeights` to complement `TrialsApi.alternateWithWeights`, try it out.
 
 The generation of the even and odd numbers can be simplified and made more powerful - on to the next section...
