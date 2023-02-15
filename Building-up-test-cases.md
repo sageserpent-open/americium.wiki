@@ -130,6 +130,14 @@ Yielding:
 **
 ```
 
+While we're discussing mapping, now we can appreciate why Americium doesn't check for uniqueness of the actual test cases:
+
+```java
+api().integers(1, 10000).map(x -> x < 9999 ? 1 : x).withLimit(10).supplyTo(System.out::println)
+```
+
+If Americium was to simply discard duplicated test cases without considering how they were built up, it would likely give up before ever encountering the magic 10000 test case. That doesn't mean to say it *will* find it for a small limit, but we need to give it a chance. It doesn't understand that we have thinned the output domain drastically with our dubious mapping, so we can't expect it to take this into account. This approach also means that we can produce test cases that don't have a rigorous notion of equality or comparison too.
+
 ## Filtering
 
 When we made trials for even and odd numbers above, we used a synthetic approach - the mapping forces the trials to generate the right kind of numbers by construction. We can also use a more brute-force approach and throw away test cases that don't suit:
