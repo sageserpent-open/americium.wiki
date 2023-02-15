@@ -129,3 +129,47 @@ Yielding:
 **
 ```
 
+## Flat-mapping
+
+Let's lists of strings where there must be at least 1 string item and at most 10:
+
+```java
+final Trials<ImmutableList<String>> stringLists = api()
+        .integers(1, 10)
+        .flatMap(api().strings()::immutableListsOfSize); // Shorthand for 
+
+stringLists.withLimit(10).supplyTo(System.out::println);
+```
+See how we take the output from one trials, the `api.integers(1, 10` and use it as a length constraint on the specification of another trials instance that yields lists (we do this pithily via a method reference, `api().strings()::immutableListsOfSize` that implicitly takes the length - we could also have written `length -> api().strings().immutableListsOfSize(length)`).
+
+We can go crazy and nest flat-maps:
+
+```java
+final Trials<ImmutableList<String>> filenameLists = api()
+        .integers(1, 10)
+        .flatMap(api()
+                         .choose("FilenameOne",
+                                 "FilenameTwo",
+                                 "FilenameThree")
+                         .flatMap(stem -> api()
+                                 .choose("Huey",
+                                         "Duey",
+                                         "Louie")
+                                 .map(suffix -> stem + "." +
+                                                suffix))::immutableListsOfSize);
+
+filenameLists.withLimit(5).supplyTo(System.out::println);
+```
+
+We get this:
+
+```
+[FilenameOne.Duey, FilenameTwo.Louie, FilenameThree.Duey, FilenameTwo.Huey, FilenameOne.Huey, FilenameTwo.Duey, FilenameThree.Huey]
+[FilenameTwo.Huey, FilenameOne.Duey, FilenameTwo.Huey, FilenameTwo.Huey, FilenameTwo.Duey, FilenameThree.Duey, FilenameOne.Huey, FilenameTwo.Huey]
+[FilenameThree.Louie, FilenameThree.Louie, FilenameTwo.Duey, FilenameThree.Louie, FilenameOne.Duey, FilenameTwo.Huey]
+[FilenameOne.Huey, FilenameOne.Duey, FilenameOne.Huey, FilenameThree.Duey]
+[FilenameThree.Duey, FilenameThree.Huey, FilenameTwo.Louie, FilenameOne.Huey, FilenameThree.Louie, FilenameOne.Duey]
+```
+
+The idea is to make a processing chain of trials, where the output from the preceding trials can be used to control or contribute to the succeeding trials; the end result is a trials of the same type as the last, most nested trials instance in the flat-map sequence. Typically, the last entry in the chain only needs a call to `.map` to make the final trials instance, but this is not a hard-and-fast rule.
+
