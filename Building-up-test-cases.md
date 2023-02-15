@@ -158,7 +158,7 @@ final Trials<ImmutableList<String>> filenameLists = api()
                                  .map(suffix -> stem + "." +
                                                 suffix))::immutableListsOfSize);
 
-filenameLists.withLimit(5).supplyTo(System.out::println);
+filenameLists.withLimit(3).supplyTo(System.out::println);
 ```
 
 We get this:
@@ -167,8 +167,6 @@ We get this:
 [FilenameOne.Duey, FilenameTwo.Louie, FilenameThree.Duey, FilenameTwo.Huey, FilenameOne.Huey, FilenameTwo.Duey, FilenameThree.Huey]
 [FilenameTwo.Huey, FilenameOne.Duey, FilenameTwo.Huey, FilenameTwo.Huey, FilenameTwo.Duey, FilenameThree.Duey, FilenameOne.Huey, FilenameTwo.Huey]
 [FilenameThree.Louie, FilenameThree.Louie, FilenameTwo.Duey, FilenameThree.Louie, FilenameOne.Duey, FilenameTwo.Huey]
-[FilenameOne.Huey, FilenameOne.Duey, FilenameOne.Huey, FilenameThree.Duey]
-[FilenameThree.Duey, FilenameThree.Huey, FilenameTwo.Louie, FilenameOne.Huey, FilenameThree.Louie, FilenameOne.Duey]
 ```
 
 The idea is to make a processing chain of trials, where the output from the preceding trials can be used to control or contribute to the succeeding trials; the end result is a trials of the same type as the last, most nested trials instance in the flat-map sequence.
@@ -176,4 +174,84 @@ The idea is to make a processing chain of trials, where the output from the prec
 Look carefully and see that the size parameter from the outer flat-mapping is used to control the trials made by `.immutableListsOfSize`, whereas the stem parameter from the inner flat-mapping contributes directly to the synthesis of a string inside a mapping.
 
 Typically, the last entry in the chain only needs a call to `.map` to make the final trials instance, but this is not a hard-and-fast rule.
+
+## Recursion
+
+Putting these ideas together, let's build up a trials that supplies string expression test cases for a calculator:
+
+```java
+class Module {
+    public static Trials<String> calculation() {
+        final Trials<String> constants =
+                api().integers(1, 100).map(x -> x.toString());
+
+        final Trials<String> unaryOperatorExpression =
+                calculation().map(expression -> String.format("-(%s)",
+                                                             expression));
+
+        final Trials<String> binaryOperatorExpression =
+                calculation().flatMap(lhs -> api()
+                        .choose("+", "-", "*", "/")
+                        .flatMap(operator -> calculation().map(rhs -> String.format(
+                                "(%s) %s (%s)",
+                                lhs,
+                                operator,
+                                rhs))));
+
+        return api().alternate(constants,
+                               unaryOperatorExpression,
+                               binaryOperatorExpression);
+    }
+}
+
+Module.calculation().withLimit(10).supplyTo(System.out::println);
+```
+
+This all seems straightforward enough - but it doesn't work, because of infinite recursion. Oops.
+
+We can remedy this by introducing delayed evaluation:
+
+```java
+class Module {
+    public static Trials<String> calculation() {
+        final Trials<String> constants =
+                api().integers(1, 100).map(x -> x.toString());
+
+        final Trials<String> unaryOperatorExpression =
+                api().delay(() -> calculation().map(expression -> String.format(
+                        "-(%s)",
+                        expression)));
+
+        final Trials<String> binaryOperatorExpression =
+                api().delay(() -> calculation().flatMap(lhs -> api()
+                        .choose("+", "-", "*", "/")
+                        .flatMap(operator -> calculation().map(rhs -> String.format(
+                                "(%s) %s (%s)",
+                                lhs,
+                                operator,
+                                rhs)))));
+
+        return api().alternate(constants,
+                               unaryOperatorExpression,
+                               binaryOperatorExpression);
+    }
+}
+```
+
+Now it works - delaying the recursive calls with `TrialsApi.delay` prevents direct infinite recursion; instead the recursion is done on demand as Americium unfolds the various alternatives. Note that only the leading recursive calls need to be delayed - those within a flat-map are already implicitly delayed by virtue of being within a lambda expression.
+
+The result is a bit rough around the edges, but can be improved - try experimenting with passing context down the calls to `Module.calculation`:
+
+```
+49
+(-(-(14))) * (-(-((89) + (-(61)))))
+-(-(-(-(85))))
+-(7)
+71
+-((-(((-(-(67))) / (20)) * (-(-(-(-(-(41)))))))) / (-((-((49) * ((-(77)) / ((-(-((45) / (56)))) - ((22) - ((78) / (23))))))) / (-((-(-(-(-(-(49)))))) * (94))))))
+9
+(49) + (((57) / (64)) - (31))
+-(22)
+50
+```
 
