@@ -151,4 +151,6 @@ Observe that odd numbers occur roughly twice as often as even numbers:
 
 There is a `TrialsApi.chooseWithWeights` to complement `TrialsApi.alternateWithWeights`, try it out.
 
+The generation of the even and odd numbers can be simplified and made more powerful - on to the next section...
+
 
