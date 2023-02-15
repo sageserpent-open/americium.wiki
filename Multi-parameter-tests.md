@@ -31,7 +31,7 @@ lists
         .withLimit(10)
         .supplyTo((leftHandList, additionalLongToSearchFor,
                    rightHandList) -> {
-            final PoorQualitySetMembershipPredicate<Long> systemUnderTest =
+            final Predicate<Long> systemUnderTest =
                     new PoorQualitySetMembershipPredicate(ImmutableList
                                                                   .builder()
                                                                   .addAll(leftHandList)
