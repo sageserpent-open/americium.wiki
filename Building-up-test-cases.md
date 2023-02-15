@@ -136,11 +136,11 @@ Let's lists of strings where there must be at least 1 string item and at most 10
 ```java
 final Trials<ImmutableList<String>> stringLists = api()
         .integers(1, 10)
-        .flatMap(api().strings()::immutableListsOfSize); // Shorthand for 
+        .flatMap(api().strings()::immutableListsOfSize); 
 
 stringLists.withLimit(10).supplyTo(System.out::println);
 ```
-See how we take the output from one trials, the `api.integers(1, 10` and use it as a length constraint on the specification of another trials instance that yields lists (we do this pithily via a method reference, `api().strings()::immutableListsOfSize` that implicitly takes the length - we could also have written `length -> api().strings().immutableListsOfSize(length)`).
+See how we take the output from one trials, the `api.integers(1, 10` and use it as a length constraint on the specification of another trials instance that yields lists. We do this pithily via a method reference, `api().strings()::immutableListsOfSize` that implicitly takes the length - we could also have written `length -> api().strings().immutableListsOfSize(length)`.
 
 We can go crazy and nest flat-maps:
 
