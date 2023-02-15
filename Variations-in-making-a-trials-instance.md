@@ -88,6 +88,67 @@ This yields:
 
 See how the important numbers from 1 to 10 were all covered, but we had some general ones thrown in.
 
+Finally, alternation is handy when we want to mix in some special case value, often a sentinel value into the trials? This is like alternating between some trials and a choice of one value, but there is shorthand for this that is better:
 
-Suppose we want to mix up different approaches to manufacturing test cases? We might want to feed some random strings into our test, but throw in some special case that absolutely has to be tested.
+```java
+final Trials<Integer> anyOldNumberOfBytes = api().integers();
+
+final Trials<Integer> noBytesSentinel = api().only(-1);
+
+final Trials<Integer> trials =
+        api().alternate(anyOldNumberOfBytes, noBytesSentinel);
+
+trials.withLimit(10).supplyTo(System.out::println);
+```
+
+This prints:
+
+```
+-1
+-1057358237
+2128104420
+637157859
+1272878179
+445778542
+633033882
+1885261282
+273004927
+-1367005977
+```
+
+Now we can ask `TrialsApi` to yield arbitrary values via its convenience methods, specify our own choice of values, alternative between different ways of producing the same kind of test case and throw in a special case too.
+
+One last thing - we can weight both choices and alternation, let's see this with alternation:
+
+```java
+final Trials<Integer> evens = api().choose(Stream.iterate(0, x -> 2 + x).limit(20).collect(
+        Collectors.toList()));
+
+final Trials<Integer> odds = api().choose(Stream.iterate(1, x -> 2 + x).limit(20).collect(
+        Collectors.toList()));
+
+final Trials<Integer> trials =
+        api().alternateWithWeights(Map.entry(1, evens), Map.entry(2, odds));
+
+
+trials.withLimit(10).supplyTo(System.out::println);
+```
+
+Observe that odds occur roughly twice as often:
+
+```
+12
+17
+19
+3
+24
+3
+19
+20
+5
+31
+``` 
+
+There is a `TrialsApi.chooseWithWeights` to complement `TrialsApi.alternateWithWeights`, try it out.
+
 
