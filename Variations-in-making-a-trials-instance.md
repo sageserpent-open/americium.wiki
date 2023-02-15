@@ -29,7 +29,7 @@ Note how there are only four enumeration values in `SSLEngineResult.Status`, so 
 
 There are overloads of `TrialsApi.choose` that take each choice as a separate argument, or as an array (this was used above) or as an `Iterable`.
 
-So if we want to test a system with small primes as inputs and can't be bothered to Google for the Sieve of Eratosthenes, we simply set out our primes explicitly:
+So if we want to test a system with small primes as inputs and can't be bothered to Google for the Sieve of Erastosthenes, we simply set out our primes explicitly:
 
 ```java
 Trials
