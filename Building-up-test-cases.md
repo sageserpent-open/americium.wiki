@@ -2,12 +2,13 @@
 
 It's great to be able to call on `TrialsApi` to provide canned trials of integers, longs, doubles, strings and Booleans; even better that we can supply our own choices of test cases to draw on, and mix between them as well as throwing in a special case. However, tests frequently require much more complex test cases that might be a fully configured system under test, perhaps interacting with some complex query or plan of interactions. If so, how do we make such a complex test cases?
 
-We have four possibilities:
+We have five possibilities:
 
 1. Make a trials of collections out of one (or several) trials of a base element type.
 2. Transform from a trials of one type to a trials of another - mapping.
-3. Combine the test cases of several trials together to make a trials of a type assembled from the individual cases - flat-mapping.
-4. Filtering out test cases we don't want.
+3. Filtering out test cases we don't want.
+4. Combine the test cases of several trials together to make a trials of a type assembled from the individual cases - flat-mapping.
+5. Putting it the previous techniques together in a recursive definition of a trials.
 
 ## Collections
 
@@ -128,6 +129,20 @@ Yielding:
 *
 **
 ```
+
+## Filtering
+
+When we made trials for even and odd numbers above, we used a synthetic approach - the mapping forces the trials to generate the right kind of numbers by construction. We can also use a more brute-force approach and throw away test cases that don't suit:
+
+```java
+final Trials<Integer> numbers = api().integers(0, 39);
+
+final Trials<Integer> evens = numbers.filter(x -> 0 == x % 2);
+
+final Trials<Integer> odds = numbers.filter(x -> 1 == x % 2);
+```
+
+Be careful with this approach - as long as most cases pass the filter, all will be well, but if the filter works by throwing the vast majority of test cases away in search of a small number of golden ones, this is likely to exhaust Americium and you won't see many trials being executed. Prefer the synthetic approach in those cases!
 
 ## Flat-mapping
 
