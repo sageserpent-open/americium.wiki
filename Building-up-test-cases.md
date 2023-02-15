@@ -140,7 +140,7 @@ final Trials<ImmutableList<String>> stringLists = api()
 
 stringLists.withLimit(10).supplyTo(System.out::println);
 ```
-See how we take the output from one trials, the `api.integers(1, 10` and use it as a length constraint on the specification of another trials instance that yields lists. We do this pithily via a method reference, `api().strings()::immutableListsOfSize` that implicitly takes the length - we could also have written `length -> api().strings().immutableListsOfSize(length)`.
+See how we take the output from one trials, the `api.integers(1, 10)` and use it as a length constraint on the specification of another trials instance that yields lists. We do this via a method reference, `api().strings()::immutableListsOfSize` that implicitly takes the length - we could also have written `length -> api().strings().immutableListsOfSize(length)`.
 
 We can go crazy and nest flat-maps:
 
@@ -171,5 +171,9 @@ We get this:
 [FilenameThree.Duey, FilenameThree.Huey, FilenameTwo.Louie, FilenameOne.Huey, FilenameThree.Louie, FilenameOne.Duey]
 ```
 
-The idea is to make a processing chain of trials, where the output from the preceding trials can be used to control or contribute to the succeeding trials; the end result is a trials of the same type as the last, most nested trials instance in the flat-map sequence. Typically, the last entry in the chain only needs a call to `.map` to make the final trials instance, but this is not a hard-and-fast rule.
+The idea is to make a processing chain of trials, where the output from the preceding trials can be used to control or contribute to the succeeding trials; the end result is a trials of the same type as the last, most nested trials instance in the flat-map sequence.
+
+Look carefully and see that the size parameter from the outer flat-mapping is used to control the trials made by `.immutableListsOfSize`, whereas the stem parameter from the inner flat-mapping contributes directly to the synthesis of a string inside a mapping.
+
+Typically, the last entry in the chain only needs a call to `.map` to make the final trials instance, but this is not a hard-and-fast rule.
 
