@@ -81,4 +81,4 @@ class AwesomeSetMembershipPredicate<Element extends Comparable<Element>> impleme
 }
 ```
 
-This passes the test nicely.
+That passes the test nicely.
