@@ -28,7 +28,7 @@ Topics:
 
 * [[Configuration buttons, dials and levers]]
 
-  _Seeding, complexity, controlling shrinking - and case limit strategies_
+  _Case limit strategies, seeding, complexity, controlling shrinking_
 
 * [[Awkward tests]]
 
