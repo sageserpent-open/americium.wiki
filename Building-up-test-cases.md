@@ -9,6 +9,8 @@ We have four possibilities:
 3. Combine the test cases of several trials together to make a trials of a type assembled from the individual cases - flat-mapping.
 4. Filtering out test cases we don't want.
 
+## Collections
+
 Let's test reducing a stream of integers by summation - surely we would expect positive integers to sum to a non-negative value?
 
 ```java
@@ -38,6 +40,34 @@ Case:
 ```
 
 Anyway, we called `Trials.immutableLists` on our `Trials<Integer>` and got a `Trials<ImmutableList<Integer>>`. This yields test cases that are lists of varying size from empty and singleton lists to very large ones indeed that are populated with elements drawn from the original trials instance.
+
+There are other such methods available - `.immutableSets`, `.immutableSortedSets`, `.immutableMaps`, `.immutableSortedMaps` and for the those who require the ultimate in custom collections, `.collections`.
+
+There is also a nice method `TrialsApi.immutableLists`:
+
+```java
+final Trials<ImmutableList<Integer>> lists = api().immutableLists(List.of(
+        api().choose(0, 1, 2),
+        api().choose(-1, -2),
+        api().only(99)));
+
+lists.withLimit(10).supplyTo(System.out::println);
+```
+
+You'll get the idea:
+
+```
+[0, -1, 99]
+[1, -1, 99]
+[2, -1, 99]
+[1, -2, 99]
+[0, -2, 99]
+[2, -2, 99]
+```
+
+Observe how Americium works its way through the Cartesian product of the various contributions from the underlying trials. Again, there is a `TrialsApi.collections` for those who need customised collections.
+
+## Mapping
 
 Let's revisit the example from the previous topic:
 
