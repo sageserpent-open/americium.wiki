@@ -50,14 +50,10 @@ import static com.sageserpent.americium.java.Trials.api;
 
 final Trials<Integer> anyOldIntegers = api().integers();
 
-final Trials<Integer> veryImportantIntegers = api().choose(Stream
-                                                                   .iterate(
-                                                                           1,
-                                                                           x -> 1 +
-                                                                                x)
-                                                                   .limit(10)
-                                                                   .collect(
-                                                                           Collectors.toList()));
+final Trials<Integer> veryImportantIntegers = api().choose(
+        Stream.iterate(1, x -> 1 + x)
+              .limit(10)
+              .collect(Collectors.toList()));
 
 final Trials<Integer> trials =
         api().alternate(anyOldIntegers, veryImportantIntegers);
