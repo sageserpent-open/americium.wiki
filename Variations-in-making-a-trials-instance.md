@@ -88,7 +88,7 @@ This yields:
 
 See how the important numbers from 1 to 10 were all covered, but we had some general ones thrown in.
 
-Finally, alternation is handy when we want to mix in some special case value, often a sentinel value into the trials? This is like alternating between some trials and a choice of one value, but there is shorthand for this that is better:
+Finally, alternation is handy when we want to mix in some special case value, often a sentinel value, into the trials. This is like alternating between some trials and a choice of one value, but there is shorthand for this that is better:
 
 ```java
 final Trials<Integer> anyOldNumberOfBytes = api().integers();
