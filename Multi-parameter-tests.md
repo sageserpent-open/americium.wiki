@@ -45,3 +45,36 @@ lists
 
 What we're doing here is to supply our test with a test case that is divided into three independently varying inputs - we have a left hand list of integers, a long value that we expect to find and a right hand list of integers. We surround the value we want to find by the two lists, and as these lists vary, so will the system under test - sometimes one or both of these will be empty, so we cover the cases where we are searching for a leading, trailing or singleton element too.
 
+To supply the three inputs, we take three trials instances and gang them together using the `.and` combinator method - this builds a specialised form of a trials object that has custom overloads of `.supplyTo` for tests that either take the corresponding number of arguments, or a single tuple that has the arguments as components.
+
+Currently up to four elementary trials can be ganged together via `.and`.
+
+What happens when we run the test?
+
+```
+java.lang.AssertionError: 
+Expected: is <true>
+     but: was <false>
+Case:
+[[1],0,[]]
+```
+
+Ah yes - we didn't sort the contents of the array `PoorQualitySetMembershipPredicate.elements` in the constructor, so the subsequent binary search will only work if the elements are already sorted. Fixing it reveals:
+
+```java
+class AwesomeSetMembershipPredicate<Element extends Comparable<Element>> {
+    private final Comparable[] elements;
+
+    public AwesomeSetMembershipPredicate(Collection<Element> elements) {
+        this.elements = elements.toArray(Comparable[]::new);
+
+        Arrays.sort(this.elements, Comparator.naturalOrder());
+    }
+
+    public boolean contains(Element element) {
+        return 0 <= Arrays.binarySearch(elements, element);
+    }
+}
+```
+
+This passes the test nicely.
