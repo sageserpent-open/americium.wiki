@@ -3,14 +3,15 @@
 Consider this wondrous artefact:
 
 ```java
-class PoorQualitySetMembershipPredicate<Element extends Comparable<Element>> {
+class PoorQualitySetMembershipPredicate<Element extends Comparable<Element>> implements Predicate<Element> {
     private final Comparable[] elements;
 
     public PoorQualitySetMembershipPredicate(Collection<Element> elements) {
         this.elements = elements.toArray(Comparable[]::new);
     }
 
-    public boolean contains(Element element) {
+    @Override
+    public boolean test(Element element) {
         return 0 <= Arrays.binarySearch(elements, element);
     }
 }
@@ -38,7 +39,7 @@ lists
                                                                   .addAll(rightHandList)
                                                                   .build());
 
-            assertThat(systemUnderTest.contains(additionalLongToSearchFor),
+            assertThat(systemUnderTest.test(additionalLongToSearchFor),
                        is(true));
         });
 ```
@@ -64,7 +65,7 @@ Case:
 Ah yes - we didn't sort the contents of the array `PoorQualitySetMembershipPredicate.elements` in the constructor, so the subsequent binary search will only work if the elements are already sorted. Let's fix it:
 
 ```java
-class AwesomeSetMembershipPredicate<Element extends Comparable<Element>> {
+class AwesomeSetMembershipPredicate<Element extends Comparable<Element>> implements Predicate<Element> {
     private final Comparable[] elements;
 
     public AwesomeSetMembershipPredicate(Collection<Element> elements) {
@@ -73,7 +74,8 @@ class AwesomeSetMembershipPredicate<Element extends Comparable<Element>> {
         Arrays.sort(this.elements, Comparator.naturalOrder());
     }
 
-    public boolean contains(Element element) {
+    @Override
+    public boolean test(Element element) {
         return 0 <= Arrays.binarySearch(elements, element);
     }
 }
