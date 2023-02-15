@@ -134,7 +134,7 @@ final Trials<Integer> trials =
 trials.withLimit(10).supplyTo(System.out::println);
 ```
 
-Observe that odds occur roughly twice as often:
+Observe that odd numbers occur roughly twice as often as even numbers:
 
 ```
 12
