@@ -218,7 +218,8 @@ class Tiers<Element extends Comparable<Element>> {
                :
                Optional.empty();
     }
-}```
+}
+```
 
 Would cursory manual testing have found that bug?
 
