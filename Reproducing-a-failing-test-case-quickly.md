@@ -6,45 +6,41 @@ Here's a tricky bit of implementation:
 class Tiers<Element extends Comparable<Element>> {
     final int worstTier;
 
-    final List<Element> ringBuffer;
+    final List<Element> storage;
 
     public Tiers(int worstTier) {
         this.worstTier = worstTier;
-        ringBuffer = new ArrayList<>(worstTier) {
-            private int ringOffset = 0;
-
-            @Override
-            public Element get(int index) {
-                return super.get(size() < worstTier ? index
-                                                    : (ringOffset + index) %
-                                                      worstTier);
-            }
-
+        storage = new ArrayList<>(worstTier) {
             @Override
             public void add(int index, Element element) {
                 if (size() < worstTier) {
                     super.add(index, element);
-                } else {
-                    super.set((ringOffset + index) % worstTier, element);
-                    ringOffset = (1 + ringOffset) % worstTier;
+                } else if (0 < index) {
+                    for (int shiftDestination = 0;
+                         shiftDestination < index - 1; ++shiftDestination) {
+                        super.set(shiftDestination,
+                                  super.get(1 + shiftDestination));
+                    }
+
+                    super.set(index - 1, element);
                 }
             }
         };
     }
 
     void add(Element element) {
-        final int index = Collections.binarySearch(ringBuffer, element);
+        final int index = Collections.binarySearch(storage, element);
 
         if (0 > index) {
-            ringBuffer.add(-(index + 1), element);
+            storage.add(-(index + 1), element);
         } else {
-            ringBuffer.add(index, element);
+            storage.add(index, element);
         }
     }
 
     Optional<Element> at(int tier) {
-        return 0 < tier && tier <= ringBuffer.size()
-               ? Optional.of(ringBuffer.get(tier - 1))
+        return 0 < tier && tier <= storage.size()
+               ? Optional.of(storage.get(storage.size() - tier))
                :
                Optional.empty();
     }
@@ -139,22 +135,21 @@ By now, we won't be surprised to find that it doesn't work:
 ```
 Trial exception with underlying cause:
 java.lang.AssertionError: 
-Expected: <[0]>
-     but: was <[-1]>
+Expected: <[0, -1]>
+     but: was <[-1, 0]>
 Case:
-[[0],[0, -1]]
+[[0, -1],[0, -1]]
 Reproduce via Java property:
-trials.recipeHash=d8d11a95f6c6f5e408a0898868cb289e
+trials.recipeHash=2cd1b5631c21b7572686f3f5d2413a4f
 Reproduce via Java property:
-trials.recipe="[{\"ChoiceOf\":{\"index\":1}},{\"FactoryInputOf\":{\"input\":0}},{\"ChoiceOf\":{\"index\":0}},{\"ChoiceOf\":{\"index\":0}},{\"ChoiceOf\":{\"index\":1}},{\"FactoryInputOf\":{\"input\":-1}},{\"ChoiceOf\":{\"index\":0}}]"
-
+trials.recipe="[{\"ChoiceOf\":{\"index\":1}},{\"FactoryInputOf\":{\"input\":-1}},{\"ChoiceOf\":{\"index\":1}},{\"FactoryInputOf\":{\"input\":0}},{\"ChoiceOf\":{\"index\":0}},{\"ChoiceOf\":{\"index\":0}},{\"ChoiceOf\":{\"index\":0}},{\"ChoiceOf\":{\"index\":0}}]"
 ```
 
 That failing test case look nice and shrunk - so how do we debug this? We really don't want to sit in the debugger ploughing through all the initial test failures (there are plenty of them) as well as all the other trials that succeeded before we start analysing the final maximally shrunk test case's trial - we just want to run a single trial for that maximally shrunk case straightaway and get to debugging _that_.
 
 The exception from Americium (it's a `TrialsFactoring.TrialException`) tells us how - we re-execute or test with a JVM property setting of:
 ```
--D trials.recipeHash=d8d11a95f6c6f5e408a0898868cb289e
+-D trials.recipeHash=2cd1b5631c21b7572686f3f5d2413a4f
 ```
 
 This will force Americium to go directly to the trial we're interested in, and we can get debugging. Of course, this only works if we run the _same test_ as when the recipe hash was generated. Other tests with different trials won't understand the recipe hash and will likely fault.
@@ -168,7 +163,7 @@ The way this works is that Americium records a _recipe_ and its recipe hash in a
 Now, because the reproduction of the trials is driven by the recipe (and hash is simply used as a key to retrieve it), this means that if say we observe a test failure in a CI box, the recipe hash is of no use to us - our local computer will have its own database that knows nothing of that recipe hash. To debug the failure, we turn to the related property, `trials.recipe`, which is escaped JSON that can be passed to a test run as a Java property either from the command line or embedded in a shell script or equivalent. 
 
 ```
--Dtrials.recipe="[{\"ChoiceOf\":{\"index\":1}},{\"FactoryInputOf\":{\"input\":0}},{\"ChoiceOf\":{\"index\":0}},{\"ChoiceOf\":{\"index\":0}},{\"ChoiceOf\":{\"index\":1}},{\"FactoryInputOf\":{\"input\":-1}},{\"ChoiceOf\":{\"index\":0}}]"
+-Dtrials.recipe="[{\"ChoiceOf\":{\"index\":1}},{\"FactoryInputOf\":{\"input\":-1}},{\"ChoiceOf\":{\"index\":1}},{\"FactoryInputOf\":{\"input\":0}},{\"ChoiceOf\":{\"index\":0}},{\"ChoiceOf\":{\"index\":0}},{\"ChoiceOf\":{\"index\":0}},{\"ChoiceOf\":{\"index\":0}}]"
 ```
 
 This approach always works, but recipe hashes are nice and compact if you are working with locally running tests to start with.
