@@ -142,7 +142,7 @@ final Trials<Integer> evens = numbers.filter(x -> 0 == x % 2);
 final Trials<Integer> odds = numbers.filter(x -> 1 == x % 2);
 ```
 
-Be careful with this approach - as long as most cases pass the filter, all will be well, but if the filter works by throwing the vast majority of test cases away in search of a small number of golden ones, this is likely to exhaust Americium and you won't see many trials being executed. Prefer the synthetic approach in those cases!
+Be careful with this approach - as long as most cases pass the filter, all will be well, but if the filter works by sieving through the vast majority of test cases in search of a tiny number of golden nuggets, this is likely to exhaust Americium and you won't see many trials being executed. Prefer the synthetic approach in those cases!
 
 ## Flat-mapping
 
