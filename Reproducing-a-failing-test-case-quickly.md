@@ -161,5 +161,9 @@ This will force Americium to go directly to the trial we're interested in, and w
 
 Once we're done fixing the problem, we remove the property setting and Americium goes back to its usual behaviour of exploring lots of trials. We can keep on repeating the same test case by leaving the property set.
 
-The way this works is that Americium records a _recipe_ and its recipe hash in a database located in a temporary folder somewhere in the filesystem. If we want to specify where to be tidy, we set the JVM property `java.io.tmpdir`. The database name is given by `trials.runDatabase`. These properties are found in `JavaPropertyNames`, but if we don't specify them, defaults will be chosen.
+It is possible to work with several different failing tests at the same time, each with their own recipe hash.
+
+The way this works is that Americium records a _recipe_ and its recipe hash in a database located in a temporary folder somewhere in the filesystem. If we want to specify where, we set the JVM property `java.io.tmpdir`. The database name is given by `trials.runDatabase`. These properties are found in `JavaPropertyNames`, but if we don't specify them, defaults will be chosen.
+
+Now, because the reproduction of the trials is driven by the recipe (and hash is simply used as a key to retrieve it), this means that if say we observe a test failure in a CI box, the recipe hash is of no use to us - our local computer will have its own database that knows nothing of that recipe hash. To debug the failure, we turn to the related property, `trials.recipe`, which is escaped JSON that can be passed to a test run as a Java property either from the command line or embedded in a shell script or equivalent. This approach always works, but recipe hashes are nice and compact.
 
