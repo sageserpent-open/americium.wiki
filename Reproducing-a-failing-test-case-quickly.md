@@ -174,3 +174,51 @@ Now, because the reproduction of the trials is driven by the recipe (and hash is
 
 This approach always works, but recipe hashes are nice and compact if you are working with locally running tests to start with.
 
+Where did we go wrong? Ah yes - sometimes an element just drops immediately off the lowest tier as it is added; our element shifting logic is off-by-one, as well the actual pseudo-insertion when all tiers are filled. The fixed version looks like this:
+
+```java
+class Tiers<Element extends Comparable<Element>> {
+    final int worstTier;
+
+    final List<Element> storage;
+
+    public Tiers(int worstTier) {
+        this.worstTier = worstTier;
+        storage = new ArrayList<>(worstTier) {
+            @Override
+            public void add(int index, Element element) {
+                if (size() < worstTier) {
+                    super.add(index, element);
+                } else if (0 < index) {
+                    for (int shiftDestination = 0;
+                         shiftDestination < index - 1; ++shiftDestination) {
+                        super.set(shiftDestination,
+                                  super.get(1 + shiftDestination));
+                    }
+
+                    super.set(index - 1, element);
+                }
+            }
+        };
+    }
+
+    void add(Element element) {
+        final int index = Collections.binarySearch(storage, element);
+
+        if (0 > index) {
+            storage.add(-(index + 1), element);
+        } else {
+            storage.add(index, element);
+        }
+    }
+
+    Optional<Element> at(int tier) {
+        return 0 < tier && tier <= storage.size()
+               ? Optional.of(storage.get(storage.size() - tier))
+               :
+               Optional.empty();
+    }
+}```
+
+Would cursory manual testing have found that bug?
+
