@@ -150,3 +150,16 @@ trials.recipe="[{\"ChoiceOf\":{\"index\":1}},{\"FactoryInputOf\":{\"input\":0}},
 
 ```
 
+That failing test case look nice and shrunk - so how do we debug this? We really don't want to sit in the debugger ploughing through all the initial test failures (there are plenty of them) as well as all the other trials that succeeded before we start analysing the final maximally shrunk test case's trial - we just want to run a single trial for that maximally shrunk case straightaway and get to debugging _that_.
+
+The exception from Americium (it's a `TrialsFactoring.TrialException`) tells us how - we re-execute or test with a JVM property setting of:
+```
+-D trials.recipeHash=d8d11a95f6c6f5e408a0898868cb289e
+```
+
+This will force Americium to go directly to the trial we're interested in, and we can get debugging. Of course, this only works if we run the _same test_ as when the recipe hash was generated. Other tests with different trials won't understand the recipe hash and will likely fault.
+
+Once we're done fixing the problem, we remove the property setting and Americium goes back to its usual behaviour of exploring lots of trials. We can keep on repeating the same test case by leaving the property set.
+
+The way this works is that Americium records a _recipe_ and its recipe hash in a database located in a temporary folder somewhere in the filesystem. If we want to specify where to be tidy, we set the JVM property `java.io.tmpdir`. The database name is given by `trials.runDatabase`. These properties are found in `JavaPropertyNames`, but if we don't specify them, defaults will be chosen.
+
