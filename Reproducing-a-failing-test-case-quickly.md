@@ -151,7 +151,7 @@ Reproduce via Java property:
 trials.recipe="[{\"ChoiceOf\":{\"index\":1}},{\"FactoryInputOf\":{\"input\":0}},{\"ChoiceOf\":{\"index\":0}},{\"ChoiceOf\":{\"index\":1}},{\"FactoryInputOf\":{\"input\":-1}},{\"ChoiceOf\":{\"index\":0}},{\"ChoiceOf\":{\"index\":0}}]"
 ```
 
-That failing test case look nice and shrunk - so how do we debug this? We really don't want to sit in the debugger ploughing through all the initial test failures (there are plenty of them) as well as all the other trials that succeeded before we start analysing the final maximally shrunk test case's trial - we just want to run a single trial for that maximally shrunk case straightaway and get to debugging _that_.
+That failing test case looks nice and shrunk - so how do we debug this? We really don't want to sit in the debugger ploughing through all the initial test failures (there are plenty of them) as well as all the other trials that succeeded before we start analysing the final maximally shrunk test case's trial - we just want to run a single trial for that maximally shrunk case straightaway and get to debugging _that_.
 
 The exception from Americium (it's a `TrialsFactoring.TrialException`) tells us how - we re-execute or test with a JVM property setting of:
 ```
@@ -221,5 +221,5 @@ class Tiers<Element extends Comparable<Element>> {
 }
 ```
 
-Would the usual approach of writing tests have hand-written scenarios have found that bug?
+Would the usual approach of writing tests with hand-written scenarios have found that bug?
 
