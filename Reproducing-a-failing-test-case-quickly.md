@@ -165,5 +165,11 @@ It is possible to work with several different failing tests at the same time, ea
 
 The way this works is that Americium records a _recipe_ and its recipe hash in a database located in a temporary folder somewhere in the filesystem. If we want to specify where, we set the JVM property `java.io.tmpdir`. The database name is given by `trials.runDatabase`. These properties are found in `JavaPropertyNames`, but if we don't specify them, defaults will be chosen.
 
-Now, because the reproduction of the trials is driven by the recipe (and hash is simply used as a key to retrieve it), this means that if say we observe a test failure in a CI box, the recipe hash is of no use to us - our local computer will have its own database that knows nothing of that recipe hash. To debug the failure, we turn to the related property, `trials.recipe`, which is escaped JSON that can be passed to a test run as a Java property either from the command line or embedded in a shell script or equivalent. This approach always works, but recipe hashes are nice and compact.
+Now, because the reproduction of the trials is driven by the recipe (and hash is simply used as a key to retrieve it), this means that if say we observe a test failure in a CI box, the recipe hash is of no use to us - our local computer will have its own database that knows nothing of that recipe hash. To debug the failure, we turn to the related property, `trials.recipe`, which is escaped JSON that can be passed to a test run as a Java property either from the command line or embedded in a shell script or equivalent. 
+
+```
+-Dtrials.recipe="[{\"ChoiceOf\":{\"index\":1}},{\"FactoryInputOf\":{\"input\":0}},{\"ChoiceOf\":{\"index\":0}},{\"ChoiceOf\":{\"index\":0}},{\"ChoiceOf\":{\"index\":1}},{\"FactoryInputOf\":{\"input\":-1}},{\"ChoiceOf\":{\"index\":0}}]"
+```
+
+This approach always works, but recipe hashes are nice and compact if you are working with locally running tests to start with.
 
