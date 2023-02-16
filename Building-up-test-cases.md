@@ -146,7 +146,7 @@ Be careful with this approach - as long as most cases pass the filter, all will 
 
 ## Flat-mapping
 
-Let's lists of strings where there must be at least 1 string item and at most 10:
+Let's list strings where there must be at least 1 string item and at most 10:
 
 ```java
 final Trials<ImmutableList<String>> stringLists = api()
