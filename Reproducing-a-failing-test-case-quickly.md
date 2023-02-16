@@ -101,33 +101,46 @@ final Trials<Tuple2<ImmutableList<Integer>, ImmutableList<Integer>>>
                                                                  feedSequence));
         });
 
+try {
+    testCases.withLimit(40).supplyTo(testCase -> {
+        final ImmutableList<Integer> queryValues = testCase._1();
+        final ImmutableList<Integer> feedSequence = testCase._2();
 
-testCases.withLimit(40).supplyTo(testCase -> {
-    final ImmutableList<Integer> queryValues = testCase._1();
-    final ImmutableList<Integer> feedSequence = testCase._2();
+        final int worstTier = queryValues.size();
 
-    final int worstTier = queryValues.size();
+        final Tiers<Integer> tiers = new Tiers<>(worstTier);
 
-    final Tiers<Integer> tiers = new Tiers<>(worstTier);
+        feedSequence.forEach(tiers::add);
 
-    feedSequence.forEach(tiers::add);
+        final ImmutableList.Builder<Integer> builder =
+                ImmutableList.<Integer>builder();
 
-    final ImmutableList.Builder<Integer> builder =
-            ImmutableList.<Integer>builder();
+        int tier = worstTier;
 
-    int tier = worstTier;
+        int previousTierOccupant = Integer.MIN_VALUE;
 
-    do {
-        final Integer tierOccupant = tiers.at(tier).get();
+        do {
+            final Integer tierOccupant = tiers.at(tier).get();
 
-        builder.add(tierOccupant);
-    } while (1 < tier--);
+            assertThat(tierOccupant, greaterThanOrEqualTo(previousTierOccupant));
 
-    final ImmutableList<Integer> arrangedByRank = builder.build();
+            builder.add(tierOccupant);
 
-    assertThat(arrangedByRank, equalTo(queryValues));
-});
+            previousTierOccupant = tierOccupant;
+        } while (1 < tier--);
 
+        final ImmutableList<Integer> arrangedByRank = builder.build();
+
+        try {
+            assertThat(arrangedByRank, containsInAnyOrder(queryValues.toArray()));
+        } catch (Throwable e) {
+            System.out.println(e);
+            throw e;
+        }
+    });
+} catch (TrialsFactoring.TrialException e) {
+    System.out.println(e);
+}
 ```
 
 By now, we won't be surprised to find that it doesn't work:
