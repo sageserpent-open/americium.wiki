@@ -112,9 +112,9 @@ testCases.withLimit(40).supplyTo(testCase -> {
 
     final int worstTier = queryValues.size();
 
-    final Tiers<Integer> ranking = new Tiers<>(worstTier);
+    final Tiers<Integer> tiers = new Tiers<>(worstTier);
 
-    feedSequence.forEach(ranking::add);
+    feedSequence.forEach(tiers::add);
 
     final ImmutableList.Builder<Integer> builder =
             ImmutableList.<Integer>builder();
@@ -122,9 +122,9 @@ testCases.withLimit(40).supplyTo(testCase -> {
     int tier = worstTier;
 
     do {
-        final Integer ranked = ranking.at(tier).get();
+        final Integer tierOccupant = tiers.at(tier).get();
 
-        builder.add(ranked);
+        builder.add(tierOccupant);
     } while (1 < tier--);
 
     final ImmutableList<Integer> arrangedByRank = builder.build();
