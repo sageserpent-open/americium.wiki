@@ -221,5 +221,5 @@ class Tiers<Element extends Comparable<Element>> {
 }
 ```
 
-Would cursory manual testing have found that bug?
+Would the usual approach of writing tests have hand-written scenarios have found that bug?
 
