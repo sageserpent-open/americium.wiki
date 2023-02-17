@@ -3,8 +3,10 @@
 We've mentioned shrinkage of test cases that fail their trials, and we know that Americium carries on trialling test cases until it settles on a maximally shrunk test case, at which point it lets the exception out, wrapped up inside a `TrialsFactoring.TrialsException`. So far, the examples of shrunk test cases look sensible enough, and they could be seen to improve when Americium is given a better budget via `.withLimit` - but what does shrinkage really mean?
 
 There are two aspects to shrinking a test case:
-1. The distance of a scalar value from some choice of a maximally shrunk value.
+1. The _distance_ of a scalar value from some choice of a maximally shrunk value.
 2. The _complexity_ of a structured test case.
+
+## Distance Shrinkage
 
 An example of the distance aspect can be seen with:
 
@@ -271,3 +273,7 @@ trials.recipe="[{\"FactoryInputOf\":{\"input\":570303596}}]"
 ```
 
 Americium cares about the manner in which a test case is built up, not the actual test case itself, so shrinkage is applied to the raw material - namely the value produced by the source test case.
+
+## Complexity Shrinkage
+
+
