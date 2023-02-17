@@ -10,7 +10,7 @@ An example of the distance aspect can be seen with:
 
 ```java
 try {
-    api().doubles().withLimit(100).supplyTo(input -> {
+    api().doubles(-1e10, 1e10).withLimit(50).supplyTo(input -> {
         double root = Math.sqrt(input);
         try {
             assertThat(Double.isNaN(root), is(false));
@@ -27,61 +27,186 @@ try {
 We're peeking at the failing cases in the test prior to Americium throwing the final `TrialException`:
 
 ```
--6.22072333935824E113
--1.2492963789941435E38
--2.1313301431623778E35
--1.181626588304059E8
--5.741566311021205E-6
--1.7497869133732925E-6
--0.11276248501591546
--0.8728556367425091
--4.3952499026678193E-4
--0.5945304571191475
--0.37989354248067264
--0.18370135517300157
--0.43704336577454017
--0.45504779492409464
--0.14257695003843684
--0.06606418895415156
--0.9178679542056465
--0.4823881479184259
--0.23432790959158956
--0.8209343969559432
--0.09291424450381658
--0.3901123321918325
--0.8157006687637914
--0.7561323906454134
--0.7475181144951502
--0.31893962926122155
--0.11198480953733281
--0.41154337783322503
--0.3379772226230934
--0.6686613092756586
--0.008172135383722301
--0.4023934687702627
--0.48728446167481987
--0.17266411914025426
--0.8399376397557835
--0.8171839590226877
--0.20668361212243447
--0.13618310012382895
--0.36425717457059814
--0.2652698080224235
--0.2646427356169887
--0.27539248867694055
--0.27225714155092773
--0.2692113761971199
--0.2688530640094612
--0.26894263088050496
--0.730967787376657
+-9.105215576676373E9
+-8.6881081547096E9
+-2.1320432384270747E9
+-1.0794530527479506E9
+-3.933015970732623E8
+-9.183900331240854E7
+-4.5931761134104E7
+-3.508276029329806E7
+-5021004.9676793255
+-1696895.33830504
+-1004189.6789330263
+-571909.6722478328
+-404243.60335425945
+-93369.2146621451
+-83588.7870024568
+-13330.019412140715
+-8695.34222429553
+-6065.403802764423
+-1166.2699171308914
+-1127.3063430503917
+-303.38285352351534
+-188.64786072462712
+-72.06401439886594
+-13.348024122637748
+-7.339791923115929
+-4.9339153455115605
+-1.2664547004419962
+-0.8866716952674047
+-0.35113861037577854
+-0.15060597083685345
+-0.05695786073692255
+-0.002145267470610168
+-0.002023332673281586
+-9.146492157413588E-4
+-6.367410938790119E-5
+-5.2134945666137966E-5
+-3.5475095083725705E-6
+-2.0111950299606107E-6
+-3.361026734705064E-7
+-2.0816681711721685E-7
+-8.998878031629687E-8
+-1.0842021724855044E-8
+-9.75781955236954E-9
+-3.2526065174565133E-9
+-1.0842021724855044E-9
 Trial exception with underlying cause:
 java.lang.AssertionError: 
 Expected: is <false>
      but: was <true>
 Case:
--0.730967787376657
+-1.0842021724855044E-9
 Reproduce via Java property:
-trials.recipeHash=4f99f22f62cf88861577050202d91ce6
+trials.recipeHash=a7e81f2abb74d603481ca51f5580e4cb
 Reproduce via Java property:
-trials.recipe="[{\"FactoryInputOf\":{\"input\":0}},{\"ChoiceOf\":{\"index\":0}}]"
+trials.recipe="[{\"FactoryInputOf\":{\"input\":-1}}]"
 ```
+
+Observe how the initial failure with a very unwieldy -9.105215576676373E9 is whittled down in _magnitude_ to a more tractable -1.0842021724855044E-9. By default, shrinkage of a numeric value will tend to zero - in this case zero would not have caused a failure, so Americium finished off with a negative number that was fairly close.
+
+The target scalar value doesn't have to zero - we can set our own non-zero value:
+
+```java
+try {
+    api().doubles(-1e10, 1e10, 152.753).withLimit(50).supplyTo(input -> {
+        double root = Math.sqrt(input);
+        try {
+            assertThat(Double.isNaN(root), is(false));
+        } catch (Throwable throwable) {
+            System.out.println(input);
+            throw throwable;
+        }
+    });
+} catch (TrialsScaffolding.TrialException exception) {
+    System.out.println(exception);
+}
+```
+
+This yields: 
+
+```
+-9.105215576676373E9
+-8.6881081547096E9
+-2.1320433282770753E9
+-1.079453179597778E9
+-3.9330173915945214E8
+-9.183915167286403E7
+-4.59319120782739E7
+-3.508291230142994E7
+-5021157.413945983
+-1697047.9649936275
+-1004342.3799185539
+-572062.4038285059
+-404396.34753387794
+-93521.9640299518
+-83741.53850673593
+-13482.771796209798
+-8848.094970657274
+-6218.156698316722
+-1319.0228741205913
+-1280.059325338865
+-456.13584622900316
+-341.40085772138707
+-123.19060478808785
+-138.84206515021668
+-145.96222640876596
+-149.37160509742213
+-152.21259671581245
+-153.13683395311975
+-152.72072156768584
+-152.7329599225466
+-152.7498341556772
+-152.75514526747062
+-152.752552542174
+-152.75274498697542
+-152.7529116245125
+-152.75297018877706
+-152.75301079756943
+-152.75300884058453
+-152.75299534660428
+-152.7530002471981
+-152.75300014094628
+-152.75299986122212
+-152.7530000097578
+-152.7530000065052
+-152.752999994579
+-152.7529999978316
+-152.753
+Trial exception with underlying cause:
+java.lang.AssertionError: 
+Expected: is <false>
+     but: was <true>
+Case:
+-152.753
+Reproduce via Java property:
+trials.recipeHash=2f4aad6ae7b927bc9948ea3bd0361a64
+Reproduce via Java property:
+trials.recipe="[{\"FactoryInputOf\":{\"input\":-140889774875}}]"
+```
+
+In this case shrinkage actually resulted in the target being the maximally shrunk test case, as -152.753 is negative itself.
+
+Characters can be shrunk in this way too:
+
+```java
+try {
+    api().characters('A', 'z', 'O').withLimit(50).supplyTo(input -> {
+        try {
+            assertThat(input, lessThan('L'));
+        } catch (Throwable throwable) {
+            System.out.println(input);
+            throw throwable;
+        }
+    });
+} catch (TrialsScaffolding.TrialException exception) {
+    System.out.println(exception);
+}
+```
+
+This yields:
+
+
+```
+h
+f
+`
+^
+]
+O
+Trial exception with underlying cause:
+java.lang.AssertionError: 
+Expected: a value less than "L"
+     but: "O" was greater than "L"
+Case:
+O
+Reproduce via Java property:
+trials.recipeHash=3c74a6051f7644c509f231bb81a28609
+Reproduce via Java property:
+trials.recipe="[{\"FactoryInputOf\":{\"input\":79}}]"
+```
+
+There is a wrinkle - characters can be shrunken towards an explicit target, but by the other overloads of the `TrialsApi.characters` do not permit shrinkage of their test cases, because there is no obvious default to shrink to. In the same way, the single declaration of `TrialsApi.booleans` doesn't shrink either - true and false or considered to be equally as good.
+
+In fact, any trials instance that is built using `TrialsApi.choose` does **not** allow shrinkage of its test cases. The reason is that a choice is considered to be selection from a set of equally valid possibilities, so why consider one to be simpler than another. Consider choosing amongst the values of an enumeration - which enumeration value would you consider to be 'the smallest'?
