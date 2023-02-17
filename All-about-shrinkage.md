@@ -325,4 +325,46 @@ Americium tries to reduce complexity of its failing test cases, and will do some
 
 Let's see that in action:
 
+```java
+try {
+    api()
+            .integers(1, 20)
+            .flatMap(api().integers(0,
+                                    Integer.MAX_VALUE)::immutableListsOfSize)
+            .withLimit(15)
+            .supplyTo(input -> {
+                try {
+                    final int sum =
+                            input.stream().reduce(Integer::sum).orElse(0);
+                    assertThat(sum, not(lessThan(0)));
+                } catch (Throwable throwable) {
+                    System.out.println(input);
+                    throw throwable;
+                }
+            });
+} catch (TrialsScaffolding.TrialException exception) {
+    System.out.println(exception);
+}
+```
 
+So one degree of freedom controls the length of the lists that are reduced, and there are degrees of freedom for each trials that contributed an integer to the overall list test case:
+
+```
+[805257284, 301232032, 657251477, 730815669, 1244866410]
+[1116753496, 1903765060, 156227821]
+[635805210, 70022358, 1813976772]
+[2017271885, 1302899322]
+[1942017441, 447615689]
+Trial exception with underlying cause:
+java.lang.AssertionError: 
+Expected: not a value less than <0>
+     but: was <-1905334166>
+Case:
+[1942017441, 447615689]
+Reproduce via Java property:
+trials.recipeHash=f94c17dd67adc49fa57b2467a233229e
+Reproduce via Java property:
+trials.recipe="[{\"FactoryInputOf\":{\"input\":2}},{\"FactoryInputOf\":{\"input\":447615689}},{\"FactoryInputOf\":{\"input\":1942017441}}]"
+```
+
+See how the lists contract in size, but there is shrinkage applied to the individual values too. This example is a tricky one, as the shorter the list test cases get, the larger the individual list elements have to be to cause overflow - so shrinkage has to pick its way between just shrinking the distances of all the elements from zero with shrinking the complexity.
