@@ -210,3 +210,64 @@ trials.recipe="[{\"FactoryInputOf\":{\"input\":79}}]"
 There is a wrinkle - characters can be shrunken towards an explicit target, but by the other overloads of the `TrialsApi.characters` do not permit shrinkage of their test cases, because there is no obvious default to shrink to. In the same way, the single declaration of `TrialsApi.booleans` doesn't shrink either - true and false or considered to be equally as good.
 
 In fact, any trials instance that is built using `TrialsApi.choose` does **not** allow shrinkage of its test cases. The reason is that a choice is considered to be selection from a set of equally valid possibilities, so why consider one to be simpler than another. Consider choosing amongst the values of an enumeration - which enumeration value would you consider to be 'the smallest'?
+
+Transforming a trials that is shrinkable yields another shrinkable trials, but sticks with applying shrinkage to the source trials:
+
+```java
+try {
+    api().doubles(-1e10, 1e10, -152.753).map(value -> -value).withLimit(50).supplyTo(input -> {
+        double root = Math.sqrt(input);
+        try {
+            assertThat(Double.isNaN(root), is(false));
+        } catch (Throwable throwable) {
+            System.out.println(input);
+            throw throwable;
+        }
+    });
+} catch (TrialsScaffolding.TrialException exception) {
+    System.out.println(exception);
+}
+```
+
+We negate the values, so shrinkage now has to move _positive_ values in source trials in the direction of the target, -152.753. The failure won't occur when the source test values cross over zero, so we see:
+
+```
+-3.71491909402933E9
+-2.966997489796238E9
+-5.358398565224385E8
+-4.998735887849297E8
+-4.8883307204074246E8
+-2.7205589646452326E7
+-1.5053735949196579E7
+-7771300.103947113
+-804220.953759997
+-446390.6461383621
+-278230.77159202314
+-172681.77025061185
+-27150.892720295164
+-9218.593390984895
+-5188.114552733808
+-1698.1378875307025
+-471.58899564324366
+-427.2261595671299
+-391.9060095722816
+-240.27913820334783
+-214.6391853710165
+-38.847600078648334
+-9.375772407182584
+-5.03110396706348
+-3.5805135683959626
+-0.6183243982281343
+Trial exception with underlying cause:
+java.lang.AssertionError: 
+Expected: is <false>
+     but: was <true>
+Case:
+-0.6183243982281343
+Reproduce via Java property:
+trials.recipeHash=835bd79ac80e0936cfa78465e83baa72
+Reproduce via Java property:
+trials.recipe="[{\"FactoryInputOf\":{\"input\":570303596}}]"
+```
+
+Americium cares about the manner in which a test case is built up, not the actual test case itself, so shrinkage is applied to the raw material - namely the value produced by the source test case.
