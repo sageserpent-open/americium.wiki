@@ -221,5 +221,25 @@ class Tiers<Element extends Comparable<Element>> {
 }
 ```
 
-Would the usual approach of writing tests with hand-written scenarios have found that bug?
+Would the usual approach of writing tests with hand-written scenarios have found that bug? Maybe, but we don't generally have the benefit of hindsight when doing TDD, for instance. Much better to express a fundamental property of the system under test and then show that it holds in a wide variety of trials, because this is exactly what the real world is going to inflict on our code in production. Here, the property is that the highest values fed to a tiers instance will survive as long as they fit in the number of available tiers.
+
+So far, so good - we have looked at a realistic property test, seen various techniques put together for building up complex trials and learned how to directly reproduce a maximally shrunk failing test case in a single trial for problem diagnosis and remedy.
+
+However, there is something amiss - take a look at the code below, taken from the fixed implementation of `Tiers` but with a _fault injected_ into it to 'test the testing':
+
+```java
+    void add(Element element) {
+        final int index = Collections.binarySearch(storage, element);
+
+        if (0 >= index) /* <<----- FAULT */ {
+            storage.add(-(index + 1), element);
+        } else {
+            storage.add(index, element);
+        }
+    }
+```
+
+This is a useful practice when we want to gain confidence in our testing - if we deliberately inject faults, do our tests find them?
+
+When we try it out, the test _passes_. That's not good, because that really is a fault. Let's come back to this in a later topic, we can do better by tweaking the trials setup a little. What might the issue be, and how hard would it be to make a test case that exposes the fault?
 
