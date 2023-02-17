@@ -276,4 +276,53 @@ Americium cares about the manner in which a test case is built up, not the actua
 
 ## Complexity Shrinkage
 
+Here's an amusing exercise:
+
+```java
+try {
+    final String suffix = "are";
+
+    final int suffixLength = suffix.length();
+    
+    api().characters('a', 'z').collections(Builder::stringBuilder).filter(caze -> caze.length() >
+                                                                                  suffixLength).withLimit(20000).supplyTo(input -> {
+        try {
+            assertThat(input, not(endsWith(suffix)));
+        } catch (Throwable throwable) {
+            System.out.println(input);
+            throw throwable;
+        }
+    });
+} catch (TrialsScaffolding.TrialException exception) {
+    System.out.println(exception);
+}
+```
+
+We're looking for 'words' that end in the suffix "are" but must be longer than the suffix itself.
+
+The result is appropriate, given how many combinations of letters there are:
+
+```
+qzqiare
+rare
+Trial exception with underlying cause:
+java.lang.AssertionError: 
+Expected: not a string ending with "are"
+     but: was "rare"
+Case:
+rare
+Reproduce via Java property:
+trials.recipeHash=a231ff98839a0b111a5b4fa213c68fc6
+Reproduce via Java property:
+trials.recipe="[{\"ChoiceOf\":{\"index\":1}},{\"ChoiceOf\":{\"index\":4}},{\"ChoiceOf\":{\"index\":1}},{\"ChoiceOf\":{\"index\":17}},{\"ChoiceOf\":{\"index\":1}},{\"ChoiceOf\":{\"index\":0}},{\"ChoiceOf\":{\"index\":1}},{\"ChoiceOf\":{\"index\":17}},{\"ChoiceOf\":{\"index\":0}}]"
+```
+
+Entertaining coincidence aside, note how shrinkage proceeded from "qzqiare" down to "rare". In this situation, the trials providing the characters will not shrink them as it uses a choice over a character range under the hood. What does happen though is that the strings yielded by the overall trials expression are shrunk down in length - they become less complex.
+
+To reiterate, Americium cares about the manner in which a test case is built up, not the actual test case itself, and here it keeps track of how many degrees of freedom of variation the final test cases has - this is what we mean by complexity. The subexpression `api().characters('a', 'z').collections(Builder::stringBuilder)` is building a string - a kind of collection - whose elements are taken from repeated usages of the same trials instance for characters, namely the `api().characters('a', 'z')` part - each repetition adds another degree of freedom of variation, pushing up the complexity. So a 7-letter string like "qzqiare" will be more complex than a 4-letter string like "rare".
+
+Americium tries to reduce complexity of its failing test cases, and will do some in tandem with distance shrinkage on the individual test cases that are components of the overall final test case.
+
+Let's see that in action:
+
 
