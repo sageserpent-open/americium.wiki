@@ -8,7 +8,7 @@ We have five possibilities:
 2. Transform from a trials of one type to a trials of another - mapping.
 3. Filtering out test cases we don't want.
 4. Combine the test cases of several trials together to make a trials of a type assembled from the individual cases - flat-mapping.
-5. Putting it the previous techniques together in a recursive definition of a trials.
+5. Putting the previous techniques together in a recursive definition of a trials.
 
 ## Collections
 
