@@ -190,6 +190,6 @@ Doing some trial and error manual testing yields the best shrinkage of -46341. I
 
 The moral of the story is, if you want to get good shrinkage of your failing test case, give Americium a high enough limit - experiment with it.
 
-The eagle-eyed will observe that more test cases can be supplied to the test than the limit if a failure is observed. We'll get to that in the section about shrinkage, but for now, the rule is simply that as long as the trials all succeed, Americium will not supply more test cases than the limit.
+The eagle-eyed will observe that more test cases can be supplied to the test than the limit if a failure is observed. We'll get to that in the section about configuration, but for now, the rule is simply that as long as the trials all succeed, Americium will not supply more test cases than the limit.
 
 To summarise, we're seen how to get a trials of integers, how to supply test cases from it to a test, and what happens when a test trial fails. Great. Now take a look at `TrialsApi` in your preferred language API flavour and note the plethora of convenience methods for building trials of integers, longs, doubles, bytes, characters, strings, Booleans and instants. Some are overloaded to take ranges, and some have a mysterious _shrinkage target_ too - we'll talk about that when we revisit shrinkage in a later topic.
