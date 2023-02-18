@@ -209,7 +209,7 @@ Reproduce via Java property:
 trials.recipe="[{\"FactoryInputOf\":{\"input\":79}}]"
 ```
 
-There is a wrinkle - characters can be shrunken towards an explicit target, but by the other overloads of the `TrialsApi.characters` do not permit shrinkage of their test cases, because there is no obvious default to shrink to. In the same way, the single declaration of `TrialsApi.booleans` doesn't shrink either - true and false or considered to be equally as good.
+There is a wrinkle - characters can be shrunken towards an explicit target, but the other overloads of the `TrialsApi.characters` do not permit shrinkage of their test cases, because there is no obvious default to shrink to. In the same way, the single declaration of `TrialsApi.booleans` doesn't shrink either - true and false are considered to be equally as good.
 
 In fact, any trials instance that is built using `TrialsApi.choose` does **not** allow shrinkage of its test cases. The reason is that a choice is considered to be selection from a set of equally valid possibilities, so why consider one to be simpler than another. Consider choosing amongst the values of an enumeration - which enumeration value would you consider to be 'the smallest'?
 
