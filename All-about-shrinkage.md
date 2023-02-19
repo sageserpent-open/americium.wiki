@@ -321,7 +321,7 @@ Entertaining coincidence aside, note how shrinkage proceeded from "qzqiare" down
 
 To reiterate, Americium cares about the manner in which a test case is built up, not the actual test case itself, and here it keeps track of how many degrees of freedom of variation the final test cases has - this is what we mean by complexity. The subexpression `api().characters('a', 'z').collections(Builder::stringBuilder)` is building a string - a kind of collection - whose elements are taken from repeated usages of the same trials instance for characters, namely the `api().characters('a', 'z')` part - each repetition adds another degree of freedom of variation, pushing up the complexity. So a 7-letter string like "qzqiare" will be more complex than a 4-letter string like "rare".
 
-Americium tries to reduce complexity of its failing test cases, and will do some in tandem with distance shrinkage on the individual test cases that are components of the overall final test case.
+Americium tries to reduce complexity of its failing test cases, and will do so in tandem with distance shrinkage on the components of the overall final test case.
 
 Let's see that in action:
 
