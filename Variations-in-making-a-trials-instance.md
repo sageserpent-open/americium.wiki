@@ -116,7 +116,7 @@ This prints:
 -1367005977
 ```
 
-Now we can ask `TrialsApi` to yield arbitrary values via its convenience methods, specify our own choice of values, alternative between different ways of producing the same kind of test case and throw in a special case too.
+Now we can ask `TrialsApi` to yield arbitrary values via its convenience methods, specify our own choice of values, alternate between different ways of producing the same kind of test case and throw in a special case too.
 
 One last thing - we can weight both choices and alternation, let's see this with alternation:
 
