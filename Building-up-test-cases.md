@@ -184,7 +184,7 @@ We get this:
 [FilenameThree.Louie, FilenameThree.Louie, FilenameTwo.Duey, FilenameThree.Louie, FilenameOne.Duey, FilenameTwo.Huey]
 ```
 
-The idea is to make a sequence of progressively nested flat-maps, where the parameters from any of the enclosing flat-maps can be used to control or contribute to the more nested ones; the end result is a trials of the same type as the innermost trials instance in the flat-map sequence.
+The idea is to make a sequence of progressively nested flat-maps, where the parameters from any of the enclosing flat-maps can be used to control or contribute to the more nested ones; the end result then bubbles back up from the innermost trials instance in the flat-map sequence.
 
 Look carefully and see that the size parameter from the outer flat-mapping is used to control the trials made by `.immutableListsOfSize`, whereas the stem parameter from the inner flat-mapping contributes directly to the synthesis of a string inside a mapping.
 
