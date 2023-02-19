@@ -48,7 +48,7 @@ What we're doing here is to supply our test with a test case that is divided int
 
 To supply the three inputs, we take three trials instances and gang them together using the `.and` combinator method - this builds a specialised form of a trials object that has custom overloads of `.supplyTo` for tests that either take the corresponding number of arguments, or a single tuple that has the arguments as components.
 
-You may have spotted that `lists` occurs in two places in the gang - so does this mean that the parameters `leftHandList` and `rightHandList` will be the same for every trial? **No** - Americium does not treat trials instances as canned sequences of values, rather as specifications for what kind of values are produced. So when a trial is run, Americium is free to vary the first and third inputs **independently** of each other: they will produce the same kind of data, namely lists of long values, but in general those values will not coincide in a given trial - although they might every now and then.
+You may have spotted that `lists` occurs in two places in the gang - so does this mean that the parameters `leftHandList` and `rightHandList` will be the same for every trial? **No** - Americium does not treat trials instances as canned sequences of values, rather as specifications for what kind of values are produced. So when a trial is run, Americium is free to vary the first and third inputs _independently_ of each other: they will produce the same kind of data, namely lists of long values, but in general those values will not coincide in a given trial - although they might every now and then.
 
 Currently up to four elementary trials can be ganged together via `.and`.
 
