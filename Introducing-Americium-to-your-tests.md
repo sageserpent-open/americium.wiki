@@ -2,7 +2,7 @@
 
 Americium's API is built around the `Trials<Case>` generic interface. A trials instance supplies test case data fed to a test that takes a single test case as a parameter; the test repeatedly carries out a _trial_ of whatever it tests using varying test cases.
 
-We say that a trials instance _supplies_ test cases to a parameterised test, each execution of the test being a trial. The type parameter of `Trials` is the type of the supplied test cases. Loosely speaking, we can think of `Trials` as being some kind of fountain of test data to start with - but as the name suggests, there is a notion of a test failing of succeeding that is important - we'll come back to this in a bit...
+We say that a trials instance _supplies_ test cases to a parameterised test, each execution of the test being a trial. The type parameter of `Trials` is the type of the supplied test cases. Loosely speaking, we can think of `Trials` as being some kind of fountain of test data to start with - but as the name suggests, there is a notion of a test failing or succeeding that is important - we'll come back to this in a bit...
 
 Let's see a simple example in JShell:-
 
