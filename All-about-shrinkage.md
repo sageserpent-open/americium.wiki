@@ -211,7 +211,7 @@ trials.recipe="[{\"FactoryInputOf\":{\"input\":79}}]"
 
 There is a wrinkle - characters can be shrunken towards an explicit target, but the other overloads of the `TrialsApi.characters` do not permit shrinkage of their test cases, because there is no obvious default to shrink to. In the same way, the single declaration of `TrialsApi.booleans` doesn't shrink either - true and false are considered to be equally as good.
 
-In fact, any trials instance that is built using `TrialsApi.choose` does **not** allow shrinkage of its test cases. The reason is that a choice is considered to be selection from a set of equally valid possibilities - which enumeration value would you consider to be 'the smallest'?
+In fact, any trials instance that is built using `TrialsApi.choose` does **not** allow shrinkage of its test cases. The reason is that a choice is considered to be selection from a set of equally valid possibilities, which don't even have to be numeric. Let's think of an enumeration type - which enumeration value would we consider to be 'the smallest'?
 
 Transforming a trials that is shrinkable yields another shrinkable trials, but sticks with applying shrinkage to the source trials:
 
