@@ -71,7 +71,7 @@ That overload of `.integers` uses a default range spanning the entire domain of 
 -1545019583
 ```
 
-There are a lot of integers, they will not repeat, so we need the limit to tell Americium that we're happy that it has tested enough or else it would have to slog through all 2^32 values. In fact, we cannot avoid the limit - the `.supplyTo` method belongs to another generic interface `SupplyToSyntax<Case>`, and we get that via the bridging call to `.withLimit`, so we're sure some limit is enforced.
+There are a lot of integers, so we need the limit to tell Americium that we're happy that it has tested enough or else it would have to slog through all 2^32 values. In fact, we cannot avoid the limit - the `.supplyTo` method belongs to another generic interface `SupplyToSyntax<Case>`, and we get that via the bridging call to `.withLimit`, so we're sure some limit is enforced.
 
 Let's make the test more exciting:
 
