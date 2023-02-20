@@ -154,17 +154,19 @@ We can see elapsed times:
 ```
 Elapsed time in seconds: 0, number of previous cycles:  0
 ared
-Elapsed time in seconds: 1, number of previous cycles:  1
+Elapsed time in seconds: 4, number of previous cycles:  1
 arew
-Elapsed time in seconds: 2, number of previous cycles:  2
+Elapsed time in seconds: 5, number of previous cycles:  2
 gare
-Elapsed time in seconds: 3, number of previous cycles:  3
-Elapsed time in seconds: 8, number of previous cycles:  3
-Total elapsed time in seconds: 13
+Elapsed time in seconds: 6, number of previous cycles:  3
+Elapsed time in seconds: 11, number of previous cycles:  4
+Total elapsed time in seconds: 16
 Trial exception with underlying cause:
 java.lang.AssertionError: 
 Expected: not a string containing "are"
      but: was "gare"
 ```
 
-Aha! So Americium works in cycles - each cycle is terminated by a failing trial, and the strategy's time limit is applied to each cycle.
+Aha! So Americium works in cycles - the strategy's time limit is applied to each cycle. The first cycle is the default one, if no failing trial is encountered then that's it. Otherwise Americium starts shrinking; each succeeding cycle represents an attempt by Americium to produce a failing trial at a new level of shrinkage - we see above that in this case all but the last one yielded a failure.
+
+
