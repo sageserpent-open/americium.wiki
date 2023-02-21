@@ -2,7 +2,7 @@
 
 ## Case Limit Strategies
 
-Remember that test that failed with strings ending in "are" from the previous topic? Let's mess around and have the test fail if "are" comes anywhere in the string - but again, we stick with allowing just plain "are" by itself:
+Remember that test that failed with strings ending in "are" from the previous topic? Let's mess around and have the test fail if "are" comes anywhere in the string - but again, we don't allow just plain "are" by itself:
 
 ```java
 try {
@@ -61,7 +61,7 @@ Expected: not a string containing "are"
      but: was "fare"
 ```
 
-We've lost "rare" and ended up with "fare", which is a good enough trade. What a long time that test took to run, though. Maybe this was connected to using a limit of 20000 - perhaps that was too much? We could mess around with the limit and see if we can still get a shrunk failing test case in a reasonable amount of time, but suppose we start with a time budget in mind - we'll wait 5 seconds for a failure to be found and no more, we're busy people, time is money, gotta hustle, get out of the road:
+We've lost "rare" and ended up with "fare", which is a good enough trade. What a long time that test took to run, though. Maybe this was connected to using a limit of 20000 - perhaps that was too much? We could mess around with the limit and see if we can still get a shrunk failing test case in a reasonable amount of time, but suppose instead that we start with a time budget in mind - we'll wait 5 seconds for a failure to be found and no more, we're busy people, time is money, gotta hustle, get out of the road:
 
 ```java
 try {
@@ -175,7 +175,7 @@ In general, we can call `.withStrategy` with any callback that takes a `CaseSupp
 
 There are two canned implementations of `CasesLimitStrategy` - the aforementioned `CasesLimitStrategy.timed` and `CasesLimitStrategy.counted`. The latter is given a limiting number of test cases to produce in the cycle, and a _maximum starvation ratio_. 
 
-Starvation refers to potential test cases that are discarded by Americium because they don't pass filtration, or are too complex (we'll get to this shortly), or are built up via duplicate recipes; these test cases do not result in trials. The ratio is between the number of test cases that result in starvation versus those that make it through to a trial, regardless of whether the trial is a success or failure. So a value of 0 would mean that we simply will not tolerate any starvation, whereas 1 would mean that we expect as many cases to be discarded as those that come to trial.
+Starvation refers to potential test cases discarded by Americium because they don't pass filtration, are too complex (we'll get to this shortly), or are built up via duplicate recipes; these test cases do not result in trials. The ratio is between the number of test cases that result in starvation versus those that make it through to a trial, regardless of whether the trial is a success or failure. So a value of 0 would mean that we simply will not tolerate any starvation and will give up as soon as any takes place, whereas 1 would mean that we expect as many cases to be discarded as those that come to trial, so will keep going as long the starvation doesn't outpace the trials.
 
 ## Using the fluent configuration API
 
@@ -195,13 +195,7 @@ In fact, we can just let Americium to this for us implicitly by setting a JVM pr
 
 This will use `java.util.Random` in non-repeatable seed mode, so different runs should yield different progression of test cases (as long as the trials instance allows variation, that is). This property takes precedence over an explicit seed when set to true.
 
-Remember complexity being mentioned in the context of shrinkage? Americium imposes a complexity limit by default; this prevents it from generating monstrously long lists via `.immutableLists` etc - this is especially important if trials are formulated by recursion, as we have seen before in the calculator example. It also protects Americium from badly written recursive formulations that have no base-case to stop recursion, eg.
-
-```java
-    Trials<Object> badIdea() {return api().delay(() -> badIdea());}
-```
-
-If we try this, Americium will discard the infinite recursion as the test case being built up hits the complexity limit.
+Remember complexity being mentioned in the context of shrinkage? Americium imposes a complexity limit by default; this prevents it from generating monstrously long lists via `.immutableLists` etc - this is especially important if trials are formulated by recursion, as we have seen before in the calculator example.
 
 We configure an explicit complexity limit like this:
 
