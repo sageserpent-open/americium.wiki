@@ -260,3 +260,17 @@ We have increased the complexity limit a little to give the outermost and innerm
 ```
 
 The outermost and innermost lists don't get too big, but the intermediate lists are still comprised of precisely 10 items.
+
+Two more fluent configuration settings and we can take a rest ... both of these control shrinking.
+
+We can specify how many levels of successful shrinkage are applied like this:
+
+```<trials instance>.withLimit(10).withShrinkageAttemptsLimit(<some integer value>).supplyTo(<test lambda>);```
+
+If we use 0, then the original failing test case is the one Americium will throw an exception for - so no shrinkage at all. 1 allows one level of shrinkage to be applied, and so on.
+
+More sophisticated control is provided by using a shrinkage stop.
+
+```<trials instance>.withLimit(10).withShrinkageAttemptsLimit(<shrinkage stop>).supplyTo(<test lambda>);```
+
+It works in a similar fashion to the callback provided to `.withStrategy`, and both can be used in conjunction. For the ultimate in shrinkage control, our attention is directed to the `ShrinkageStop` interface's Javadoc.
