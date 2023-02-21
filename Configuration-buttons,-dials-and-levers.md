@@ -204,7 +204,13 @@ We configure an explicit complexity limit like this:
 There is a subtlety with setting a complexity limit: say we have a list of lists, where the nested lists all have a specified length:
 
 ```java
-api().integers(1 , 5).immutableListsOfSize(50).immutableLists().withLimit(10).withComplexityLimit(4).supplyTo(System.out::println);
+api()
+        .integers(1, 5)
+        .immutableListsOfSize(50)
+        .immutableLists()
+        .withLimit(10)
+        .withComplexityLimit(4)
+        .supplyTo(System.out::println);
 ```
 
 Yes, crazy, but the customer is always right ... anyway, this yields:
@@ -263,8 +269,8 @@ We can specify how many levels of successful shrinkage are applied like this:
 
 If we use 0, then the original failing test case is the one Americium will throw an exception for - so no shrinkage at all. 1 allows one level of shrinkage to be applied, and so on.
 
-More sophisticated control is provided by using a shrinkage stop.
+For the ultimate in shrinkage control, we have:
 
 ```<trials instance>.withLimit(10).withShrinkageAttemptsLimit(<shrinkage stop>).supplyTo(<test lambda>);```
 
-It works in a similar fashion to the callback provided to `.withStrategy`, and both can be used in conjunction. For the ultimate in shrinkage control, our attention is directed to the `ShrinkageStop` interface's Javadoc.
+It works in a similar fashion to the callback provided to `.withStrategy`, and both can be used in conjunction. Consult the `ShrinkageStop` interface's Javadoc.
