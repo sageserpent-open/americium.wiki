@@ -96,11 +96,13 @@ There is a transactional API that executes actions on the accounts; the interfac
 
 So when an ATM dispenses money, that is because some code in an action first called `.withdraw` and then instructed the ATM to dispense the cash as a following step in that action. If `.withdraw` fails, there is no effect and no cash is dispensed; if the cash can't be dispensed in the real world, the effect of the transaction on the account is rolled back.
 
-What's a good property to test here? If a piggy back account doesn't allow an overdraft and there are no transaction charges, then we would expect the customer to be able to close the account at any time regardless of what happened before. 
+What's a good property to test here? If a piggy bank account doesn't allow an overdraft and there are no transaction charges, then we would expect the customer to be able to close the account at any time regardless of what happened before. 
 
 We are trying to come up with a property that is not simply a replication of the internal logic of the system under test, so we don't have the test plan keep track of deposits and withdrawals, as that would be simply replicating logic we're testing in the test itself. In fact, we don't actually know exactly how much money should be in the account because of interest.
 
-The test case for this is series of steps - the test will execute the steps and then apply expectations checking. This is a common pattern for testing stateful systems, but can be accommodated nicely by Americium. Let's start with a test for just one account:
+The test case for this is series of steps - the test will execute the steps and then apply expectations checking. This is a common pattern for testing stateful systems, but can be accommodated nicely by Americium. Let's start with a test for just one account - we have a lump sum of cash that is distributed in separate deposits; we also attempt to withdraw sums of cash up to the lump sum in value. So all in all, we should have either no money at all when we close the account, or perhaps a positive amount due to interest.
+
+
 
 
 
