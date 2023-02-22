@@ -63,7 +63,12 @@ interface PiggyBankAccounts {
     void withdraw(UUID accountId, BigDecimal requestedAmount)
             throws InsufficientFunds;
 
-    void close(UUID accountId);
+    /**
+     * Closes the account, forgetting {@code accountId}
+     * @param accountId
+     * @return The final balance.
+     */
+    BigDecimal close(UUID accountId);
 }
 
 public class JustPinMoneyChange {
@@ -73,9 +78,14 @@ public class JustPinMoneyChange {
      * @apiNote Commits the effects made on the {@link PiggyBankAccounts}
      * on successful completion of {@code action}. Any exception thrown
      * by {@code action} rolls the effects back.
+     * @implNote Accounts may earn interest and log a transaction 
+     * history, so we use {@code when} to place the transaction effects 
+     * in time.
      * @param action
+     * @param when
      */
-    public void transaction(Consumer<PiggyBankAccounts> action) {
+    public void transaction(Consumer<PiggyBankAccounts> action,
+                            Instant when) {
     }
 }
 ```
@@ -86,11 +96,15 @@ There is a transactional API that executes actions on the accounts; the interfac
 
 So when an ATM dispenses money, that is because some code in an action first called `.withdraw` and then instructed the ATM to dispense the cash as a following step in that action. If `.withdraw` fails, there is no effect and no cash is dispensed; if the cash can't be dispensed in the real world, the effect of the transaction on the account is rolled back.
 
-What's a good property to test here? How about not ripping off customers - what gets deposited minus what gets withdrawn should be at least what's in an account when it is closed. Note the weasel words; because of interest and the lack of an overdraft facility, the customer may get slightly more back when the account is closed. There are of course no transaction charges in this model. Perhaps we won't be seeing that bonus after all...
+What's a good property to test here? If a piggy back account doesn't allow an overdraft and there are no transaction charges, then we would expect the customer to be able to close the account at any time regardless of what happened before. 
+
+We are trying to come up with a property that is not simply a replication of the internal logic of the system under test, so we don't have the test plan keep track of deposits and withdrawals, as that would be simply replicating logic we're testing in the test itself. In fact, we don't actually know exactly how much money should be in the account because of interest.
 
 The test case for this is series of steps - the test will execute the steps and then apply expectations checking. This is a common pattern for testing stateful systems, but can be accommodated nicely by Americium. Let's start with a test for just one account:
 
 
 
+
+TODO: try splitting a budget into deposits and a lesser amount into withdrawals - the closing balance should be >= the difference.
 
 
