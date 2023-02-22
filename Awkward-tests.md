@@ -80,5 +80,9 @@ public class JustPinMoneyChange {
 }
 ```
 
-What have we got here? A model of simple cash accounts - so no inter-account transfers, external payments, nostros and vostros. Lots of piggy banks, with UUIDs to distinguish them. There is a transactional API that executes actions on the accounts; the interface of `PiggyBankAccounts` is a passive one - it records the effect of an operation, but doesn't engage with other systems to realise the effect in the real world - so when an ATM dispenses money, that is because some code in an action first called `.withdraw` and then instructed the ATM to make dispense the cash as a following step in that action. So if `.withdraw` fails, no cash is dispensed, and if the cash can't be dispensed in the real world, the effects of the entire transaction is rolled back.
+What have we got here? A model of simple cash accounts - so no inter-account transfers, external payments, nostros and vostros. Lots of piggy banks, with UUIDs to distinguish them.
+
+There is a transactional API that executes actions on the accounts; the interface of `PiggyBankAccounts` is a passive one - it records the effect of an operation, but doesn't engage with other systems to realise the effect in the real world.
+
+So when an ATM dispenses money, that is because some code in an action first called `.withdraw` and then instructed the ATM to dispense the cash as a following step in that action. If `.withdraw` fails, no cash is dispensed, and if the cash can't be dispensed in the real world, the effect of the entire transaction on the account is rolled back.
 
