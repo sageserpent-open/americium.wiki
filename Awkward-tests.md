@@ -88,3 +88,9 @@ So when an ATM dispenses money, that is because some code in an action first cal
 
 What's a good property to test here? How about the law of conservation of customer money - what gets deposited minus what gets withdrawn should be at least what's in an account when it is closed. Note the weasel words; because of interest and the lack of an overdraft facility, the customer may get slightly more back when the account is closed. There are of course no transaction charges in this model. Perhaps we won't be seeing that bonus after all...
 
+The test case for this is series of steps - the test will execute the steps and then apply expectations checking. This is a common pattern for testing stateful systems, but can be accommodated nicely by Americium. Let's start with a test for just one account:
+
+
+
+
+
