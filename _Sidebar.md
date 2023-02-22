@@ -50,10 +50,6 @@ Topics:
 
   _Welcome to Americium - learn the local language_
 
-* [[How did this come about?]]
-
-  _Sit down and let me tell you..._
-
 * [[Design and Implementation]]
 
   _Yes, do pay attention to the man behind the curtain_
