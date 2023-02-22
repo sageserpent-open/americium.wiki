@@ -84,7 +84,7 @@ What have we got here? A model of simple cash accounts - so no inter-account tra
 
 There is a transactional API that executes actions on the accounts; the interface of `PiggyBankAccounts` is a passive one - it records the effect of an operation, but doesn't engage with other systems to realise the effect in the real world.
 
-So when an ATM dispenses money, that is because some code in an action first called `.withdraw` and then instructed the ATM to dispense the cash as a following step in that action. If `.withdraw` fails, no cash is dispensed, and if the cash can't be dispensed in the real world, the effect of the entire transaction on the account is rolled back.
+So when an ATM dispenses money, that is because some code in an action first called `.withdraw` and then instructed the ATM to dispense the cash as a following step in that action. If `.withdraw` fails, there is no effect and no cash is dispensed; if the cash can't be dispensed in the real world, the effect of the transaction on the account is rolled back.
 
 What's a good property to test here? How about the law of conservation of customer money - what gets deposited minus what gets withdrawn should be at least what's in an account when it is closed. Note the weasel words; because of interest and the lack of an overdraft facility, the customer may get slightly more back when the account is closed. There are of course no transaction charges in this model. Perhaps we won't be seeing that bonus after all...
 
