@@ -114,6 +114,7 @@ public class Bank {
                     @Override
                     public void open(UUID accountId, int cash)
                             throws AccountAlreadyExists {
+                        Preconditions.checkArgument(0 < cash);
                         if (null !=
                             accountBalances.putIfAbsent(accountId, cash)) {
                             throw new AccountAlreadyExists(accountId);
@@ -123,6 +124,7 @@ public class Bank {
                     @Override
                     public void deposit(UUID accountId, int cash)
                             throws AccountDoesNotExist {
+                        Preconditions.checkArgument(0 < cash);
                         if (null == accountBalances.computeIfPresent(
                                 accountId,
                                 (unused, balance) -> cash + balance)) {
@@ -134,6 +136,7 @@ public class Bank {
                     public void withdraw(UUID accountId,
                                          int requestedAmount)
                             throws InsufficientFunds, AccountDoesNotExist {
+                        Preconditions.checkArgument(0 < requestedAmount);
                         if (null == accountBalances.computeIfPresent(
                                 accountId,
                                 (unused, balance) -> {
@@ -267,40 +270,38 @@ class TestPlan {
     }
 
     public TestPlan opening() {
+        Preconditions.checkArgument(0 == targetToWithdraw);
+
         return new TestPlan(accountId,
                             0,
                             0,
                             followingStep(piggyBankAccounts -> {
                                 piggyBankAccounts.open(accountId,
-                                                       availableToDeposit -
-                                                       targetToWithdraw);
+                                                       availableToDeposit);
                                 System.out.println("Opened.");
                             }));
     }
 
     public Trials<TestPlan> extend() {
-        if (0 == availableToDeposit && 0 == targetToWithdraw)
-            return api().only(this);
+        if (0 == targetToWithdraw) {
+            return api().only(opening());
+        }
 
-        final List<Map.Entry<Integer, Trials<TestPlan>>> choices =
+        final List<Trials<TestPlan>> choices =
                 new LinkedList();
 
-        if (1 <= availableToDeposit) {
-            choices.add(Map.entry(2,
-                                  api().integers(1, availableToDeposit)
-                                       .map(this::deposition)));
+        if (2 <= availableToDeposit) {
+            choices.add(api().integers(1, availableToDeposit - 1)
+                             .map(this::deposition));
         }
 
         if (1 <= targetToWithdraw) {
-            choices.add(Map.entry(2,
-                                  api().integers(1, targetToWithdraw)
-                                       .map(this::withdrawal)));
+            choices.add(api().integers(1, targetToWithdraw)
+                             .map(this::withdrawal));
         }
 
-        choices.add(Map.entry(1, api().only(opening())));
-
         return api()
-                .alternateWithWeights(choices)
+                .alternate(choices)
                 .flatMap(plan -> plan.extend());
     }
 
@@ -338,27 +339,28 @@ What do we see?
 
 ```
 Opened.
-Insufficient funds in account 23413da8-8f5e-4155-873e-7f68dba2434f for requested amount: 1. Current balance is: -11.
-Opened.
-Closed and validated, expected final balance is 105, closing balance is: 105.
-Opened.
-Deposited.
-Deposited.
-Deposited.
-Deposited.
-Insufficient funds in account 95102872-f725-4ea6-a6e8-3b9402ca7698 for requested amount: 746. Current balance is: 533.
-Opened.
 Withdrawn.
-Withdrawn.
-Closed and validated, expected final balance is 40, closing balance is: 40.
-Opened.
 Deposited.
 Withdrawn.
 Withdrawn.
-Closed and validated, expected final balance is 43, closing balance is: 43.
-Opened.
+Withdrawn.
+Withdrawn.
 Deposited.
-Insufficient funds in account 7b1c65e1-84f6-4b41-9258-6285da5defbb for requested amount: 374. Current balance is: -166.
+Withdrawn.
+Withdrawn.
+Closed and validated, expected final balance is 32, closing balance is: 32.
+Opened.
+Insufficient funds in account 5120f880-6d9b-4e58-bffa-2599e00e14fe for requested amount: 9. Current balance is: 1.
+Opened.
+Withdrawn.
+Withdrawn.
+Withdrawn.
+Closed and validated, expected final balance is 211, closing balance is: 211.
+Opened.
+Withdrawn.
+Insufficient funds in account c1b7b523-3a39-45d9-83bd-190ab715e748 for requested amount: 10. Current balance is: 3.
+
+etc...
 ```
 
 This is awkward - it seems that most of the time, the trials are passing, but every now and then we have a badly constructed test plan that tries to overdraw from the account, so the _test itself is causing a fault_.
