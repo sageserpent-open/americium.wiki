@@ -334,4 +334,31 @@ try {
 }
 ```
 
+What do we see?
 
+```
+Opened.
+Insufficient funds in account 23413da8-8f5e-4155-873e-7f68dba2434f for requested amount: 1. Current balance is: -11.
+Opened.
+Closed and validated, expected final balance is 105, closing balance is: 105.
+Opened.
+Deposited.
+Deposited.
+Deposited.
+Deposited.
+Insufficient funds in account 95102872-f725-4ea6-a6e8-3b9402ca7698 for requested amount: 746. Current balance is: 533.
+Opened.
+Withdrawn.
+Withdrawn.
+Closed and validated, expected final balance is 40, closing balance is: 40.
+Opened.
+Deposited.
+Withdrawn.
+Withdrawn.
+Closed and validated, expected final balance is 43, closing balance is: 43.
+Opened.
+Deposited.
+Insufficient funds in account 7b1c65e1-84f6-4b41-9258-6285da5defbb for requested amount: 374. Current balance is: -166.
+```
+
+This is awkward - it seems that most of the time, the trials are passing, but every now and then we have a badly constructed test plan that tries to overdraw from the account, so the _test itself is causing a fault_.
