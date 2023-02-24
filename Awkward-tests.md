@@ -168,15 +168,15 @@ public class Bank {
 
 What have we got here? A model of simple cash accounts - so no inter-account transfers, external payments, nostros and vostros. Lots of cash boxes, with UUIDs to distinguish them. How cash is deposited or withdrawn can vary - might be at a bank counter, might be an ATM.
 
-There is a transactional API that executes actions on the accounts; the interface of `PiggyBankAccounts` is a passive one - it records the effect of an operation, but doesn't engage with other systems to realise the effect in the real world.
+There is a transactional API that executes actions on the accounts; the interface of `CashBoxAccounts` is a passive one - it records the effect of an operation, but doesn't engage with other systems to realise the effect in the real world.
 
 So when an ATM dispenses money, that is because some code in an action first called `.withdraw` and then instructed the ATM to dispense the cash as a following step in that action. If `.withdraw` fails, there is no effect and no cash is dispensed; if the cash can't be dispensed in the real world, the effect of the transaction on the account is rolled back. Note that our implementation here doesn't actually implement rollback yet, but we have to start somewhere.
 
-What's a good property to test at this point? If a piggy bank account doesn't allow an overdraft and there are no transaction charges, then we would expect the customer to be able to close the account at any time regardless of what happened before. 
+What's a good property to test at this point? If a cashbox account doesn't allow an overdraft and there are no transaction charges, then we would expect the customer to be able to close the account at any time regardless of what happened before. 
 
 We are trying to come up with a property that is not simply a replication of the internal logic of the system under test, so we don't have the test plan keep track of deposits and withdrawals, as that would be simply replicating logic we're testing in the test itself. In fact, we won't in general actually know exactly how much money should be in the account because of interest, although that isn't baked into the implementation yet.
 
-A test case for this is a plan consisting of steps - the plan will execute the steps to drive the bank and then apply expectations checking. This is a common pattern for testing stateful systems, and is accommodated nicely by Americium. Let's start with a test for just one account - we have a lump sum of cash that is distributed in separate deposits; we also attempt to withdraw sums of cash up to the lump sum in value. So all in all, we should have either no money at all when we close the account, or perhaps a positive amount due to interest.
+A test case for this is a plan consisting of steps - the plan will execute the steps that model an account's lifecycle from being opened to being closed and then apply expectations checking. This is a common pattern for testing stateful systems, and is accommodated nicely by Americium. Let's start with a test for just one account - we have a lump sum of cash that is distributed in separate deposits; we also attempt to withdraw sums of cash up to the lump sum in value. So all in all, we should have either no money at all when we close the account, or perhaps a positive amount due to interest.
 
 This is a big one:
 
@@ -365,4 +365,4 @@ etc...
 
 This is awkward - it seems that most of the time, the trials are passing, but every now and then we have a badly constructed test plan that tries to overdraw from the account, so the _test itself is causing a fault_.
 
-In our haste to avoid duplicating the logic of the system under test, we have allowed test plans to split the deposits and withdrawals and arbitrary ways - although they both total to the lump sum, there is no coordination between the two, so a test plan's step can try to overdraw.
+In our haste to avoid duplicating the logic of the system under test, we have allowed test plans to split the deposits and withdrawals and arbitrary ways - although they both total to the lump sum, there is no coordination between the two, so a test plan's step can try to overdraw partway through the account's lifecycle.
