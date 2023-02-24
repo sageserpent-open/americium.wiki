@@ -3,7 +3,7 @@
 Let's earn our bonuses and do some high-end financial software implementation:
 
 ```java
-interface PiggyBankAccounts {
+interface CashBoxAccounts {
     class AccountAlreadyExists extends RuntimeException {
         private UUID accountId;
 
@@ -59,7 +59,7 @@ interface PiggyBankAccounts {
 
     /**
      * Opens an account.
-     * @throws {@link PiggyBankAccounts.AccountAlreadyExists} if there is
+     * @throws {@link CashBoxAccounts.AccountAlreadyExists} if there is
      * an existing account using {@code accountId}.
      * @apiNote {@code cash} must be positive.
      */
@@ -67,7 +67,7 @@ interface PiggyBankAccounts {
 
     /**
      * Deposit cash in an account.
-     * @throws {@link PiggyBankAccounts.AccountDoesNotExist} if there is
+     * @throws {@link CashBoxAccounts.AccountDoesNotExist} if there is
      * no existing account using {@code accountId}.
      * @apiNote {@code cash} must be positive.
      */
@@ -77,7 +77,7 @@ interface PiggyBankAccounts {
      * Attempt to withdraw cash from an account.
      * @throws InsufficientFunds if the current balance does not cover
      * {@code requestedAmount}.
-     * @throws {@link PiggyBankAccounts.AccountDoesNotExist} if there is
+     * @throws {@link CashBoxAccounts.AccountDoesNotExist} if there is
      * no existing account using {@code accountId}.
      * @apiNote {@code requestedAmount} must be positive.
      */
@@ -87,7 +87,7 @@ interface PiggyBankAccounts {
     /**
      * Closes the account, forgetting {@code accountId}
      * @param accountId
-     * @throws {@link PiggyBankAccounts.AccountDoesNotExist} if there is
+     * @throws {@link CashBoxAccounts.AccountDoesNotExist} if there is
      * no existing account using {@code accountId}.
      * @return The final balance.
      */
@@ -98,9 +98,9 @@ public class Bank {
     private final Map<UUID, Integer> accountBalances = new HashMap<>();
 
     /**
-     * Execute a transaction, supplying a {@link PiggyBankAccounts} that
+     * Execute a transaction, supplying a {@link CashBoxAccounts} that
      * is valid for the duration of the transaction.
-     * @apiNote Commits the effects made on the {@link PiggyBankAccounts}
+     * @apiNote Commits the effects made on the {@link CashBoxAccounts}
      * on successful completion of {@code action}. Any exception thrown
      * by {@code action} rolls the effects back.
      * @implNote Accounts may earn interest and log a transaction
@@ -108,9 +108,9 @@ public class Bank {
      * mark the effects of a transaction. This is presumably UTC.
      * @param action
      */
-    public void transaction(Consumer<PiggyBankAccounts> action) {
-        final PiggyBankAccounts piggyBankAccounts =
-                new PiggyBankAccounts() {
+    public void transaction(Consumer<CashBoxAccounts> action) {
+        final CashBoxAccounts cashBoxAccounts =
+                new CashBoxAccounts() {
                     @Override
                     public void open(UUID accountId, int cash)
                             throws AccountAlreadyExists {
@@ -161,7 +161,7 @@ public class Bank {
                     }
                 };
 
-        action.accept(piggyBankAccounts);
+        action.accept(cashBoxAccounts);
     }
 }
 ```
@@ -191,10 +191,10 @@ class TestPlan {
     }
 
     static class Step {
-        final Consumer<PiggyBankAccounts> action;
+        final Consumer<CashBoxAccounts> action;
         final Optional<Step> followingStep;
 
-        Step(Consumer<PiggyBankAccounts> action,
+        Step(Consumer<CashBoxAccounts> action,
              Optional<TestPlan.Step> followingStep) {
             this.action = action;
             this.followingStep = followingStep;
@@ -209,7 +209,7 @@ class TestPlan {
         }
     }
 
-    private Step followingStep(Consumer<PiggyBankAccounts> action) {
+    private Step followingStep(Consumer<CashBoxAccounts> action) {
         return new Step(action, Optional.of(step));
     }
 
@@ -229,9 +229,9 @@ class TestPlan {
         return new TestPlan(accountId,
                             lumpSum,
                             lumpSum - expectedFinalBalance,
-                            new Step(piggyBankAccounts -> {
+                            new Step(cashBoxAccounts -> {
                                 final int closingBalance =
-                                        piggyBankAccounts.close(accountId);
+                                        cashBoxAccounts.close(accountId);
                                 assertThat(closingBalance,
                                            greaterThanOrEqualTo(
                                                    expectedFinalBalance));
@@ -250,8 +250,8 @@ class TestPlan {
         return new TestPlan(accountId,
                             availableToDeposit - cash,
                             targetToWithdraw,
-                            followingStep(piggyBankAccounts -> {
-                                piggyBankAccounts.deposit(accountId, cash);
+                            followingStep(cashBoxAccounts -> {
+                                cashBoxAccounts.deposit(accountId, cash);
                                 System.out.println("Deposited.");
                             }));
     }
@@ -262,9 +262,9 @@ class TestPlan {
         return new TestPlan(accountId,
                             availableToDeposit,
                             targetToWithdraw - requestedAmount,
-                            followingStep(piggyBankAccounts -> {
-                                piggyBankAccounts.withdraw(accountId,
-                                                           requestedAmount);
+                            followingStep(cashBoxAccounts -> {
+                                cashBoxAccounts.withdraw(accountId,
+                                                         requestedAmount);
                                 System.out.println("Withdrawn.");
                             }));
     }
@@ -275,9 +275,9 @@ class TestPlan {
         return new TestPlan(accountId,
                             0,
                             0,
-                            followingStep(piggyBankAccounts -> {
-                                piggyBankAccounts.open(accountId,
-                                                       availableToDeposit);
+                            followingStep(cashBoxAccounts -> {
+                                cashBoxAccounts.open(accountId,
+                                                     availableToDeposit);
                                 System.out.println("Opened.");
                             }));
     }
