@@ -366,3 +366,165 @@ etc...
 This is awkward - it seems that most of the time, the trials are passing, but every now and then we have a badly constructed test plan that tries to overdraw from the account, so the _test itself is causing a fault_.
 
 In our haste to avoid duplicating the logic of the system under test, we have allowed test plans to split the deposits and withdrawals in arbitrary ways - although they both total to the lump sum, there is no coordination between the two, so a test plan's step can try to overdraw partway through the account's lifecycle.
+
+Let's allow the test to reject bad test cases; this aborts the currently executing trial, but allows supply of further test cases to proceed as usual:
+
+```java
+try {
+    testPlans.withLimit(10).supplyTo(testPlan -> {
+        try {
+            testPlan.executeUsing(new Bank());
+        } catch (CashBoxAccounts.InsufficientFunds e) {
+            Trials.reject();
+        } catch (Throwable t) {
+            System.out.println(t);
+            throw t;
+        }
+    });
+} catch (TrialsFactoring.TrialException exception) {
+    System.out.println(exception);
+}
+```
+Now we see 10 trials with validated account lifecycles:
+
+```
+Opened.
+Withdrawn.
+Deposited.
+Withdrawn.
+Withdrawn.
+Withdrawn.
+Withdrawn.
+Deposited.
+Withdrawn.
+Withdrawn.
+Closed and validated, expected final balance is 32, closing balance is: 32.
+Opened.
+Opened.
+Withdrawn.
+Opened.
+Withdrawn.
+Closed and validated, expected final balance is 293, closing balance is: 293.
+Opened.
+Withdrawn.
+Deposited.
+Withdrawn.
+Withdrawn.
+Withdrawn.
+Deposited.
+Deposited.
+Withdrawn.
+Withdrawn.
+Withdrawn.
+Closed and validated, expected final balance is 589, closing balance is: 589.
+Opened.
+Withdrawn.
+Opened.
+Withdrawn.
+Deposited.
+Opened.
+Withdrawn.
+Opened.
+Withdrawn.
+Opened.
+Withdrawn.
+Deposited.
+Deposited.
+Withdrawn.
+Closed and validated, expected final balance is 109, closing balance is: 109.
+Opened.
+Withdrawn.
+Opened.
+Withdrawn.
+Withdrawn.
+Withdrawn.
+Deposited.
+Deposited.
+Withdrawn.
+Withdrawn.
+Withdrawn.
+Opened.
+Withdrawn.
+Opened.
+Withdrawn.
+Opened.
+Withdrawn.
+Opened.
+Withdrawn.
+Withdrawn.
+Deposited.
+Deposited.
+Withdrawn.
+Withdrawn.
+Closed and validated, expected final balance is 440, closing balance is: 440.
+Opened.
+Withdrawn.
+Opened.
+Withdrawn.
+Withdrawn.
+Opened.
+Opened.
+Withdrawn.
+Withdrawn.
+Withdrawn.
+Closed and validated, expected final balance is 681, closing balance is: 681.
+Opened.
+Withdrawn.
+Withdrawn.
+Withdrawn.
+Deposited.
+Deposited.
+Closed and validated, expected final balance is 69, closing balance is: 69.
+Opened.
+Withdrawn.
+Deposited.
+Deposited.
+Withdrawn.
+Deposited.
+Deposited.
+Withdrawn.
+Deposited.
+Closed and validated, expected final balance is 70, closing balance is: 70.
+Opened.
+Withdrawn.
+Deposited.
+Withdrawn.
+Opened.
+Withdrawn.
+Deposited.
+Deposited.
+Deposited.
+Deposited.
+Closed and validated, expected final balance is 128, closing balance is: 128.
+Opened.
+Withdrawn.
+Opened.
+Withdrawn.
+Opened.
+Withdrawn.
+Withdrawn.
+Withdrawn.
+Deposited.
+Withdrawn.
+Withdrawn.
+Withdrawn.
+Withdrawn.
+Withdrawn.
+Deposited.
+Withdrawn.
+Withdrawn.
+Deposited.
+Deposited.
+Withdrawn.
+Closed and validated, expected final balance is 130, closing balance is: 130.
+```
+
+We see how rejection of a test case acts as a kind of last chance filtration in the test itself; Americium treats the rejected test case in the same way as it would a test case that didn't pass `.filter`.
+
+There is a variation on this technique supported by `Trials.whenever` - the idea here is to evaluate a guard precondition and depending on whether the precondition holds, execute some guarded test code, or reject the test case:
+
+```java
+Test.whenever(<some Boolean guard precondition>, () -> {<block of guarded test code>});
+```
+
+This wraps up `Trials.reject`, but reads nicely in situations where it's easy to evaluate the precondition before actually hitting the 'real' test code.
