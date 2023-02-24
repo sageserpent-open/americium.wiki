@@ -166,7 +166,7 @@ public class Bank {
 }
 ```
 
-What have we got here? A model of simple cash accounts - so no inter-account transfers, external payments, nostros and vostros. Lots of piggy banks, with UUIDs to distinguish them.
+What have we got here? A model of simple cash accounts - so no inter-account transfers, external payments, nostros and vostros. Lots of cash boxes, with UUIDs to distinguish them. How cash is deposited or withdrawn can vary - might be at a bank counter, might be an ATM.
 
 There is a transactional API that executes actions on the accounts; the interface of `PiggyBankAccounts` is a passive one - it records the effect of an operation, but doesn't engage with other systems to realise the effect in the real world.
 
