@@ -36,7 +36,7 @@ Topics:
 
 * [[JUnit5 Integration]]
 
-  _Resistance is useless_
+  _Follow the trendsetter_
 
 * [[Techniques]]
 
