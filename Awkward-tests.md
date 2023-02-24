@@ -521,10 +521,12 @@ Closed and validated, expected final balance is 130, closing balance is: 130.
 
 We see how rejection of a test case acts as a kind of last chance filtration in the test itself; Americium treats the rejected test case in the same way as it would a test case that didn't pass `.filter`.
 
+Hopefully it goes without saying that we shouldn't be too casual with rejection - it is possible that the `CashBoxAccounts.InsufficientFunds` exception might be thrown because of a genuine bug in the implementation. If a test yields nothing but rejections, this may be a sign that there is a genuine problem going on, either in the test itself or what it's testing!
+
 There is a variation on this technique supported by `Trials.whenever` - the idea here is to evaluate a guard precondition and depending on whether the precondition holds, execute some guarded test code, or reject the test case:
 
 ```java
 Test.whenever(<some Boolean guard precondition>, () -> {<block of guarded test code>});
 ```
 
-This wraps up `Trials.reject`, but reads nicely in situations where it's easy to evaluate the precondition before actually hitting the 'real' test code.
+This wraps `Trials.reject` under the hood, but reads nicely in situations where it's easy to evaluate the precondition before actually hitting the 'real' test code.
