@@ -168,6 +168,10 @@ public class SetMembershipPredicateTest {
 }
 ```
 
-Observe how we ganged together the three trials directly in the `@TrialsTest` annotation, so they can be unpicked directly into the test. Running it reveals trial failures: ![](hhttps://github.com/sageserpent-open/americium/blob/4ced3f413c91ffee5e5587f48f137593cae03d93/screenshots/SetMembershipPredicateTest.png)
+Observe how we ganged together the three trials directly in the `@TrialsTest` annotation, so they can be unpicked directly into the test.
 
+Running it reveals trial failures: ![](https://github.com/sageserpent-open/americium/blob/4ced3f413c91ffee5e5587f48f137593cae03d93/screenshots/SetMembershipPredicateTest.png)
 
+The second trial failed, then Americium went into shrinkage mode, which is made evident in the test case display. It is important to highlight shrinkage mode, as trying to right click on a trial run as part of shrinkage will in general **not** manage to run its test case again; only trials run up to and including the first failure can be directly re-run from the IDE, this is a quirk of how JUnit5 works under the hood.
+
+We also see the final test failure with the maximally shrunk case and a way of reproducing it. The use of the Java properties `trials.recipeHash` and `trials.recipe` works with the JUnit5 integration in the same way as in standalone mode.
