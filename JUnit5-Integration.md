@@ -119,3 +119,19 @@ The annotation parameters `trials` names the static field that has the trials in
 The results shown by IntelliJ are: ![](https://github.com/sageserpent-open/americium/blob/5533b42ddf5a8dd285a3c69c2f5c8c8b9d5e9043/screenshots/TiersInJUnit5TakeOne.png)
 
 That's nice - we can see each trial's run, the test case passed to each trial and the output from each trial. Other IDEs have similar support for JUnit5. We can execute an individual trial in IntelliJ by right clicking on a trial, check your own favourite IDE for similar functionality.
+
+Picking apart the `Tuple2` looks a bit hokey - it turns out we can do better here:
+
+```java
+    @TrialsTest(trials = "testCases", casesLimit = 10)
+    void tiersShouldRetainTheLargestElements(ImmutableList<Integer> queryValues,
+                                             ImmutableList<Integer> feedSequence) {
+        System.out.format("Query values: %s, feed sequence: %s\n",
+                          queryValues,
+                          feedSequence);
+
+...
+```
+
+The integration matches the two arguments with a tupled test case and unpicks it for us prior to running the trial. This approach can be mixed and matched, where tupled and non-tupled trials can be ganged together with `.and` and unpicked into multiple arguments. When multiple trials are ganged together, it is possible to unpick individual tuples into clumps of arguments or leave then as a single tuple argument according to preference.
+
