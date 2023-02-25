@@ -12,5 +12,18 @@ A lot of these are based on a Haskell implementation, QuickCheck, and there are 
 
 1. [JUnit-Quickcheck](http://pholser.github.io/junit-quickcheck/site/1.0/) - not in the shrinking challenge, and follows the approach of QuickCheck, so you have to write your own shrinkage helpers if your test cases are of custom types. It integrates with JUnit5 using the Jupiter engine, and makes use of annotations.
 
-1. [Vavr Test](https://docs.vavr.io/#_property_checking) - not in the shrinking challenge, and does not support shrinking. The website documentation is very sparse - go look at the code (which has good Javadoc). It is a port of the core concepts of Scalacheck to Java, using the Vavr framework, even leaner and meaner than Americium!
+1. [Vavr Test](https://docs.vavr.io/#_property_checking) - does not support shrinking. The website documentation is very sparse - go look at the code (which has good Javadoc). It is a port of the core concepts of Scalacheck to Java, using the Vavr framework, even leaner and meaner than Americium!
 
+## Scala
+
+1.  [Scalacheck](https://scalacheck.org/) The incumbent tool in the Scala world. Can be used standalone or integrated with Scalatest. Documentation is fairly good, covering the basics; the assumption is that if you use Scala, most of the monadic DSL will be second nature. Not in the shrinking challenge, and as this follows the Quick Check approach, you have to write your own shrinkage helpers if your test cases are of custom types. Has its own assertion language, but the Scalatest integration uses Scalatest assertions instead.
+
+1. [Hedgehog](https://hedgehogqa.github.io/scala-hedgehog/) Lean and mean DSL approach, with integrated shrinking and its own assertion language - not in the shrinking challenge. Documentation is good. Has integrations with Minitest and MUnit.
+
+1. [Scalaprops](https://github.com/scalaprops/scalaprops)
+
+1. [Nyaya](https://github.com/japgolly/nyaya)
+
+1. [ZioTest](https://zio.dev/reference/test/property-testing/)
+
+There are several other such tools in the aforementioned shrinking challenge, including Hypothesis, so if you came here but have another language in mind, here's the link again: [The Shrinking Challenge](https://github.com/jlink/shrinking-challenge).
