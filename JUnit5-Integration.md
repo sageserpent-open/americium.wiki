@@ -62,7 +62,7 @@ public class TiersTest {
                                                                      feedSequence));
             });
 
-    @TrialsTest(trials = "testCases", casesLimit = 40)
+    @TrialsTest(trials = "testCases", casesLimit = 10)
     void tiersShouldRetainTheLargestElements(Tuple2<ImmutableList<Integer>,
             ImmutableList<Integer>> testCase) {
         final ImmutableList<Integer> queryValues = testCase._1();
@@ -107,7 +107,7 @@ public class TiersTest {
 We've decanted the trials instances into the test class, `TiersTest` as final static fields - they are immutable, so that fits nicely. The test code itself goes into a method that looks a lot like a test annotated with `@TrialsTest` instead of the usual `@Test` that ships with JUnit5:
 
 ```java
-@TrialsTest(trials = "testCases", casesLimit = 40)
+@TrialsTest(trials = "testCases", casesLimit = 10)
     void tiersShouldRetainTheLargestElements(Tuple2<ImmutableList<Integer>,
             ImmutableList<Integer>> testCase) .....
 ```
