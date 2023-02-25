@@ -116,7 +116,7 @@ If you've used `@ParameterisedTest` before, this should seem familiar - note tha
 
 The annotation parameters `trials` names the static field that has the trials instance used to supply the test cases; this is analogous to `@MethodSource`'s `value` parameter. The parameter `casesLimit` does the same thing as `.withLimit`, and there are parameters `complexity` and `shrinkageAttempts` too, if you need them.
 
-The results shown by IntelliJ are: ![](https://github.com/sageserpent-open/americium/blob/5533b42ddf5a8dd285a3c69c2f5c8c8b9d5e9043/screenshots/TiersInJUnit5TakeOne.png)
+The results shown by IntelliJ are: ![](https://github.com/sageserpent-open/americium/blob/4ced3f413c91ffee5e5587f48f137593cae03d93/screenshots/TiersInJUnit5.png)
 
 That's nice - we can see each trial's run, the test case passed to each trial and the output from each trial. Other IDEs have similar support for JUnit5. We can execute an individual trial in IntelliJ by right clicking on a trial, check your own favourite IDE for similar functionality.
 
@@ -168,6 +168,6 @@ public class SetMembershipPredicateTest {
 }
 ```
 
-Observe how we ganged together the three trials directly in the `@TrialsTest` annotation, so they can be unpicked directly into the test. Running it reveals trial failures:
+Observe how we ganged together the three trials directly in the `@TrialsTest` annotation, so they can be unpicked directly into the test. Running it reveals trial failures: ![](hhttps://github.com/sageserpent-open/americium/blob/4ced3f413c91ffee5e5587f48f137593cae03d93/screenshots/SetMembershipPredicateTest.png)
 
 
