@@ -16,7 +16,7 @@ A lot of these are based on a Haskell implementation, QuickCheck, and there are 
 
 ## Scala
 
-1.  [Scalacheck](https://scalacheck.org/) The incumbent tool in the Scala world. Can be used standalone or integrated with Scalatest. Documentation is fairly good, covering the basics; the assumption is that if you use Scala, most of the monadic DSL will be second nature. Not in the shrinking challenge, and as this follows the Quick Check approach, you have to write your own shrinkage helpers if your test cases are of custom types. Has its own assertion language, but the Scalatest integration uses Scalatest assertions instead.
+1.  [Scalacheck](https://scalacheck.org/) The incumbent tool in the Scala world. Can be used standalone or integrated with Scalatest. Documentation is fairly good, covering the basics; the assumption is that if you use Scala, most of the monadic DSL will be second nature. Not in the shrinking challenge, and as this follows the Quick Check approach, you have to write your own shrinkage helpers if your test cases are of custom types - the defaults ones can break and are disabled by default these days. Has its own assertion language, but the Scalatest integration uses Scalatest assertions instead.
 
 1. [Hedgehog](https://hedgehogqa.github.io/scala-hedgehog/) Lean and mean DSL approach, with integrated shrinking and its own assertion language - not in the shrinking challenge. Documentation is good. Has integrations with Minitest and MUnit.
 
