@@ -18,7 +18,7 @@ We always start with an API object that for Java folk is accessed via a static m
 
 The API objects both have a swathe of methods for getting a trials instance - we use `.integers` and supply lower and upper bounds to the test cases to supply.
 
-Here, we've used `System.out::println` as our parameterised test. Unless our test cases have a very poor implementation to `.toString`, it is unlikely that this 'test' can fail, but it is instructive to see the output:
+Here, we've used `System.out::println` as our parameterised test. Unless our test cases have a very poor implementation of `.toString`, it is unlikely that this 'test' can fail, but it is instructive to see the output:
 
 ```
 2
