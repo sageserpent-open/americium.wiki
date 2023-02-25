@@ -36,7 +36,7 @@ Topics:
 
 * [[JUnit5 Integration]]
 
-  _Follow the trendsetter_
+  _Going with the flow_
 
 * [[Techniques]]
 
