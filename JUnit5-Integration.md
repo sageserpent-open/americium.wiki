@@ -139,4 +139,35 @@ What happens if we use `@BeforeEach` and `@AfterEach` to annotate setup and tear
 
 By default JUnit5 uses per-method test lifecycle for its tests. This mandates that the trials instance named by `@TrialsTest` needs to be _static_, as should the setup and teardown methods annotated with `@BeforeEach` and `@AfterEach`. If we wanted to use non-static definitions, then the test lifecycle needs to be per-class - use `@TestInstance(TestInstance.Lifecycle.PER_CLASS)` on the test class.
 
+## Shrinkage
+
+Let's revisit the test for `PoorQualitySetMembershipPredicate`:
+
+```java
+public class SetMembershipPredicateTest {
+    private final static Trials<ImmutableList<Long>> lists =
+            Trials.api().longs().immutableLists();
+
+    private final static Trials<Long> longs = Trials.api().longs();
+
+    @TrialsTest(trials = {"lists", "longs", "lists"}, casesLimit = 10)
+    void setMembershipShouldBeRecognisedByThePredicate(
+            ImmutableList<Long> leftHandList, long additionalLongToSearchFor,
+            ImmutableList<Long> rightHandList) {
+        final Predicate<Long> systemUnderTest =
+                new PoorQualitySetMembershipPredicate(ImmutableList
+                                                              .builder()
+                                                              .addAll(leftHandList)
+                                                              .add(additionalLongToSearchFor)
+                                                              .addAll(rightHandList)
+                                                              .build());
+
+        assertThat(systemUnderTest.test(additionalLongToSearchFor),
+                   is(true));
+    }
+}
+```
+
+Observe how we ganged together the three trials directly in the `@TrialsTest` annotation, so they can be unpicked directly into the test. Running it reveals trial failures:
+
 
