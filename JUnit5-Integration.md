@@ -1,4 +1,4 @@
-# _Follow the trendsetter_
+# _Going with the flow_
 
 Americium takes a lean and mean approach; other than supplying test cases and shrinking them down, it doesn't have much to say about how we want to structure tests, what kind of assertion language to use, the best approach to sharing tests between implementations, setup and teardown and so forth.
 
