@@ -135,3 +135,8 @@ Picking apart the `Tuple2` looks a bit hokey - it turns out we can do better her
 
 The integration matches the two arguments with a tupled test case and unpicks it for us prior to running the trial. This approach can be mixed and matched, where tupled and non-tupled trials can be ganged together with `.and` and unpicked into multiple arguments. When multiple trials are ganged together, it is possible to unpick individual tuples into clumps of arguments or leave then as a single tuple argument according to preference.
 
+What happens if we use `@BeforeEach` and `@AfterEach` to annotate setup and teardown methods, respectively? The integration will execute test setup before each trial and teardown after each trial - so each trial gets its own clean environment to run in. `@BeforeAll` and `@AfterAll` run prior to all tests in the test suite, be they annotated with `@Test`, `@ParameterizedTest` or `@TrialsTest`.
+
+By default JUnit5 uses per-method test lifecycle for its tests. This mandates that the trials instance named by `@TrialsTest` needs to be _static_, as should the setup and teardown methods annotated with `@BeforeEach` and `@AfterEach`. If we wanted to use non-static definitions, then the test lifecycle needs to be per-class - use `@TestInstance(TestInstance.Lifecycle.PER_CLASS)` on the test class.
+
+
