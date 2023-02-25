@@ -116,3 +116,4 @@ If you've used `@ParameterisedTest` before, this should seem familiar - note tha
 
 The annotation parameters `trials` names the static field that has the trials instance used to supply the test cases; this is analogous to `@MethodSource`'s `value` parameter. The parameter `casesLimit` does the same thing as `.withLimit`, and there are parameters `complexity` and `shrinkageAttempts` too, if you need them.
 
+The results are: ![](./screenshots/TiersInJUnit5TakeOne.png)
