@@ -175,3 +175,7 @@ Running it reveals trial failures: ![](https://github.com/sageserpent-open/ameri
 The second trial failed, then Americium went into shrinkage mode, which is made evident in the test case display. It is important to highlight shrinkage mode, as trying to right click on a trial run as part of shrinkage will in general **not** manage to run its test case again; only trials run up to and including the first failure can be directly re-run from the IDE, this is a quirk of how JUnit5 works under the hood.
 
 We also see the final test failure with the maximally shrunk case and a way of reproducing it. The use of the Java properties `trials.recipeHash` and `trials.recipe` works with the JUnit5 integration in the same way as in standalone mode.
+
+## @ConfiguredTrialsTest
+
+For more flexibility in configuration, there is another test annotation, `@ConfiguredTrialsTest` that works with instances of `SupplyToSyntax` instead of `Trials`. Its use is pretty much the same as for `@TrialsTest`, only you use `.withStrategy` etc to configure your `SupplyToSyntax` instance to be just so. You can only refer to one instance of `SupplyToSyntax`, so if you want to use multiple trials, gang them together first with `.and` and then call `.withStrategy` or '.withLimit`.
