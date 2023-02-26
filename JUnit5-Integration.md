@@ -183,4 +183,4 @@ For more flexibility in configuration, there is another test annotation, `@Confi
 You can only refer to one instance of `SupplyToSyntax`, so if you want to use multiple trials, gang them together first with `.and` and then call `.withStrategy` or `withLimit`.
 
 ***
-[Next topic...](https://github.com/sageserpent-open/americium/wiki/Techniques)
+Next topic: [Techniques...](https://github.com/sageserpent-open/americium/wiki/Techniques)
