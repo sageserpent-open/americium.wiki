@@ -155,4 +155,5 @@ There is a `TrialsApi.chooseWithWeights` to complement `TrialsApi.alternateWithW
 
 The generation of the even and odd numbers can be simplified and made more powerful - on to the next section...
 
-
+***
+[Next topic...](https://github.com/sageserpent-open/americium/wiki/Building-up-test-cases)
