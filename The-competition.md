@@ -26,4 +26,4 @@ A lot of these are based on a Haskell implementation, QuickCheck, and there are 
 
 1. [ZioTest](https://zio.dev/reference/test/property-testing/)
 
-There are several other such tools in the aforementioned shrinking challenge, including Hypothesis, so if you came here but have another language in mind, here's the link again: [The Shrinking Challenge](https://github.com/jlink/shrinking-challenge).
+There are several other such tools in the aforementioned shrinking challenge, including Hypothesis, so if you came here but had another language in mind, here's the link again: [The Shrinking Challenge](https://github.com/jlink/shrinking-challenge).
