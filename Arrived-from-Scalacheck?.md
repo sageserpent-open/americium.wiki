@@ -32,5 +32,17 @@ Instead of using the companion object `Gen`, either import `Trials.api` or use a
 * `Gen.containerOf` becomes `<character trials instance>.several`
 * `Gen.containerOfN` becomes `<character trials instance>.lotsOfSize`
 
+### `Gen` as a monad
+
+`Trials` is a monad too, with a stack-safe implementation. It has a typeclass instance for Cats' `Monad`. So you can `map`, `flatMap`, `filter` and `mapFilter` till you drop.
+
+### Plugging in test lambdas
+
+Throw away `Prop.forAll` and call `<trials instance>.withLimit(<limit>).supplyTo` instead.
+
+If you have several `Gen` instances, then gang together the corresponding trials with `.and`:
+
+`(<trials one> and <trials two> and <trials three>).withLimit(<limit>).supplyTo`.
+
 ***
 Next topic: [Design and Implementation...](https://github.com/sageserpent-open/americium/wiki/Design-and-Implementation)
