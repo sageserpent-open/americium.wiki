@@ -21,7 +21,7 @@ Instead of using the companion object `Gen`, import `Trials.api`...
 * `Gen.frequency` becomes `api.chooseWithWeights`
 * `Gen.failed` becomes `api.impossible`
 * `Gen.sequence` becomes `api.sequences` (Note the plural!)
-
+* `Gen.option` becomes `<trials>.options`
 
 ***
 Next topic: [Design and Implementation...](https://github.com/sageserpent-open/americium/wiki/Design-and-Implementation)
