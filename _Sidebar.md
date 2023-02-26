@@ -1,4 +1,4 @@
-Start here: [Project README](https://github.com/sageserpent-open/americium)
+Start here: [Project README](https://github.com/sageserpent-open/americium#readme)
 
 Topics: 
 
