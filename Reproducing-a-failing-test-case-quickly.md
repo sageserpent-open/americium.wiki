@@ -243,3 +243,6 @@ This is a useful practice when we want to gain confidence in our testing - if we
 
 When we try it out, the test _passes_. That's not good, because now there really is a fault. Let's come back to this in a later topic, we can do better by tweaking the trials setup a little. What might the issue be, and how hard would it be to make a test case that exposes the fault?
 
+***
+
+[Next topic...](https://github.com/sageserpent-open/americium/wiki/All-about-shrinkage)
