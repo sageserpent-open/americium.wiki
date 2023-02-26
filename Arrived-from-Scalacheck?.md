@@ -4,4 +4,4 @@ Placeholder
 
 
 ***
-[Next topic...](https://github.com/sageserpent-open/americium/wiki/Introducing-Americium-to-your-tests)
+Next topic: [Design and Implementation...](https://github.com/sageserpent-open/americium/wiki/Design-and-Implementation)
