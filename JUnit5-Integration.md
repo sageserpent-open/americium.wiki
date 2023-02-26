@@ -112,7 +112,7 @@ We've decanted the trials instances into the test class, `TiersTest` as final st
             ImmutableList<Integer>> testCase) .....
 ```
 
-If you've used `@ParameterisedTest` before, this should seem familiar - note that Americium's integration is simpler; ``@ParameterisedTest` needs a supporting `@ValueSource` / `@MethodSource` or something similar to set up the injection of test cases, whereas `@TrialsTest` does it all in one place.
+If you've used `@ParameterisedTest` before, this should seem familiar - note that Americium's integration is simpler; `@ParameterisedTest` needs a supporting `@ValueSource` / `@MethodSource` or something similar to set up the injection of test cases, whereas `@TrialsTest` does it all in one place.
 
 The annotation parameters `trials` names the static field that has the trials instance used to supply the test cases; this is analogous to `@MethodSource`'s `value` parameter. The parameter `casesLimit` does the same thing as `.withLimit`, and there are parameters `complexity` and `shrinkageAttempts` too, if you need them.
 
