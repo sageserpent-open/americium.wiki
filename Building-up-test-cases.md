@@ -270,3 +270,5 @@ The result is a bit rough around the edges, but can be improved - try experiment
 50
 ```
 
+***
+[Next topic...](https://github.com/sageserpent-open/americium/wiki/Multi-parameter-tests)
