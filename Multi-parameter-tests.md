@@ -84,4 +84,4 @@ class AwesomeSetMembershipPredicate<Element extends Comparable<Element>> impleme
 That passes the test nicely.
 
 ***
-[Next topic...](https://github.com/sageserpent-open/americium/wiki/Reproducing-a-failing-test-case-quickly)
+Next topic: [Reproducing a failing test case quickly...](https://github.com/sageserpent-open/americium/wiki/Reproducing-a-failing-test-case-quickly)
