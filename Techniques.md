@@ -3,4 +3,4 @@
 TBD.
 
 ***
-[Next topic...](https://github.com/sageserpent-open/americium/wiki/The-competition)
+Next topic: [The competition...](https://github.com/sageserpent-open/americium/wiki/The-competition)
