@@ -245,4 +245,4 @@ When we try it out, the test _passes_. That's not good, because now there really
 
 ***
 
-[Next topic...](https://github.com/sageserpent-open/americium/wiki/All-about-shrinkage)
+Next topic: [All about shrinkage...](https://github.com/sageserpent-open/americium/wiki/All-about-shrinkage)
