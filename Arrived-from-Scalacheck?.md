@@ -56,5 +56,9 @@ Substitute for `Test.Parameters.withMaxSize` with `<trials instance>.withComplex
 
 Substitute `Gen.size` with `api.complexities`. This will reveal the appropriate complexity to your own code that builds up trials. Typically this is done in a flat-map: `api.complexities.flatMap(complexity => <trials expression using the complexity>)`.
 
+### Custom `Shrink` instances
+
+Delete them and dance a jig!
+
 ***
 Next topic: [Design and Implementation...](https://github.com/sageserpent-open/americium/wiki/Design-and-Implementation)
