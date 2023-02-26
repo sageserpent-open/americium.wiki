@@ -92,7 +92,7 @@ The target scalar value doesn't have to zero - we can set our own non-zero value
 
 ```java
 try {
-    api().doubles(-1e10, 1e10, 152.753).withLimit(50).supplyTo(input -> {
+    api().doubles(-1e10, 1e10, -152.753).withLimit(50).supplyTo(input -> {
         double root = Math.sqrt(input);
         try {
             assertThat(Double.isNaN(root), is(false));
