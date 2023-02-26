@@ -276,4 +276,4 @@ For the ultimate in shrinkage control, we have:
 It works in a similar fashion to the callback provided to `.withStrategy`, and both can be used in conjunction. Consult the `ShrinkageStop` interface's Javadoc.
 
 ***
-[Next topic...](https://github.com/sageserpent-open/americium/wiki/Awkward-tests)
+Next topic: [Awkward tests...](https://github.com/sageserpent-open/americium/wiki/Awkward-tests)
