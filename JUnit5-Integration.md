@@ -181,3 +181,6 @@ We also see the final test failure with the maximally shrunk case and a way of r
 For more flexibility in configuration, there is another test annotation, `@ConfiguredTrialsTest` that works with instances of `SupplyToSyntax` instead of `Trials`. Its use is pretty much the same as for `@TrialsTest`, only you use `.withStrategy` etc to configure your `SupplyToSyntax` instance to be just so.
 
 You can only refer to one instance of `SupplyToSyntax`, so if you want to use multiple trials, gang them together first with `.and` and then call `.withStrategy` or `withLimit`.
+
+***
+[Next topic...](https://github.com/sageserpent-open/americium/wiki/Techniques)
