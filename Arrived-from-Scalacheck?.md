@@ -60,5 +60,27 @@ Substitute `Gen.size` with `api.complexities`. This will reveal the appropriate 
 
 Delete them and dance a jig!
 
+### Scalacheck-Shapeless
+
+Your auto-derivation needs are met by `com.sageserpent.americium.Factory`, which uses the marvellous Magnolia library under the hood.
+
+If you have a case class hierarchy rooted at `Root` and you want `Trials<Root>`, then pull in an implicitly derived instance via:
+
+Scala 2.13
+
+```scala
+implicitly[Factory[Root]].trials
+```
+
+Scala 3
+
+```scala
+given evidence: Factory[Root] = Factory.autoDerived // May need this if `Root` has a recursive definition like, say, `List[T]`.
+
+implicitly[Factory[Root]].trials
+```
+
+As with Scalacheck-Shapeless, you will probably need to supply a few of your own implicit definitions to bootstrap the auto-derivation, its the same drill only this time it is evidences for various `Factory[T]` instantiations that you need to supply.
+
 ***
 Next topic: [Design and Implementation...](https://github.com/sageserpent-open/americium/wiki/Design-and-Implementation)
