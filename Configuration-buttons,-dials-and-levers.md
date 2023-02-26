@@ -274,3 +274,6 @@ For the ultimate in shrinkage control, we have:
 ```<trials instance>.withLimit(10).withShrinkageAttemptsLimit(<shrinkage stop>).supplyTo(<test lambda>);```
 
 It works in a similar fashion to the callback provided to `.withStrategy`, and both can be used in conjunction. Consult the `ShrinkageStop` interface's Javadoc.
+
+***
+[Next topic...](https://github.com/sageserpent-open/americium/wiki/Awkward-tests)
