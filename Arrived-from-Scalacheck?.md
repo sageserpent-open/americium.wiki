@@ -44,5 +44,17 @@ If you have several `Gen` instances, then gang together the corresponding trials
 
 `(<trials one> and <trials two> and <trials three>).withLimit(<limit>).supplyTo`.
 
+### `Test.Parameters`
+
+Substitute for `Test.Parameters.withMinSuccessfulTests` and `Test.Parameters.withMaxDiscardRatio` with `<trials instance>.withStrategy(_ => CasesLimitStrategy.counted(<maximumNumberOfCases>, <maximumStarvationRatio>))`.
+
+Substitute for `Test.Parameters.withInitialSeed` with `<trials instance>.withSeed`.
+
+Substitute for `Test.Parameters.withMaxSize` with `<trials instance>.withComplexityLimit`.
+
+### Sized generators
+
+Substitute `Gen.size` with `api.complexities`. This will reveal the appropriate complexity to your own code that builds up trials. Typically this is done in a flat-map: `api.complexities.flatMap(complexity => <trials expression using the complexity>)`.
+
 ***
 Next topic: [Design and Implementation...](https://github.com/sageserpent-open/americium/wiki/Design-and-Implementation)
