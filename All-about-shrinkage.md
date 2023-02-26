@@ -1,6 +1,6 @@
 # _What it means and how it is achieved_
 
-We've mentioned shrinkage of test cases that fail their trials, and we know that Americium carries on trialling test cases until it settles on a maximally shrunk test case, at which point it lets the exception out, wrapped up inside a `TrialsFactoring.TrialsException`. So far, the examples of shrunk test cases look sensible enough, and they could be seen to improve when Americium is given a better budget via `.withLimit` - but what does shrinkage really mean?
+We've mentioned shrinkage of test cases that fail their trials, and we know that Americium carries on trialing test cases until it settles on a maximally shrunk test case, at which point it lets the exception out, wrapped up inside a `TrialsFactoring.TrialsException`. So far, the examples of shrunk test cases look sensible enough, and they could be seen to improve when Americium is given a better budget via `.withLimit` - but what does shrinkage really mean?
 
 There are two aspects to shrinking a test case:
 1. The _distance_ of a scalar value from some choice of a maximally shrunk value.
