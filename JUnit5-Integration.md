@@ -6,7 +6,7 @@ However, JUnit is commonly used in Java development, and it is likely that your 
 
 Now, the support for parameterised testing in JUnit5 out of the box is nice, but rudimentary - either we have to supply the test cases by hand as an explicit list in code or a file, or generate them in some arbitrary manner that JUnit5 does not help with. There is no concept of test case shrinkage either - the individual tests either pass or fail, and that's it.
 
-It does generalise test setup and teardown to work with each test run, and it looks cool though to see lots of test runs in IntelliJ though...
+It does generalise test setup and teardown to work with each test run, and it looks cool though to see lots of test runs in IntelliJ...
 
 Not be outdone, Americium offers an _optional_ integration with JUnit5 that expresses the trials framework in a similar fashion to `@ParameterizedTest` - this includes the support for generalising setup and teardown and the funky IDE integration.
 
