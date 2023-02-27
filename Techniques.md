@@ -50,17 +50,25 @@ Now we could simply force the issue by restricting those query values down to a 
 There is a trick to encourage duplication of values in collections:
 
 ```java
-    private final static Trials<ImmutableList<Integer>> queryValueLists =
-            api().integers(1, 10).flatMap(size -> api()
-                    .integers()
-                    .immutableListsOfSize(size)
-                    .flatMap(choices -> api().alternate(api().choose(choices),
-                                                        api().choose(choices),
-                                                        api().integers())
-                                             .immutableListsOfSize(size)));
+    private final static Trials<ImmutableList<Integer>> queryValueLists = api()
+            .integers(1, 10)
+            .flatMap(numberOfChoices -> api()
+                    .integers(-1000, 1000)
+                    .immutableListsOfSize(
+                            numberOfChoices)
+                    .flatMap(choices -> api()
+                            .choose(choices)
+                            .immutableListsOfSize(
+                                    numberOfChoices)));
 ```
 
-This works by selecting a list size with the outer flat-map, then it makes a group of choices of that many arbitrary integers; each possible choice is picked up in the inner flat-map, where an alternation picks between either two possibilities based on the same choice of values, or some arbitrary integer. The values picked from the alternation are then made into a list _specific to the choice_.
+What we are doing here is to make choices of integer values in the outer flat-map sequence, then inject a _specific_ choice into the inner flat-map. That inner flat-map then builds a list whose elements are taken from the specific choice, so there is a high probability of duplication, as we are taking building a list with `size` elements out of `size` choices.
+
+Pushing the limit up to a modest 30 yields:
+
+![](https://github.com/sageserpent-open/americium/blob/329e894664eb183af43e48d84a5be239d6994f5a/screenshots/TiersInJUnit5WithBetterDuplicateValueGeneration.png)
+
+That's just 69 trials to result in the optimally shrunk case, much better.
 
 ***
 Next topic: [The competition...](https://github.com/sageserpent-open/americium/wiki/The-competition)
