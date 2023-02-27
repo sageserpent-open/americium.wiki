@@ -531,7 +531,7 @@ Test.whenever(<some Boolean guard precondition>, () -> {<block of guarded test c
 
 This wraps `Trials.reject` under the hood, but reads nicely in situations where it's easy to evaluate the precondition before actually hitting the 'real' test code.
 
-Before we move on, did you notice that there is a bug lurking in the `Bank` implementation? It certainly passes the test, but maybe we should write an extra test. (HINT: what would happen if we changed the test plans to allow two back-to-back lifecycles?)
+Before we move on, did you notice that there is a bug lurking in the `Bank` implementation? It certainly passes the test, but maybe we should write an extra test. (HINT: what would happen if we changed the test plans to allow two back-to-back lifecycles sharing the same account ID?)
 
 ***
 Next topic: [JUnit5 Integration...](https://github.com/sageserpent-open/americium/wiki/JUnit5-Integration)
