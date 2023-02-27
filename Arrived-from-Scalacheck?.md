@@ -27,10 +27,10 @@ Instead of using the companion object `Gen`, either import `Trials.api` or use a
 * `Gen.either` becomes `<trials instance>.or`
 * `Gen.stringOf` becomes `<character trials instance>.several` (Calling `several` on a character trials will build string trials by default.)
 * `Gen.stringOfN` becomes `<character trials instance>.lotsOfSize` (Calling `lotsOfSize` on a character trials will build string trials by default.)
-* `Gen.listOf` becomes `<character trials instance>.lists`
-* `Gen.listOfN` becomes `<character trials instance>.listsOfSize`
-* `Gen.containerOf` becomes `<character trials instance>.several`
-* `Gen.containerOfN` becomes `<character trials instance>.lotsOfSize`
+* `Gen.listOf` becomes `<trials instance>.lists`
+* `Gen.listOfN` becomes `<trials instance>.listsOfSize`
+* `Gen.containerOf` becomes `<trials instance>.several`
+* `Gen.containerOfN` becomes `<trials instance>.lotsOfSize`
 
 ### `Gen` as a monad
 
