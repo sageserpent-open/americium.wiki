@@ -137,7 +137,7 @@ The integration matches the two arguments with a tupled test case and unpicks it
 
 What happens if we use `@BeforeEach` and `@AfterEach` to annotate setup and teardown methods, respectively? The integration will execute test setup before each trial and teardown after each trial - so each trial gets its own clean environment to run in. `@BeforeAll` and `@AfterAll` run prior to all tests in the test suite, be they annotated with `@Test`, `@ParameterizedTest` or `@TrialsTest`.
 
-By default JUnit5 uses per-method test lifecycle for its tests. This mandates that the trials instance named by `@TrialsTest` needs to be _static_, as should the setup and teardown methods annotated with `@BeforeEach` and `@AfterEach`. If we wanted to use non-static definitions, then the test lifecycle needs to be per-class - use `@TestInstance(TestInstance.Lifecycle.PER_CLASS)` on the test class.
+By default JUnit5 uses per-method test lifecycle for its tests. This mandates that the trials instance named by `@TrialsTest` needs to be _static_, as should the setup and teardown methods annotated with `@BeforeEach` and `@AfterEach`. If we wanted to use non-static definitions, then the test lifecycle would need to be per-class - use `@TestInstance(TestInstance.Lifecycle.PER_CLASS)` on the test class.
 
 ## Shrinkage
 
