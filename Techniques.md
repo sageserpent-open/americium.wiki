@@ -34,5 +34,20 @@ This yields:
 
 Don't be fooled by the times reported for the tests - IntelliJ has a nervous breakdown while it processes the 89490 trials over all of the cycles and takes a while to recover. Fortunately all of the individual trials were quite snappy, but imagine if there was some IO involved in the test - that would take a _long_ time to run.
 
+We can see the problem now: this is something to do with adjacent duplicates being presented to the tiers instance; the thing is, we allow the query values to vary all over the place:
+
+```java
+    private final static Trials<ImmutableList<Integer>> queryValueLists = api()
+            .integers(-1000, 1000)
+            .immutableLists()
+            .filter(list -> !list.isEmpty());
+```
+
+So yes, Americium will eventually generated duplicates, but we need to be patient. Very patient.
+
+Now we could simply force the issue by restricting those query values down to a small range, say -1 to 1, but even that requires the limit to be increased, and we want to have the full generality in our test and go stomping around over lots of integers.
+
+
+
 ***
 Next topic: [The competition...](https://github.com/sageserpent-open/americium/wiki/The-competition)
