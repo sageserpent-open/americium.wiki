@@ -43,7 +43,7 @@ We can see the problem now: this is something to do with adjacent duplicates bei
             .filter(list -> !list.isEmpty());
 ```
 
-So yes, Americium will eventually generated duplicates, but we need to be patient. Very patient.
+So yes, Americium will eventually generate duplicates, but we need to be patient. Very patient.
 
 Now we could simply force the issue by restricting those query values down to a small range, say -1 to 1, but even that requires the limit to be increased, and we want to have the full generality in our test and go stomping around over lots of integers.
 
