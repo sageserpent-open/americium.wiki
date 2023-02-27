@@ -47,7 +47,20 @@ So yes, Americium will eventually generated duplicates, but we need to be patien
 
 Now we could simply force the issue by restricting those query values down to a small range, say -1 to 1, but even that requires the limit to be increased, and we want to have the full generality in our test and go stomping around over lots of integers.
 
+There is a trick to encourage duplication of values in collections:
 
+```java
+    private final static Trials<ImmutableList<Integer>> queryValueLists =
+            api().integers(1, 10).flatMap(size -> api()
+                    .integers()
+                    .immutableListsOfSize(size)
+                    .flatMap(choices -> api().alternate(api().choose(choices),
+                                                        api().choose(choices),
+                                                        api().integers())
+                                             .immutableListsOfSize(size)));
+```
+
+This works by selecting a list size with the outer flat-map, then it makes a group of choices of that many arbitrary integers; each possible choice is picked up in the inner flat-map, where an alternation picks between either two possibilities based on the same choice of values, or some arbitrary integer. The values picked from the alternation are then made into a list _specific to the choice_.
 
 ***
 Next topic: [The competition...](https://github.com/sageserpent-open/americium/wiki/The-competition)
