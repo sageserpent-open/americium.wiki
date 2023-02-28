@@ -128,7 +128,55 @@ A neat trick is to tap into the complexity measure of the trial being built up -
 We do this using `TrialsApi.complexities` - this snoops inside Americium's implementation and yields the level of complexity reached at some point in a trials formulation:
 
 ```java
+class Module {
+    public static Trials<Group> groups() {
+        final Trials<String> groupNames =
+                api()
+                        .complexities()
+                        .map(complexity -> String.format("Group-%d",
+                                                         complexity));
+
+        final Trials<String> participantNames =
+                api()
+                        .complexities()
+                        .map(complexity -> String.format("Participant-%d",
+                                                         complexity));
+
+
+        final Trials<ImmutableList<Either<Group, String>>> memberLists =
+                api()
+                        .delay(Module::groups)
+                        .or(participantNames)
+                        .immutableLists();
+
+        return groupNames.flatMap(name -> memberLists.map(members -> new Group(
+                name,
+                members)));
+    }
+}
+
+Module.groups().withLimit(10).supplyTo(group -> {
+    System.out.println(group);
+    group.checkUniquenessOfNames();
+});
 ```
+
+This test passes nicely:
+
+```
+Group: Group-0, maximum depth: 2, members: ([Group: Group-2, maximum depth: 1, members: ([])])
+Group: Group-0, maximum depth: 1, members: ([])
+Group: Group-0, maximum depth: 1, members: ([Participant-2])
+Group: Group-0, maximum depth: 1, members: ([Participant-4, Participant-2])
+Group: Group-0, maximum depth: 6, members: ([Participant-72, Participant-70, Group: Group-14, maximum depth: 5, members: ([Group: Group-33, maximum depth: 4, members: ([Group: Group-49, maximum depth: 3, members: ([Participant-65, Group: Group-59, maximum depth: 2, members: ([Group: Group-61, maximum depth: 1, members: ([])]), Group: Group-54, maximum depth: 1, members: ([Participant-56]), Group: Group-51, maximum depth: 1, members: ([])]), Group: Group-35, maximum depth: 2, members: ([Group: Group-43, maximum depth: 1, members: ([Participant-45]), Group: Group-40, maximum depth: 1, members: ([]), Group: Group-37, maximum depth: 1, members: ([])])]), Group: Group-23, maximum depth: 2, members: ([Participant-30, Group: Group-25, maximum depth: 1, members: ([Participant-27])]), Group: Group-20, maximum depth: 1, members: ([]), Participant-18, Participant-16]), Participant-12, Group: Group-9, maximum depth: 1, members: ([]), Participant-7, Group: Group-2, maximum depth: 1, members: ([Participant-4])])
+Group: Group-0, maximum depth: 5, members: ([Participant-24, Participant-22, Group: Group-10, maximum depth: 4, members: ([Group: Group-12, maximum depth: 3, members: ([Group: Group-14, maximum depth: 2, members: ([Group: Group-16, maximum depth: 1, members: ([])])])]), Group: Group-5, maximum depth: 1, members: ([Participant-7]), Group: Group-2, maximum depth: 1, members: ([])])
+Group: Group-0, maximum depth: 4, members: ([Group: Group-17, maximum depth: 1, members: ([]), Participant-15, Participant-13, Group: Group-2, maximum depth: 3, members: ([Group: Group-4, maximum depth: 2, members: ([Participant-9, Group: Group-6, maximum depth: 1, members: ([])])])])
+Group: Group-0, maximum depth: 3, members: ([Group: Group-4, maximum depth: 2, members: ([Group: Group-6, maximum depth: 1, members: ([Participant-14, Participant-12, Participant-10, Participant-8])]), Participant-2])
+Group: Group-0, maximum depth: 2, members: ([Participant-11, Group: Group-2, maximum depth: 1, members: ([Participant-8, Participant-6, Participant-4])])
+Group: Group-0, maximum depth: 2, members: ([Group: Group-4, maximum depth: 1, members: ([]), Participant-2])
+```
+
+Note how complexity is **not** just a measure of say, distance of a subcomponent from the top-level group - if you consider a group as a kind of tree structure, then each subtree belonging to the same group will get its own unique assignments of complexities.
 
 ***
 Next topic: [The competition...](https://github.com/sageserpent-open/americium/wiki/The-competition)
