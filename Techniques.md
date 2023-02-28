@@ -70,7 +70,7 @@ Pushing the limit up to a modest 30 yields:
 
 That's just 69 trials to result in the optimally shrunk case, much better.
 
-## Using Complexity when building `Trials`
+## Using complexity when building `Trials`
 
 Here'a a model of a group of participants, extended to allow subgroups to be made members of groups too. Typical corporate distribution list stuff.
 
