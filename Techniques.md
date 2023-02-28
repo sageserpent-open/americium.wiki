@@ -178,7 +178,10 @@ Group: Group-0, maximum depth: 2, members: ([Group: Group-4, maximum depth: 1, m
 
 Note how complexity is **not** just a measure of say, distance of a subcomponent from the top-level group - if you consider a group as a kind of tree structure, then each subtree belonging to the same group will get its own unique assignments of complexities.
 
+
 Complexity can also be used to modulate the formulation of a trials, so that as the overall trial being built gets more complex, fewer alternatives are provided, or recursion becomes less likely. This is handy when we want a potentially complex data structure to show some interesting top level variation from one trial to another, but not to get insanely complex at all levels.
+
+Going further, if you find that you have a recursive formulation of a trials and it just generates a few test cases and then exceeds the complexity limit forever after, then you can use this technique to arrest the recursion before it gets out of hand. Use `TrialsApi.alternateWithWeights` with a weight of some small integer for the recursion and a weight of the complexity for the terminating trials formulation; as the complexity rises, recursion becomes less likely, so the test cases don't grow out of control.
 
 ***
 Next topic: [The competition...](https://github.com/sageserpent-open/americium/wiki/The-competition)
