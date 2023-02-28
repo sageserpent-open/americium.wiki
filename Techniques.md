@@ -123,6 +123,14 @@ public class Group {
 
 When we test over instances of `Group`, we want to build up some decent structure for our test cases, so some kind of recursive formulation comes to mind. All very well, except that we expect the groups and participants that are direct or indirect members of our top-level group to have unique names. How do we ensure this when names are presumably chosen arbitrarily?
 
+Yes, we could do something like this:
+
+```java
+api().delay(() -> api().only(UUID.randomUUID())).map(UUID::toString)
+```
+
+That gives us unique names, but they are unreadable - our tiny human minds prefer simple readable things like small integers! The lack of repeatability between runs due to using `UUID` is also annoying.
+
 A neat trick is to tap into the complexity measure of the trial being built up - when we build up a complex data structure via flat-mapping, each contribution to the overall structure adds another degree of complexity. So if we keep track of the complexity as the trial is being built up, we will get a unique complexity value for each new piece added into the overall test case.
 
 We do this using `TrialsApi.complexities` - this snoops inside Americium's implementation and yields the level of complexity reached at some point in a trials formulation:
