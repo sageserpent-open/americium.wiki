@@ -70,5 +70,65 @@ Pushing the limit up to a modest 30 yields:
 
 That's just 69 trials to result in the optimally shrunk case, much better.
 
+## Using Complexity when building `Trials`
+
+Here'a a model of a group of participants, extended to allow subgroups to be made members of groups too. Typical corporate distribution list stuff.
+
+```java
+public class Group {
+    private final String name;
+
+    private final List<Either<Group, String>> members;
+
+    public Group(String name, List<Either<Group, String>> members) {
+        this.name = name;
+        this.members = members;
+    }
+
+    public void checkUniquenessOfNames() {
+        gatherNamesInto(new HashSet<>());
+    }
+
+    void gatherNamesInto(Set<String> gatheredNames) {
+        Preconditions.checkState(gatheredNames.add(name));
+
+        members.forEach(either -> either.bipeek(
+                group -> group.gatherNamesInto(gatheredNames),
+                participant -> {
+                    Preconditions.checkState(gatheredNames.add(participant));
+                }));
+    }
+
+    public int maximumDepth() {
+        return 1 + members
+                .stream()
+                .map(either -> either.fold(Group::maximumDepth,
+                                           unused -> 0))
+                .reduce(0, Integer::max);
+    }
+
+    @Override
+    public String toString() {
+        return String.format("Group: %s, maximum depth: %d, members: (%s)",
+                             name,
+                             maximumDepth(),
+                             members
+                                     .stream()
+                                     .map(either -> either.fold(Group::toString,
+                                                                Function.identity()))
+                                     .collect(Collectors.toList()));
+    }
+}
+```
+
+When we test over instances of `Group`, we want to build up some decent structure for our test cases, so some kind of recursive formulation comes to mind. All very well, except that we expect the groups and participants that are direct or indirect members of our top-level group to have unique names. How do we ensure this when names are presumably chosen arbitrarily?
+
+A neat trick is to tap into the complexity measure of the trial being built up - when we build up a complex data structure via flat-mapping, each contribution to the overall structure adds another degree of complexity. So if we keep track of each the complexity as the trial is being built up, we will get a unique complexity value for each new piece added into the overall test case.
+
+We do this using `TrialsApi.complexities` - this snoops inside Americium's implementation and yields the level of complexity reached at some point in a trials formulation:
+
+```java
+```
+
 ***
 Next topic: [The competition...](https://github.com/sageserpent-open/americium/wiki/The-competition)
