@@ -178,5 +178,7 @@ Group: Group-0, maximum depth: 2, members: ([Group: Group-4, maximum depth: 1, m
 
 Note how complexity is **not** just a measure of say, distance of a subcomponent from the top-level group - if you consider a group as a kind of tree structure, then each subtree belonging to the same group will get its own unique assignments of complexities.
 
+Complexity can also be used to modulate the formulation of a trials, so that as the overall trial being built gets more complex, fewer alternatives are provided, or recursion becomes less likely. This is handy when we want a potentially complex data structure to show some interesting top level variation from one trial to another, but not to get insanely complex at all levels.
+
 ***
 Next topic: [The competition...](https://github.com/sageserpent-open/americium/wiki/The-competition)
