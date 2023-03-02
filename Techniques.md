@@ -227,7 +227,85 @@ Note the presence of duplicates too, that's nice.
 
 Now we have that, we can test yet another sorting algorithm by permuting these test cases, feeding them into the sorting algorithm and verifying that what comes out is the same as what we started with.
 
+Here's an example where we take `0 until size`, permute it, then feed it to a test that will fail if at least two adjacent elements are not in non-strict ascending order:
 
+```scala
+def permutationIndices(numberOfElements: Int): Trials[Seq[Int]] = {
+  require(0 <= numberOfElements)
+
+  numberOfElements match {
+    case 0 => api.only(Seq.empty)
+    case 1 => api.only(Seq(0))
+    case _ =>
+      api.integers(0, numberOfElements - 1).flatMap { partitionIndex =>
+        permutationIndices2(numberOfElements - 1).map { indices =>
+          partitionIndex +: indices
+            .map(index => if (partitionIndex <= index) 1 + index else index)
+        }
+      }
+  }
+}
+
+val permutations: Trials[SortedMap[Int, Int]] =
+  api.only(15).flatMap { size =>
+    val sourceCollection = 0 until size
+
+    permutationIndices(size).map(indices => {
+      val permutation = SortedMap.from(indices.zip(sourceCollection))
+
+      assert(permutation.size == size)
+
+      assert(SortedSet.from(permutation.values).toSeq == sourceCollection)
+
+      permutation
+    })
+  }
+
+try {
+  permutations
+    .withLimit(15)
+    .supplyTo { permuted =>
+      Trials.whenever(permuted.nonEmpty) {
+        permuted.values zip permuted.values.tail foreach { case (left, right) =>
+          if (left > right) {
+            println(permuted.values)
+
+            throw new RuntimeException
+          }
+        }
+      }
+    }
+} catch {
+  case exception: permutations.TrialException =>
+    println(exception)
+}
+```
+
+Shrinkage proceeds like this:
+
+```
+Iterable(1, 14, 7, 6, 4, 5, 3, 2, 8, 9, 0, 10, 11, 13, 12)
+Iterable(13, 12, 10, 11, 14, 9, 6, 0, 2, 3, 4, 5, 1, 7, 8)
+Iterable(12, 14, 13, 11, 10, 0, 7, 8, 6, 9, 5, 3, 4, 1, 2)
+Iterable(2, 1, 3, 4, 0, 7, 6, 9, 8, 10, 5, 14, 13, 12, 11)
+Iterable(14, 13, 12, 1, 0, 11, 10, 9, 7, 8, 6, 2, 4, 3, 5)
+Iterable(0, 3, 2, 1, 4, 6, 5, 7, 8, 14, 10, 9, 12, 13, 11)
+Iterable(0, 1, 2, 14, 13, 3, 4, 5, 12, 10, 11, 9, 6, 7, 8)
+Iterable(0, 1, 2, 14, 13, 3, 4, 5, 7, 6, 8, 9, 10, 12, 11)
+Iterable(0, 1, 2, 13, 14, 12, 3, 4, 5, 6, 7, 11, 10, 9, 8)
+Iterable(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 14, 13, 12)
+Iterable(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 14, 12, 13)
+Trial exception with underlying cause:
+java.lang.RuntimeException
+Case:
+TreeMap(0 -> 0, 1 -> 1, 2 -> 2, 3 -> 3, 4 -> 4, 5 -> 5, 6 -> 6, 7 -> 7, 8 -> 8, 9 -> 9, 10 -> 10, 11 -> 11, 12 -> 14, 13 -> 12, 14 -> 13)
+Reproduce via Java property:
+trials.recipeHash=1ea997d6d537c456bb99f8758e737858
+```
+
+So the higgledy-piggledy permutation that gave us the first failing trial has been straightened out to a more tractable failing test case with just one pair the wrong way around.
+
+This isn't a great formulation - it performs increasingly poorly as the number of items to permute goes up, making a number of re-mappings in proportion to the square of the number of items. The maximally shrunk case also looks increasingly ragged as the number of elements goes up, but if the number of things being permuted is also flexible, this works very nicely indeed.
 
 ***
 Next topic: [The competition...](https://github.com/sageserpent-open/americium/wiki/The-competition)
