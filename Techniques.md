@@ -191,5 +191,43 @@ Complexity can also be used to modulate the formulation of a trials, so that as 
 
 Going further, if you find that you have a recursive formulation of a trials and it just generates a few test cases and then exceeds the complexity limit forever after, then you can use this technique to arrest the recursion before it gets out of hand. Use `TrialsApi.alternateWithWeights` with a weight of some small integer for the recursion and a weight of the complexity for the terminating trials formulation; as the complexity rises, recursion becomes less likely, so the test cases don't grow out of control.
 
+## Permutations
+
+A common pattern in property-based testing to to take an expected output that is correct by construction, then demolish it and use the resulting pieces as input to the test.
+
+For example, it is easy to generate a run of increasing values; we'll do this in Scala for a change:
+
+```scala
+api
+  .choose(0 until 5)
+  .several[Vector[Int]]
+  .flatMap(increments =>
+    api.choose(-10 to 10).map(base => increments.scanLeft[Int](base)(_ + _))
+  )
+  .withLimit(10)
+  .supplyTo(println)
+```
+
+This yields:
+
+```
+Vector(7, 8)
+Vector(3)
+Vector(6, 10)
+Vector(4)
+Vector(-7, -5)
+Vector(-5)
+Vector(-3, 0, 2, 2)
+Vector(1)
+Vector(-4)
+Vector(-1, 3, 6)
+```
+
+Note the presence of duplicates too, that's nice.
+
+Now we have that, we can test yet another sorting algorithm by permuting these test cases, feeding them into the sorting algorithm and verifying that what comes out is the same as what we started with.
+
+
+
 ***
 Next topic: [The competition...](https://github.com/sageserpent-open/americium/wiki/The-competition)
