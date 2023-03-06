@@ -48,9 +48,9 @@ If you have several `Gen` instances, then gang together the corresponding trials
 
 Substitute for `Test.Parameters.withMinSuccessfulTests` and `Test.Parameters.withMaxDiscardRatio` with `<trials instance>.withStrategy(_ => CasesLimitStrategy.counted(<maximumNumberOfCases>, <maximumStarvationRatio>))`.
 
-Substitute for `Test.Parameters.withInitialSeed` with `<trials instance>.withSeed`.
+Substitute for `Test.Parameters.withInitialSeed` with `<supply-to syntax>.withSeed`, where `<supplyToSyntax>` is `<trials instance>.withLimit(<limit>)` etc.
 
-Substitute for `Test.Parameters.withMaxSize` with `<trials instance>.withComplexityLimit`.
+Substitute for `Test.Parameters.withMaxSize` with `<supply-to syntax>.withComplexityLimit`, where `<supplyToSyntax>` is `<trials instance>.withLimit(<limit>)` etc.
 
 ### Sized generators
 
