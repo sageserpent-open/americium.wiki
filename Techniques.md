@@ -304,7 +304,7 @@ trials.recipeHash=60a5ff7a8766852cdc56d033f11f4a5e
 
 So the higgledy-piggledy permutation that gave us the first failing trial has been straightened out to a more tractable failing test case with just one pair the wrong way around.
 
-This isn't a great formulation - it performs increasingly poorly as the number of items to permute goes up, making a number of re-mappings in proportion to the square of the number of items. The maximally shrunk case also looks increasingly ragged as the number of elements goes up, but if the number of things being permuted can also be shrunk, this works very nicely indeed.
+This isn't a great formulation - it performs increasingly poorly as the number of items to permute goes up, making a number of re-mappings in proportion to the square of the number of items. It also requires heftier complexity limits once the number of items goes above 100, but if the number of things being permuted can also be shrunk, this works very nicely indeed.
 
 ***
 Next topic: [The competition...](https://github.com/sageserpent-open/americium/wiki/The-competition)
