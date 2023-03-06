@@ -238,7 +238,7 @@ def permutationIndices(numberOfElements: Int): Trials[Seq[Int]] = {
     case 1 => api.only(Seq(0))
     case _ =>
       api.integers(0, numberOfElements - 1).flatMap { partitionIndex =>
-        permutationIndices2(numberOfElements - 1).map { indices =>
+        permutationIndices(numberOfElements - 1).map { indices =>
           partitionIndex +: indices
             .map(index => if (partitionIndex <= index) 1 + index else index)
         }
@@ -284,23 +284,22 @@ try {
 Shrinkage proceeds like this:
 
 ```
-Iterable(1, 14, 7, 6, 4, 5, 3, 2, 8, 9, 0, 10, 11, 13, 12)
-Iterable(13, 12, 10, 11, 14, 9, 6, 0, 2, 3, 4, 5, 1, 7, 8)
-Iterable(12, 14, 13, 11, 10, 0, 7, 8, 6, 9, 5, 3, 4, 1, 2)
-Iterable(2, 1, 3, 4, 0, 7, 6, 9, 8, 10, 5, 14, 13, 12, 11)
-Iterable(14, 13, 12, 1, 0, 11, 10, 9, 7, 8, 6, 2, 4, 3, 5)
-Iterable(0, 3, 2, 1, 4, 6, 5, 7, 8, 14, 10, 9, 12, 13, 11)
-Iterable(0, 1, 2, 14, 13, 3, 4, 5, 12, 10, 11, 9, 6, 7, 8)
-Iterable(0, 1, 2, 14, 13, 3, 4, 5, 7, 6, 8, 9, 10, 12, 11)
-Iterable(0, 1, 2, 13, 14, 12, 3, 4, 5, 6, 7, 11, 10, 9, 8)
-Iterable(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 14, 13, 12)
-Iterable(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 14, 12, 13)
+Iterable(8, 1, 13, 12, 11, 9, 6, 4, 10, 14, 0, 3, 5, 7, 2)
+Iterable(8, 5, 7, 0, 1, 4, 3, 13, 6, 2, 11, 10, 14, 9, 12)
+Iterable(8, 4, 1, 0, 5, 3, 2, 7, 10, 6, 13, 11, 9, 12, 14)
+Iterable(0, 3, 1, 4, 5, 2, 7, 8, 6, 10, 9, 13, 12, 11, 14)
+Iterable(0, 3, 1, 4, 2, 5, 7, 6, 8, 10, 9, 13, 12, 11, 14)
+Iterable(0, 3, 1, 2, 4, 5, 6, 7, 8, 10, 9, 13, 11, 12, 14)
+Iterable(0, 1, 3, 2, 4, 5, 6, 7, 8, 9, 10, 11, 13, 12, 14)
+Iterable(0, 1, 3, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14)
+Iterable(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 12, 14)
+Iterable(0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 9, 11, 12, 13, 14)
 Trial exception with underlying cause:
 java.lang.RuntimeException
 Case:
-TreeMap(0 -> 0, 1 -> 1, 2 -> 2, 3 -> 3, 4 -> 4, 5 -> 5, 6 -> 6, 7 -> 7, 8 -> 8, 9 -> 9, 10 -> 10, 11 -> 11, 12 -> 14, 13 -> 12, 14 -> 13)
+TreeMap(0 -> 0, 1 -> 1, 2 -> 2, 3 -> 3, 4 -> 4, 5 -> 5, 6 -> 6, 7 -> 7, 8 -> 8, 9 -> 10, 10 -> 9, 11 -> 11, 12 -> 12, 13 -> 13, 14 -> 14)
 Reproduce via Java property:
-trials.recipeHash=1ea997d6d537c456bb99f8758e737858
+trials.recipeHash=60a5ff7a8766852cdc56d033f11f4a5e
 ```
 
 So the higgledy-piggledy permutation that gave us the first failing trial has been straightened out to a more tractable failing test case with just one pair the wrong way around.
