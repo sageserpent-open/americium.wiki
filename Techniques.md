@@ -267,9 +267,11 @@ try {
 }
 ```
 
-See how the call to `api.indexPermutations(size)` yields permutations of indices taken from the range of zero and up but excluding `size`. These can then be used to rearrange a collection, in this case we zip the permutation with `sourceCollection`, turning that into a map sorted on the indices to rearrange the original elements in `sourceCollection` according to the inverse of that permutation.
+See how the call to `api.indexPermutations(size)` yields permutations of indices taken from the range of zero and up but excluding `size`. These can then be used to rearrange a collection, in this case we zip the `indices` with `sourceCollection`, turning that into a map sorted on the indices to rearrange the original elements in `sourceCollection` according to the inverse of the index permutation.
 
-One can also use a permutation of indices as a permutation of integers in its own right, so we could have fed `permutation` into the helper `SortedSet.from` in this case as `sourceCollection` happens to be zero-relative and has the same size. Your choice.
+We could have also used `indices` as a direct permutation of integers in its own right; this works if the collection being permuted is a zero-relative range of contiguous integers, but here we have stuck with an explicit rearrangement of the original collection.
+
+We could also have remapped on-the-fly by composing lookups: `val inPermutationAt: Int => Int = indices.apply _ andThen sourceCollection.apply` to yield a lambda that accesses permuted items.
 
 Anyway, shrinkage proceeds like this:
 
@@ -292,7 +294,7 @@ Reproduce via Java property:
 trials.recipeHash=75462f61356dc6336a88b40dd7a4f2fa
 ```
 
-So the higgledy-piggledy permutation that gave us the first failing trial has been straightened out to a more tractable failing test case with just one pair of indices the wrong way around - 9 and 8.
+So the higgledy-piggledy permutation that gave us the first failing trial has been straightened out to a more tractable failing test case with just one pair of mapped values the wrong way around - 9 and 8.
 
 ***
 Next topic: [The competition...](https://github.com/sageserpent-open/americium/wiki/The-competition)
