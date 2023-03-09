@@ -230,35 +230,21 @@ Now we have that, we can test yet another sorting algorithm by permuting these t
 Here's an example where we take `0 until size`, permute it, then feed it to a test that will fail if at least two adjacent elements are not in non-strict ascending order:
 
 ```scala
-def permutationIndices(numberOfElements: Int): Trials[Seq[Int]] = {
-  require(0 <= numberOfElements)
-
-  numberOfElements match {
-    case 0 => api.only(Seq.empty)
-    case 1 => api.only(Seq(0))
-    case _ =>
-      api.integers(0, numberOfElements - 1).flatMap { partitionIndex =>
-        permutationIndices(numberOfElements - 1).map { indices =>
-          partitionIndex +: indices
-            .map(index => if (partitionIndex <= index) 1 + index else index)
-        }
-      }
-  }
-}
-
 val permutations: Trials[SortedMap[Int, Int]] =
   api.only(15).flatMap { size =>
     val sourceCollection = 0 until size
 
-    permutationIndices(size).map(indices => {
-      val permutation = SortedMap.from(indices.zip(sourceCollection))
+    api
+      .indexPermutations(size)
+      .map(indices => {
+        val permutation = SortedMap.from(indices.zip(sourceCollection))
 
-      assert(permutation.size == size)
+        assert(permutation.size == size)
 
-      assert(SortedSet.from(permutation.values).toSeq == sourceCollection)
+        assert(SortedSet.from(permutation.values).toSeq == sourceCollection)
 
-      permutation
-    })
+        permutation
+      })
   }
 
 try {
@@ -281,30 +267,32 @@ try {
 }
 ```
 
-Shrinkage proceeds like this:
+See how the call to `api.indexPermutations(size)` yields permutations of indices taken from the range of zero and up but excluding `size`. These can then be used to rearrange a collection, in this case we zip the permutation with `sourceCollection`, turning that into a map sorted on the indices to rearrange the original elements in `sourceCollection` according to the inverse of that permutation.
+
+One can also use a permutation of indices as a permutation of integers in its own right, so we could have fed `permutation` into the helper `SortedSet.from` in this case as `sourceCollection` happens to be zero-relative and has the same size. Your choice.
+
+Anyway, shrinkage proceeds like this:
 
 ```
 Iterable(8, 1, 13, 12, 11, 9, 6, 4, 10, 14, 0, 3, 5, 7, 2)
 Iterable(8, 5, 7, 0, 1, 4, 3, 13, 6, 2, 11, 10, 14, 9, 12)
-Iterable(8, 4, 1, 0, 5, 3, 2, 7, 10, 6, 13, 11, 9, 12, 14)
-Iterable(0, 3, 1, 4, 5, 2, 7, 8, 6, 10, 9, 13, 12, 11, 14)
-Iterable(0, 3, 1, 4, 2, 5, 7, 6, 8, 10, 9, 13, 12, 11, 14)
-Iterable(0, 3, 1, 2, 4, 5, 6, 7, 8, 10, 9, 13, 11, 12, 14)
-Iterable(0, 1, 3, 2, 4, 5, 6, 7, 8, 9, 10, 11, 13, 12, 14)
-Iterable(0, 1, 3, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14)
-Iterable(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 12, 14)
-Iterable(0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 9, 11, 12, 13, 14)
+Iterable(9, 4, 1, 0, 5, 3, 2, 7, 8, 6, 12, 13, 11, 10, 14)
+Iterable(4, 1, 5, 0, 2, 3, 6, 8, 11, 9, 13, 10, 7, 14, 12)
+Iterable(1, 0, 2, 4, 3, 5, 6, 9, 8, 7, 11, 14, 10, 12, 13)
+Iterable(1, 0, 2, 4, 3, 5, 6, 8, 7, 11, 10, 9, 12, 13, 14)
+Iterable(1, 0, 2, 3, 4, 5, 6, 8, 7, 9, 10, 11, 12, 13, 14)
+Iterable(1, 0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 13)
+Iterable(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 14, 12, 13)
+Iterable(0, 1, 2, 3, 4, 5, 6, 7, 9, 8, 10, 11, 12, 13, 14)
 Trial exception with underlying cause:
 java.lang.RuntimeException
 Case:
-TreeMap(0 -> 0, 1 -> 1, 2 -> 2, 3 -> 3, 4 -> 4, 5 -> 5, 6 -> 6, 7 -> 7, 8 -> 8, 9 -> 10, 10 -> 9, 11 -> 11, 12 -> 12, 13 -> 13, 14 -> 14)
+TreeMap(0 -> 0, 1 -> 1, 2 -> 2, 3 -> 3, 4 -> 4, 5 -> 5, 6 -> 6, 7 -> 7, 8 -> 9, 9 -> 8, 10 -> 10, 11 -> 11, 12 -> 12, 13 -> 13, 14 -> 14)
 Reproduce via Java property:
-trials.recipeHash=60a5ff7a8766852cdc56d033f11f4a5e
+trials.recipeHash=75462f61356dc6336a88b40dd7a4f2fa
 ```
 
-So the higgledy-piggledy permutation that gave us the first failing trial has been straightened out to a more tractable failing test case with just one pair the wrong way around.
-
-This isn't a great formulation - it performs increasingly poorly as the number of items to permute goes up, making a number of re-mappings in proportion to the square of the number of items. It also requires heftier complexity limits once the number of items goes above 100, but if the number of things being permuted can also be shrunk, this works very nicely indeed.
+So the higgledy-piggledy permutation that gave us the first failing trial has been straightened out to a more tractable failing test case with just one pair of indices the wrong way around - 9 and 8.
 
 ***
 Next topic: [The competition...](https://github.com/sageserpent-open/americium/wiki/The-competition)
