@@ -30,4 +30,4 @@ There are several other such tools in the aforementioned shrinking challenge, in
 
 
 ***
-Next topic: [Arrived from Scalacheck...](https://github.com/sageserpent-open/americium/wiki/Arrived-from-Scalacheck%3F)
+Next topic: [Arrived from Scalacheck?...](https://github.com/sageserpent-open/americium/wiki/Arrived-from-Scalacheck%3F)
