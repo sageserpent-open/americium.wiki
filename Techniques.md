@@ -225,9 +225,9 @@ Vector(-1, 3, 6)
 
 Note the presence of duplicates too, that's nice.
 
-Now we have that, we can test yet another sorting algorithm by permuting these test cases, feeding them into the sorting algorithm and verifying that what comes out is the same as what we started with.
+Now we have that technique in hand, we can test yet another sorting algorithm by permuting these test cases, feeding them into the sorting algorithm and verifying that what comes out is the same as what we started with.
 
-We'll use the `TrialsApi.indexPermutations` to do this, let's see what it does first:
+We'll demonstrate using `TrialsApi.indexPermutations` to do this, let's see what it does first:
 
 ```scala
 api.indexPermutations(0).withLimit(15).supplyTo(println)
@@ -261,7 +261,7 @@ api.indexPermutations(4).withLimit(50).supplyTo(println)
 
 This yields permutations of a range of integers from zero up to but not including the size of the range. You are encouraged to think of these integers as being indices into some implied collection of items of the same size, hence the name of the method.
 
-Here's an example where we take `0 until size`, permute it, then feed it to a test that will fail if at least two adjacent elements are not in non-strict ascending order:
+Here's an example where we take a nice, simple collection of `0 until size`, permute it, then feed it to a test that will fail if at least two adjacent elements are not in non-strict ascending order:
 
 ```scala
 val permutations: Trials[SortedMap[Int, Int]] =
