@@ -311,7 +311,7 @@ We could also have permuted on-the-fly by composing lookups to yield a lambda th
 val inPermutationAt: Int => Int = indices.andThen(sourceCollection)
 ```
 
-That last approach works well if you don't want to use the collection as a collection with a size, ability to add / remove elements etc - you just want to do random access to what's in it.
+That last approach works well if you don't want to use the collection as a collection with a size, ability to add / remove elements etc - you just need random access to what's in it.
 
 Anyway, shrinkage proceeds like this:
 
