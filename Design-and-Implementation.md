@@ -28,5 +28,17 @@ Packages are fairly sparse, we have:
 
 Releases are made manually off branch `master` and after each release is published to Sonatype, the branch `checkTheLibrary` takes a merge *from* `master`, deleting all non-test sources in the merge and updating its version of `built.sbt` to reference the published version of Americium. This allows the same test suite to be used to validate the published artefacts. Branch `checkTheLibrary` should *never* be merged back into `master`, as that would delete all of the non-test sources - it plays constant catch-up with `master` instead.
 
+## TrialsApi
 
+There are parallel Scala and Java implementations of the Scala and Java forms of `TrialsApi`. The Java implementation simply delegates to the Scala API, using things like `Int.(un)box` to negotiate the gap between Scala's idea of a generic whose type parameter is a primitive type (`Int`) and Java's idea of all generic type parameters being reference types (thus `Integer`).
+
+Around the codebase in general you will also see use of the Java <-> Scala collection conversions in `scala.collection.convert`, both to convert a Java iterable or collection passed as an argument to the Java API to the Scala equivalent and in reverse where the test case type is a collection.
+
+The ultimate source of the API objects is `TrialsApis`. As these objects are immutable, they are held as simple Scala val bindings and reused via calls to `Trials.api`. Note how the definition of `TrialsApis.javaApi` is tied to that of `TrialsApis.scalaApi` in a [forwarding implementation](https://github.com/sageserpent-open/americium/blob/aab8e67bb2404f4eaadac5adf8d2303c59f7e38c/src/main/scala/com/sageserpent/americium/TrialsApis.scala#L7).
+
+The lowest level implementations of the Scala API mostly construct instances of `TrialsImplementation`, we'll talk about this later...
+
+## Trials
+
+In the same vein, there are conversions between the two flavours of `TrialsApi` - both APIs have a conversion method that yields a corresponding API in the other language. This actually yields the same object as `this`, only the nominal interface / trait type changes to reflect the crossover to the other language.
 
