@@ -28,17 +28,59 @@ Packages are fairly sparse, we have:
 
 Releases are made manually off branch `master` and after each release is published to Sonatype, the branch `checkTheLibrary` takes a merge *from* `master`, deleting all non-test sources in the merge and updating its version of `built.sbt` to reference the published version of Americium. This allows the same test suite to be used to validate the published artefacts. Branch `checkTheLibrary` should *never* be merged back into `master`, as that would delete all of the non-test sources - it plays constant catch-up with `master` instead.
 
-## TrialsApi
+## `TrialsApi`
 
 There are parallel Scala and Java implementations of the Scala and Java forms of `TrialsApi`. The Java implementation simply delegates to the Scala API, using things like `Int.(un)box` to negotiate the gap between Scala's idea of a generic whose type parameter is a primitive type (`Int`) and Java's idea of all generic type parameters being reference types (thus `Integer`).
 
 Around the codebase in general you will also see use of the Java <-> Scala collection conversions in `scala.collection.convert`, both to convert a Java iterable or collection passed as an argument to the Java API to the Scala equivalent and in reverse where the test case type is a collection.
 
-The ultimate source of the API objects is `TrialsApis`. As these objects are immutable, they are held as simple Scala val bindings and reused via calls to `Trials.api`. Note how the definition of `TrialsApis.javaApi` is tied to that of `TrialsApis.scalaApi` in a [forwarding implementation](https://github.com/sageserpent-open/americium/blob/aab8e67bb2404f4eaadac5adf8d2303c59f7e38c/src/main/scala/com/sageserpent/americium/TrialsApis.scala#L7).
+The ultimate source of the API implementation objects is `TrialsApis`. As these objects are immutable, they are held as simple Scala val bindings and reused via calls to `Trials.api`. Note how the definition of `TrialsApis.javaApi` is tied to that of `TrialsApis.scalaApi` in a [forwarding implementation](https://github.com/sageserpent-open/americium/blob/aab8e67bb2404f4eaadac5adf8d2303c59f7e38c/src/main/scala/com/sageserpent/americium/TrialsApis.scala#L7).
 
-The lowest level implementations of the Scala API mostly construct instances of `TrialsImplementation`, we'll talk about this later...
+The lowest level implementations of the Scala API mostly construct instances of `TrialsImplementation`, we'll come back to this later.
 
-## Trials
+In the meantime, observe how several of the methods in the Scala implementation use `.stream`, passing a custom `CaseFactory` to the call; let's talk about this next...
+
+## `CaseFactory`
+
+In its Scala guise:
+
+```scala
+trait CaseFactory[+Case] {
+  def apply(input: BigInt): Case
+
+  def lowerBoundInput: BigInt
+
+  def upperBoundInput: BigInt
+
+  def maximallyShrunkInput: BigInt
+}
+```
+
+This underpins the 'streaming' methods in `TrialsApi`, used to _generate_ test cases over some domain (contrast with `.choose` that picks from test cases given explicitly as a collection by the client code).
+
+`CaseFactory` has the notion of an output range over `Case`, which contains all the possible test cases that could be generated. The particular test case generated (via `.apply`) is controlled by an input domain over `BigInt`. The input domain is the entire interval of integers between `.lowerBoundInput` and `.upperBoundInput` - typically, the actual test case type of `Case` has a total ordering, say a numeric type; we expect `.apply` to be a monotonic increasing function of `BigInt` and the value of `.apply(maximallyShrunkInput)` to be the maximally shrunk value of the test case type.
+
+As Americium can consult the bounds of the input domain as well as `.maximallyShrunkInput` (which admittedly is a slightly confusing name - it is not the input that is maximally shrunk, rather the input that yields the maximally shrunk `Case`), then it can drive the case factory correctly to generate test cases.
+
+Observe the implementation of `TrialsApi.bytes`:
+
+```scala
+  override def bytes: TrialsImplementation[Byte] =
+    stream(new CaseFactory[Byte] {
+      override def apply(input: BigInt): Byte   = input.toByte
+      override def lowerBoundInput: BigInt      = Byte.MinValue
+      override def upperBoundInput: BigInt      = Byte.MaxValue
+      override def maximallyShrunkInput: BigInt = 0
+    })
+```
+
+See how in this case there is a simple narrowing conversion from domain `BigInt` to range `Byte`, and so the input domain bounds are chosen according to the bounds of the output range, `Byte`.
+
+What happens when we have the integral domain of `BigInt` being transformed into an output range of something like `BigDecimal` or `Double`, that while technically is a countable set, is still approximately an Archimedean field, so its values can get much closer together than 1?
+
+
+
+## `Trials`
 
 In the same vein, there are conversions between the two flavours of `TrialsApi` - both APIs have a conversion method that yields a corresponding API in the other language. This actually yields the same object as `this`, only the nominal interface / trait type changes to reflect the crossover to the other language.
 
