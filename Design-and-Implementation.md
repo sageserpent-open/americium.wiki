@@ -6,7 +6,7 @@ May you design by contract, and all your preconditions be met - that is your inv
 
 Perhaps you'd like to work on this project yourself? Let's have a chat about what's going on under the hood...
 
-## Build and Directory Layout
+## Building, Directory Layout, Releases
 
 Americium is built as an SBT project, using cross-platform support to target Scala 2.13 and Scala 3. The `sbt-release` plugin is used to publish a library JAR to Sonatype, using a manual release process. As mentioned in [`build.sbt`](https://github.com/sageserpent-open/americium/blob/aab8e67bb2404f4eaadac5adf8d2303c59f7e38c/build.sbt#L32), the support for cross-building from `sbt-release` is disabled; SBT's built-in cross-building is used instead.
 
@@ -27,4 +27,6 @@ Packages are fairly sparse, we have:
 **NOTE:** sources in the `.java` sub-package may be written in Java or Scala, even though they target Java clients.
 
 Releases are made manually off branch `master` and after each release is published to Sonatype, the branch `checkTheLibrary` takes a merge *from* `master`, deleting all non-test sources in the merge and updating its version of `built.sbt` to reference the published version of Americium. This allows the same test suite to be used to validate the published artefacts. Branch `checkTheLibrary` should *never* be merged back into `master`, as that would delete all of the non-test sources - it plays constant catch-up with `master` instead.
+
+
 
