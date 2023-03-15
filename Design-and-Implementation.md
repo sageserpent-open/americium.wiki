@@ -23,5 +23,8 @@ Packages are fairly sparse, we have:
 * `com.sageserpent.americium.generation` (Low level support for test case generation).
 
 **NOTE:** there is an asymmetry in that the Scala client APIs do not have a `.scala` sub-package, they were for historical reasons taken to be default as they were implemented first.
+
 **NOTE:** sources in the `.java` sub-package may be written in Java or Scala, even though they target Java clients.
+
+Releases are made manually off branch `master` and after each release is published to Sonatype, the branch `checkTheLibrary` takes a merge *from* `master`, deleting all non-test sources in the merge and updating its version of `built.sbt` to reference the published version of Americium. This allows the same test suite to be used to validate the published artefacts. Branch `checkTheLibrary` should *never* be merged back into `master`, as that would delete all of the non-test sources - it plays constant catch-up with `master` instead.
 
