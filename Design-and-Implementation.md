@@ -84,5 +84,7 @@ There is some fancy footwork going on, in that the bounds and `.maximallyShrunkI
 
 ## `Trials`
 
-In the same vein, there are conversions between the two flavours of `TrialsApi` - both APIs have a conversion method that yields a corresponding API in the other language. This actually yields the same object as `this`, only the nominal interface / trait type changes to reflect the crossover to the other language.
+There are conversions between the two flavours of `Trials` - both APIs have a conversion method that yields a corresponding interface or trait in the other language. This actually yields the same object as `this`, only the nominal interface / trait type changes to reflect the crossover to the other language. Switching back and forth between the Java and Scala forms of `Trials` takes place in both the implementations of the Java forms of `TrialsApi` and `Trials`.
+
+Ultimately the implementation of both flavours of `Trials` is realised by two skeleton implementation traits specific to each flavour (`TrialsSkeletalImplementation`) and a concrete implementation class, `TrialsImplementation` that extends both of the skeleton traits. The skeleton traits house implementation boilerplate that either uses other aspects of `Trials` provided in the Scala form of `Trials`, `TrialsImplementation`, or delegates to `Generation` that we'll meet presently.
 
