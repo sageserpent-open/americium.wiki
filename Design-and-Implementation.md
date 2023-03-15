@@ -80,7 +80,7 @@ What happens when we have the integral domain of `BigInt` being transformed into
 
 Observe the implementation of [`TrialsApi.bigDecimals`](https://github.com/sageserpent-open/americium/blob/42fb2263d0fe331a10d9788706bbbcb53b2b194b/src/main/scala/com/sageserpent/americium/TrialsApiImplementation.scala#L231). This takes the approach of using choosing either to stick with the interval `[Long.MinValue; Long.MaxValue]` if this can be easily interpolated to the actual bounds of the _test case range_ type passed to the method while still retaining a reasonable degree of precision. It it can't achieve at least a precision of `numberOfSubdivisionsOfDoubleUnity`, then the input domain is expanded beyond that of `Long` to give the desired minimum precision.
 
-There is some fancy footwork there in that the bounds and `.maximallyShrunkInput` have to transform to exactly the corresponding test case values. To achieve this we split the interpolation into two halves, one from the lower bound to the maximally shrunk value, the other from the maximally shrunk value to the upper bound, so we can ensure that the anchor points of the interpolation hit the desired test case values spot on.
+There is some fancy footwork going on, in that the bounds and `.maximallyShrunkInput` have to transform to exactly the corresponding test case values. To achieve this we split the interpolation into two halves, one from the lower bound to the maximally shrunk value, the other from the maximally shrunk value to the upper bound, so we can ensure that the anchor points of the interpolation hit the desired test case values spot on.
 
 ## `Trials`
 
