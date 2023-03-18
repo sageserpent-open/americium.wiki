@@ -90,5 +90,17 @@ Ultimately the implementation of both flavours of `Trials` is realised by two sk
 
 As an aside, the skeleton traits are a [bit messy](https://github.com/sageserpent-open/americium/issues/60), but they do avoid sprawl in `TrialsImplementation`, which is pretty large in its own right. They also partition the overrides for the Scala and Java forms of `Trials` nicely where they have differing type signatures; those overrides left in `TrialsImplementation` are mostly common to both forms - see `.withLimit` and `.withStrategy` for example.
 
-`TrialsImplementation` is really a facade; it keeps hold of an instance of `Generation` which is the underlying state used to formulate test cases, sharing the generation with instances implementing `SupplyToSyntax` that it creates in calls to `.withStrategy`, `.withLimit` (indirectly by delegation to `.withStrategy`) and `.withRecipe`.
+`TrialsImplementation` is really a facade; it keeps hold of an instance of `Generation` which is the underlying state used to formulate test cases, sharing the generation with instances implementing `SupplyToSyntax` that it creates in calls to `.withStrategy`, `.withLimit(s)` (indirectly by delegation to `.withStrategy`) and `.withRecipe`.
+
+## `Generation` and its two Interpreters.
+
+`Trials` is a monadic type supporting mapping, flat-mapping and filtering. As far the clients of Americium are concerned, it offers the usual monadic composition approach, has lots of magic factory methods to make instances of it out of thin air (these are what `TrialsApi` offers) and then supplies test cases via conversion to `SupplyToSyntax`. In the case of calling `.withLimits(s)` and `.withStrategy`, potentially many different test cases can be produced, whereas for `.withRecipe` only one specific test case can ever be produced.
+
+The difference in behaviour for the two routes to supplying test cases is implemented by a free monad, `Generation` and its two interpreters. Using a free monad supports all of the API monadic operations using a straightforward delegation approach from the Scala skeleton implementation of `Trials`, wrapping the resulting instances of `Generation` back up in a `TrialsImplementation`.
+
+Having `Generation` distinct from `Trials` or its implementations is necessary, as `Generation` is simply a type definition around the Cats `Free` class hierarchy; the latter cannot be amended to implement `Trials` as an interface, not can it have additional methods added to it to support the complete set of methods in `Trials` over and above the monadic ones.
+
+So there are two levels of delegation going on: a Java trials instance delegates to a Scala trials instance, and the Scala trials instance delegates to an instance of `Generation`.
+
+In itself, a free monad serves only as a framework that provides boilerplate for the monadic operations and a way of integrating in 'magic' instances of the monad that _specify_ behaviour that gives the monad implementation its special flavour. By itself, it doesn't do anything other than allow monadic composition - all you get at the end is just another free monad instance. To make the magic happen - so in this situation, to supply test cases - we have to provide an interpreter that understands what those magic instances mean and make something of them.
 
