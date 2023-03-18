@@ -110,5 +110,5 @@ Look at [how a choice](https://github.com/sageserpent-open/americium/blob/d06290
 
 You will see a bunch of these [generation operations](https://github.com/sageserpent-open/americium/blob/d0629045f87023a6cd6b7eaa204efb48f3dc9f2c/src/main/scala/com/sageserpent/americium/generation/GenerationOperation.scala#L7), note that in themselves they are passive - they denote something magical and provide the information needed to perform that magic, so choices of data, or a case factory or whatever, but there is no implementation detail. That job falls to the interpreters...
 
-ASIDE: if at this point you are wandering what a 'free monad', 'lifting' and 'interpreters', then take a look [at the Cats documentation](https://typelevel.org/cats/datatypes/freemonad.html). There are also some good explanation of free monads in various blog posts, like [this one](https://www.haskellforall.com/2012/06/you-could-have-invented-free-monads.html) for example.
+**NOTE**: if at this point you are wandering what a 'free monad', 'lifting' and 'interpreters', then take a look [at the Cats documentation](https://typelevel.org/cats/datatypes/freemonad.html). There are also some good explanation of free monads in various blog posts, like [this one](https://www.haskellforall.com/2012/06/you-could-have-invented-free-monads.html) for example.
 
