@@ -90,5 +90,5 @@ Ultimately the implementation of both flavours of `Trials` is realised by two sk
 
 As an aside, the skeleton traits are a [bit messy](https://github.com/sageserpent-open/americium/issues/60), but they do avoid sprawl in `TrialsImplementation`, which is pretty large in its own right. They also partition the overrides for the Scala and Java forms of `Trials` nicely where they have differing type signatures; those overrides left in `TrialsImplementation` are mostly common to both forms - see `.withLimit` and `.withStrategy` for example.
 
-
+`TrialsImplementation` is really a facade; it keeps hold of an instance of `Generation` which is the underlying state used to formulate test cases, sharing the generation with instances implementing `SupplyToSyntax` that it creates in calls to `.withStrategy`, `.withLimit` (indirectly by delegation to `.withStrategy`) and `.withRecipe`.
 
