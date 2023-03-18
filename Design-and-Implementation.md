@@ -104,3 +104,9 @@ So there are two levels of delegation going on: a Java trials instance delegates
 
 In itself, a free monad serves only as a framework that provides boilerplate for the monadic operations and a way of integrating in 'magic' instances of the monad that _specify_ behaviour that gives the monad implementation its special flavour. By itself, it doesn't do anything other than allow monadic composition - all you get at the end is just another free monad instance. To make the magic happen - so in this situation, to supply test cases - we have to provide an interpreter that understands what those magic instances mean and make something of them.
 
+Let's break this down - what are these these magic free monad instances? How do the interpreters work?
+
+Look at [how a choice](https://github.com/sageserpent-open/americium/blob/d0629045f87023a6cd6b7eaa204efb48f3dc9f2c/src/main/scala/com/sageserpent/americium/TrialsApiImplementation.scala#L66) is implemented by the Scala form of `TrialsApi` - an instance of `TrialsImplementation` is created by an auxiliary constructor from a `GenerationOperation`, specifically a `Choice`. Each case class implementing `GenerationOperation` specifies some kind of magic - in this example, the choosing of a test case from a set of choices. The auxiliary constructor then lifts the `GenerationOperation` into an instance of `Generation` as per the free monad cookbook and this provides the magical instance.
+
+You will see a bunch of these [generation operations](https://github.com/sageserpent-open/americium/blob/d0629045f87023a6cd6b7eaa204efb48f3dc9f2c/src/main/scala/com/sageserpent/americium/generation/GenerationOperation.scala#L7), note that in themselves they are passive - they specify something magical will happen and the information needed to perform that magic, so choices of data, or a case factory or whatever, but there is no implementation detail. That job falls to the interpreters...
+
