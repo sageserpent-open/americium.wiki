@@ -88,7 +88,7 @@ There are conversions between the two flavours of `Trials` - both APIs have a co
 
 Ultimately the implementation of both flavours of `Trials` is realised by two skeleton implementation traits specific to each flavour (`TrialsSkeletalImplementation`) and a concrete implementation class, `TrialsImplementation` that extends both of the skeleton traits. The skeleton traits house implementation boilerplate; the Java skeleton delegates to the Scala form of `Trials` via the aforementioned conversion methods, whereas the Scala skeleton is implemented as a combination of wrapping of `Generation` within `TrialsImplementation` and delegation to some stray methods in `TrialsImplementation`.
 
-As an aside, the skeleton traits are a [bit messy](https://github.com/sageserpent-open/americium/issues/60), but they do avoid sprawl in `TrialsImplementation`, which is pretty large in its own right. They also partition the overrides for the Scala and Java forms of `Trials` nicely where they have distinct and conflicting type signatures; those overrides left in `TrialsImplementation` are mostly common to both forms - see `.withLimit` and `.withStrategy` for example.
+As an aside, the skeleton traits are a [bit messy](https://github.com/sageserpent-open/americium/issues/60), but they do avoid sprawl in `TrialsImplementation`, which is pretty large in its own right. They also partition the overrides for the Scala and Java forms of `Trials` nicely where they have differing type signatures; those overrides left in `TrialsImplementation` are mostly common to both forms - see `.withLimit` and `.withStrategy` for example.
 
 
 
