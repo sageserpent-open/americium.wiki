@@ -119,7 +119,7 @@ In the same way, we can make a non-magical trials: `1.pure[Trials]`, this is rea
 The two interpreters come into play via instances of `SupplyToSyntax`:
 
 1. Calling `Trials.withLimit(s)` or `Trials.withStrategy` creates an instance of `SupplyToSyntaxImplementation`, which is a method-local class defined in `TrialsImplementation.withStrategy`. This extends and completes a large body of hoisted implementation provided by `SupplyToSyntaxSkeletalImplementation`, including [its own interpreter](https://github.com/sageserpent-open/americium/blob/d0629045f87023a6cd6b7eaa204efb48f3dc9f2c/src/main/scala/com/sageserpent/americium/generation/SupplyToSyntaxSkeletalImplementation.scala#L523). `SupplyToSyntaxImplementation` couples the implementation inherited from `SupplyToSyntaxSkeletalImplementation` to the state of `TrialsImplementation`, principally to pick up `TrialsImplementation.generation`.
-2. Calling `Trials.withRecipe` creates an instance of an anonymous subclass of `SupplyToSyntax`; this implementation is very simple, so has not been excised from `TrialsImplementation` - in fact the interpreter it references is left as a helper within `TrialsImplementation`.
+2. Calling `Trials.withRecipe` creates an instance of an anonymous subclass of `SupplyToSyntax`; this implementation is very simple, so has not been excised from `TrialsImplementation` - in fact the interpreter it references is left as a helper [within `TrialsImplementation`](https://github.com/sageserpent-open/americium/blob/c53549899b4929c1403bad4cb79d3b3e7af75f94/src/main/scala/com/sageserpent/americium/TrialsImplementation.scala#L75).
 
 ## The simple interpreter - reproducing a test case, and `DecisionStages`
 
