@@ -123,7 +123,7 @@ The two interpreters come into play via instances of `SupplyToSyntax`:
 
 ## Recipe Interpreter and `DecisionStages`
 
-Let's start with the interpreter that `.withRecipe` leads to - it's simpler and serves to introduce some background. Looking at its [definition](https://github.com/sageserpent-open/americium/blob/c53549899b4929c1403bad4cb79d3b3e7af75f94/src/main/scala/com/sageserpent/americium/TrialsImplementation.scala#L75), we see it takes a `GenerationOperation` - so a denotation of choice, alternation or whatever and yields a `State` monadic value as provided by Cats.
+Let's start with the interpreter that `.withRecipe` leads to - it's simpler and gently introduces some background. Looking at its [definition](https://github.com/sageserpent-open/americium/blob/c53549899b4929c1403bad4cb79d3b3e7af75f94/src/main/scala/com/sageserpent/americium/TrialsImplementation.scala#L75), we see it takes a `GenerationOperation` - so a denotation of choice, alternation or whatever and yields a `State` monadic value as provided by Cats.
 
 Each call to the interpreter builds a state transforming operation that is parked within a `State` - so the `GenerationOperation` denotes some magic, and the resulting `State` can actually _perform_ it later on.
 
@@ -142,4 +142,6 @@ So if the client wrote `api.choose(1, 5, -3).map(_ * 9)`, then if a decision sta
 Bear in mind, the translation of the magic is what the interpreter does - the mirroring of the monadic operations composed by the client comes from folding the interpreter; that part is what Cats' `Free` offers.
 
 ## Generic Interpreter, Shrinkage and `DecisionStagesInReverseOrder`
+
+Now for the big, scary one!
 
