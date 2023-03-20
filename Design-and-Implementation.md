@@ -143,13 +143,13 @@ In a similar fashion, a `FactoryInputOf` decision is used to feed input to a cas
 
 Bear in mind, the translation of the magic into state transformations is what the interpreter does - the mirroring of the monadic operations composed by the client comes from folding the interpreter; that part is what Cats' `Free` offers.
 
-## Generic Interpreter, Shrinkage and `DecisionStagesInReverseOrder`
+## Generic Interpreter and `DecisionStagesInReverseOrder`
 
 Now for the big, scary one! This time the interpreter transforms a `GenerationOperation` into a `StateT` layered over `Option` - so the result of folding the interpreter yields an optional result, which is a pair of the state being transformed and a test case. This is in contrast with the interpreter used for test case reproduction, which always yields a test case (given a correct recipe) and which ignores the final state after folding.
 
-The [state being transformed](https://github.com/sageserpent-open/americium/blob/0f32a19942c3f84fcfebf8f8eecc6c488f1de247/src/main/scala/com/sageserpent/americium/generation/SupplyToSyntaxSkeletalImplementation.scala#L253) is richer - it consists of an optional `DecisionsStages`, a `DecisionStagesInReverseOrder`, a complexity and a cost. With the exception of the first piece, all of these are _built up_ as the state is transformed; this is contrast to the other interpreter which uses the state purely as a source of information - here the state is being for the most part defined in tandem with each part of the test case.
+The [state being transformed](https://github.com/sageserpent-open/americium/blob/0f32a19942c3f84fcfebf8f8eecc6c488f1de247/src/main/scala/com/sageserpent/americium/generation/SupplyToSyntaxSkeletalImplementation.scala#L253) is richer - it consists of an optional `DecisionsStages`, a `DecisionStagesInReverseOrder`, a complexity and a cost. With the exception of the first piece, all of these are _built up_ as the state is transformed; this is in contrast to the other interpreter which uses the state purely as a source of information - here the state is being for the most part defined in tandem with each part of the test case.
 
-The idea is for the interpreter to select parts of test case using the generation operation it is working one, using a pseudorandom behaviour to perform either selection from a choice or feeding of an input to a case factory. This by itself generates the test case, so why transform the state?
+The idea is for the interpreter to select parts of test case using the generation operation it is working one, using a pseudorandom behaviour to perform either selection from a choice or feeding of an input to a case factory. This by itself is enough to generate the test case, so why transform the state?
 
 Well, for one thing, if we want to reproduce a test case, we will need the `DecisionStages` to drive this in the other interpreter - so as the interpreter selects a choice or feeds a case factory input, it records what is did in a decision and adds it to a list in reverse order, namely `DecisionStagesInReverseOrder`. Remember that the other interpreter picks apart a `DecisionStages` from left to right - here the interpreter is adding the decision stages left to right, so they are defined in reverse order.
 
@@ -158,4 +158,6 @@ Well, for one thing, if we want to reproduce a test case, we will need the `Deci
 Not only does the state need to track the decision stages, it also needs to keep track of the complexity of the test case, so that a complexity limit can be applied as a test case is being formulated. At first glance, it appears that the complexity is simply the number of decision stages being recorded, but it is possible to suspend the complexity count in order to allow generation of explicitly sized collections; this requires the complexity count to be decoupled from the number of decision stages in places.
 
 There is also a cost, and this is used as part of shrinkage. In fact, shrinkage can also make use of the decision stages recorded to potentially reproduce a test case, this is what the optional part of the state is for - they allow previously recorded decision stages to be recycled back into subsequent calls to the interpreter to guide shrinkage.
+
+## Shrinkage
 
