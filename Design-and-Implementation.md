@@ -123,5 +123,15 @@ The two interpreters come into play via instances of `SupplyToSyntax`:
 
 ## Recipe Interpreter and `DecisionStages`
 
+Let's start with the interpreter that `.withRecipe` leads to - it's simpler and serves to introduce some background. Looking at its [definition](https://github.com/sageserpent-open/americium/blob/c53549899b4929c1403bad4cb79d3b3e7af75f94/src/main/scala/com/sageserpent/americium/TrialsImplementation.scala#L75), we see it takes a `GenerationOperation` - so a denotation of choice, alternation or whatever and yields a `State` monadic value as provided by Cats.
+
+Each call to the interpreter builds a state transforming operation that is parked within a `State` - so the `GenerationOperation` denotes some magic, and the resulting `State` can actually _perform_ it later on.
+
+This interpreter is folded through `Trials.generation` which plays out whatever monadic operations where set up by client code into an  instance of `State`, using the interpreter to translate these operations into corresponding ones in `State`.
+
+The resulting instance of `State` is then run on a `DecisionStages` to apply the state transformations and yield a test case as the result. Easy!
+
+
+
 ## Generic Interpreter, Shrinkage and `DecisionStagesInReverseOrder`
 
