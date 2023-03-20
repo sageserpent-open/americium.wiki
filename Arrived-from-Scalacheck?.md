@@ -14,7 +14,7 @@ This is nearly always explicit (we'll cover auto-derivation in a bit).
 
 Instead of using the companion object `Gen`, either import `Trials.api` or use a method defined on the `Trials[T]` instance itself...
 
-* `Gen.choose` / `Gen.chooseNum` becomes one of `api.integers`, `api.doubles` etc, using the overloads that take lower and upper bounds.
+* `Gen.choose`, `Gen.chooseNum`, `Gen.chooseChar`, `Gen.chooseBigInt` etc becomes one of `api.integers`, `api.doubles`, api.characters`, `api.bigInts` etc, using the overloads that take lower and upper bounds.
 * `Gen.double` becomes `api.doubles`, using the overload without any parameters.
 * `Gen.long` becomes `api.longs`, using the overload without any parameters.
 * `Gen.oneOf` becomes either `api.choose` or `api.alternate`, depending on whether you originally fed in `T` or `Gen[T]`.
@@ -22,7 +22,7 @@ Instead of using the companion object `Gen`, either import `Trials.api` or use a
 * `Gen.delay` becomes `api.delay`
 * `Gen.frequency` becomes `api.chooseWithWeights`
 * `Gen.failed` becomes `api.impossible`
-* `Gen.sequence` becomes `api.sequences` (Note the plural!)
+* `Gen.sequence` becomes `api.sequences`
 * `Gen.option` becomes `<trials instance>.options`
 * `Gen.either` becomes `<trials instance>.or`
 * `Gen.stringOf` becomes `<character trials instance>.several` (Calling `several` on a character trials will build string trials by default.)
@@ -31,6 +31,8 @@ Instead of using the companion object `Gen`, either import `Trials.api` or use a
 * `Gen.listOfN` becomes `<trials instance>.listsOfSize`
 * `Gen.containerOf` becomes `<trials instance>.several`
 * `Gen.containerOfN` becomes `<trials instance>.lotsOfSize`
+
+**NOTE**: the methods in `TrialsApi` often have names in the plural - so `Gen.double` becomes `api.doubles`, `Gen.sequence` becomes `api.sequences` and so on.
 
 ### `Gen` as a monad
 
