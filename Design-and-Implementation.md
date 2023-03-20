@@ -129,7 +129,7 @@ Each call to the interpreter builds a state transforming operation that is parke
 
 This interpreter is folded through `Trials.generation` which plays out whatever monadic operations where set up by client code into an  instance of `State`, using the interpreter to translate these operations into corresponding ones in `State`.
 
-The resulting instance of `State` is then run on a `DecisionStages` to apply the state transformations and yield a test case as the result. Easy!
+The resulting instance of `State` is then run on a `DecisionStages` to apply the state transformations and yield a test case as the result. Easy! Only what does `DecisionStages` means? What does the interpreter do for each denoted bit of magic?
 
 
 
