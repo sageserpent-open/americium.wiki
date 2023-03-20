@@ -143,5 +143,9 @@ Bear in mind, the translation of the magic is what the interpreter does - the mi
 
 ## Generic Interpreter, Shrinkage and `DecisionStagesInReverseOrder`
 
-Now for the big, scary one!
+Now for the big, scary one! This time the interpreter transforms a `GenerationOperation` into a `StateT` layered over `Option` - so the result of folding the interpreter yields an optional result, which is a pair of the state being transformed and a test case. This is in contrast with the interpreter used for test case reproduction, which always yields a test case (given a correct recipe) and which ignores the final state after folding.
+
+The [state being transformed](https://github.com/sageserpent-open/americium/blob/0f32a19942c3f84fcfebf8f8eecc6c488f1de247/src/main/scala/com/sageserpent/americium/generation/SupplyToSyntaxSkeletalImplementation.scala#L253) is richer - it consists of an optional `DecisionsStages`, a `DecisionStagesInReverseOrder`, a complexity and a cost. With the exception of the first piece, all of these are _built up_ as the state is transformed; this is contrast to the other interpreter which uses the state purely as a source of information - here the state is being for the most part defined.
+
+
 
