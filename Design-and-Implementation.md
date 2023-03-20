@@ -131,7 +131,15 @@ This interpreter is folded through `Trials.generation` which plays out whatever 
 
 The resulting instance of `State` is then run on a `DecisionStages` to apply the state transformations and yield a test case as the result. Easy! Only what does `DecisionStages` means? What does the interpreter do for each denoted bit of magic?
 
+Cast your eyes around and you will see the interpreter is embedded in [`TrialsImplementation.reproduce`](https://github.com/sageserpent-open/americium/blob/c53549899b4929c1403bad4cb79d3b3e7af75f94/src/main/scala/com/sageserpent/americium/TrialsImplementation.scala#L68), which is an overload shadowing the implementation of `Trials.reproduce`. That second method takes a recipe, parses it into a `DecisionStages` and then delegates to the overload with the interpreter, so we realise that `DecisionStages` encodes a test case, presumably as a list of `Decision`.
 
+A `Decision` is some specific choice or specific input to a case factory; so what the interpreter does is to transform the state - a list of decisions that encodes a test case - by peeling off the leading decision, using the generation operation to provide context to execute that decision. So if for example we have a `ChoiceOf` decision, the interpreter will use the corresponding `Choice` generation operation to provide the possible choices of test case, selecting one with `ChoiceOf.index`.
+
+The effect of folding the interpreter and then running the state transformations on a `DecisionStages` is to run through all of the decisions and build corresponding parts of the test case. Those parts are put together by the `State` monadic operations that mirror the ones that originally were composed by the client.
+
+So if the client wrote `api.choose(1, 5, -3).map(_ * 9)`, then if a decision stages of `List(ChoiceOf(2))` is interpreted, this will select -3 and then pass it through a mapping operation mirrored in `State` to supply -27.
+
+Bear in mind, the translation of the magic is what the interpreter does - the mirroring of the monadic operations composed by the client comes from folding the interpreter; that part is what Cats' `Free` offers.
 
 ## Generic Interpreter, Shrinkage and `DecisionStagesInReverseOrder`
 
