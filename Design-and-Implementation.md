@@ -161,3 +161,13 @@ There is also a cost, and this is used as part of shrinkage. In fact, shrinkage 
 
 ## Shrinkage
 
+Shrinkage of a test case takes place via two coordinated activities within `SupplyToSyntaxSkeletalImplementation` - at a high level, there is a Fs2 `Stream` that grabs test cases from the interpreter and supplies then to the test code; this stream monitors whether the test succeeds or fails for a given trial execution and can influence the upstream generation of test cases done by [`.cases`](https://github.com/sageserpent-open/americium/blob/0f32a19942c3f84fcfebf8f8eecc6c488f1de247/src/main/scala/com/sageserpent/americium/generation/SupplyToSyntaxSkeletalImplementation.scala#L233).
+
+At a low level, the interpreter's generation of a test case is modulated by a context held by its enclosing method, namely `.cases` - this fixes:
+
+1. The scale deflation level.
+1. The decision stages to guide shrinkage.
+
+Shrinkage takes place in two ways in Americium - firstly, if a test case is produced via a `CaseFactory`, then as mentioned above, the case factory has bounds for its inputs and a preferred maximally shrunk input. The scale deflation level modulates the interpreter so that instead of using an input chosen randomly between the lower and upper bound, it will constrict the range of the input, bringing the effective bounds closer together around the maximally shrunk input as the deflation level increases to a maximum. This means a test case built out of many streamed parts is shrunk down to a test case built out of shrunk parts, as long as shrinkage keeps discovering better failing test cases.
+
+Secondly, guided shrinkage can occur - here the decision stages recorded when a failing test case was built up are used as a template to constrain the generation of further test cases. This is similar to the reproduction of a failing test case described above, only this time the interpreter mixes up the approaches - for a choice, it will try to reproduce the exact same choice for the guide decision if the context of the test case currently being built permits that, in other words, the new test case isn't radically different in how it is formulated from the guide test case. For a case factory, the interpreter will try to mix reuse two approaches - the first is to use the guide decision as a bound and make a random input between the guide decision's bound and the maximally shrunk input, the second is the aforementioned use of scale deflation, which ignores the guide decision completely.
