@@ -131,7 +131,7 @@ This interpreter is folded through `Trials.generation` which plays out whatever 
 
 The resulting instance of `State` is then run on a `DecisionStages` to apply the state transformations and yield a test case as the result. Easy! Only what does `DecisionStages` means? What does the interpreter do for each denoted bit of magic?
 
-Cast your eyes around and you will see the interpreter is embedded in [`TrialsImplementation.reproduce`](https://github.com/sageserpent-open/americium/blob/c53549899b4929c1403bad4cb79d3b3e7af75f94/src/main/scala/com/sageserpent/americium/TrialsImplementation.scala#L68), which is an overload shadowing the implementation of `Trials.reproduce`. That second method takes a recipe, parses it into a `DecisionStages` and then delegates to the overload with the interpreter, so we realise that `DecisionStages` encodes a test case, presumably as a list of `Decision`.
+Cast your eyes around and you will see the interpreter is embedded in [`TrialsImplementation.reproduce`](https://github.com/sageserpent-open/americium/blob/c53549899b4929c1403bad4cb79d3b3e7af75f94/src/main/scala/com/sageserpent/americium/TrialsImplementation.scala#L68), which is an overload shadowing the implementation of `Trials.reproduce`. That second method takes a recipe, parses it into a `DecisionStages` and then delegates to the overload with the interpreter, so we realise that `DecisionStages` encodes a test case, presumably as a list of `Decision` instances.
 
 A `Decision` is some specific choice or specific input to a case factory; so what the interpreter does is to transform the state - a list of decisions that encodes a test case - by peeling off the leading decision, using the generation operation to provide context to execute that decision. So if for example we have a `ChoiceOf` decision, the interpreter will use the corresponding `Choice` generation operation to provide the possible choices of test case, selecting one with `ChoiceOf.index`.
 
@@ -139,13 +139,19 @@ The effect of folding the interpreter and then running the state transformations
 
 So if the client wrote `api.choose(1, 5, -3).map(_ * 9)`, then if a decision stages of `List(ChoiceOf(2))` is interpreted, this will select -3 and then pass it through a mapping operation mirrored in `State` to supply -27.
 
-Bear in mind, the translation of the magic is what the interpreter does - the mirroring of the monadic operations composed by the client comes from folding the interpreter; that part is what Cats' `Free` offers.
+In a similar fashion, a `FactoryInputOf` decision is used to feed input to a case factory provided by the generation operation to build up part of a test case.
+
+Bear in mind, the translation of the magic into state transformations is what the interpreter does - the mirroring of the monadic operations composed by the client comes from folding the interpreter; that part is what Cats' `Free` offers.
 
 ## Generic Interpreter, Shrinkage and `DecisionStagesInReverseOrder`
 
 Now for the big, scary one! This time the interpreter transforms a `GenerationOperation` into a `StateT` layered over `Option` - so the result of folding the interpreter yields an optional result, which is a pair of the state being transformed and a test case. This is in contrast with the interpreter used for test case reproduction, which always yields a test case (given a correct recipe) and which ignores the final state after folding.
 
-The [state being transformed](https://github.com/sageserpent-open/americium/blob/0f32a19942c3f84fcfebf8f8eecc6c488f1de247/src/main/scala/com/sageserpent/americium/generation/SupplyToSyntaxSkeletalImplementation.scala#L253) is richer - it consists of an optional `DecisionsStages`, a `DecisionStagesInReverseOrder`, a complexity and a cost. With the exception of the first piece, all of these are _built up_ as the state is transformed; this is contrast to the other interpreter which uses the state purely as a source of information - here the state is being for the most part defined.
+The [state being transformed](https://github.com/sageserpent-open/americium/blob/0f32a19942c3f84fcfebf8f8eecc6c488f1de247/src/main/scala/com/sageserpent/americium/generation/SupplyToSyntaxSkeletalImplementation.scala#L253) is richer - it consists of an optional `DecisionsStages`, a `DecisionStagesInReverseOrder`, a complexity and a cost. With the exception of the first piece, all of these are _built up_ as the state is transformed; this is contrast to the other interpreter which uses the state purely as a source of information - here the state is being for the most part defined in tandem with each part of the test case.
+
+The idea is for the interpreter to select parts of test case using the generation operation it is working one, using a pseudorandom behaviour to perform either selection from a choice or feeding of an input to a case factory. This by itself generates the test case, so why transform the state?
+
+Well, for one thing, if we want to reproduce a test case, we will need the `DecisionStages` to drive this in the other interpreter - so as the interpreter selects a choice or feeds a case factory input, it records what is did in a decision and adds it to a list in reverse order, namely `DecisionStagesInReverseOrder`. Remember that the other interpreter picks apart a `DecisionStages` from left to right - here the interpreter is adding the decision stages left to right, so they are defined in reverse order. `DecisionStagesInReverseOrder` is _not_ a simple list, rather it is a _hash-consed_ difference list, this is done so that reversing the list can be deferred as long as possible and avoids a very nasty performance hit where `DecisionStagesInReverseOrder` is used a a key when detecting duplicate test case formulations - it is cheap to compute the hash of a hash-consed data structure.
 
 
 
