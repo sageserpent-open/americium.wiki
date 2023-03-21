@@ -174,8 +174,8 @@ Secondly, guided shrinkage can occur - here the decision stages recorded when a 
 
 The higher level logic starts with just scale deflation, but if progressive scale deflation fails to improve on the previous shrunk test case, it will switch to _panic mode_ and start to perform guided shrinkage. If guided shrinkage succeeds in finding a better failing test case, shrinkage will resume in just scale deflation mode again.
 
-Whether shrinkage is improving or not is dictated by both the number of decision stages needed to build a test case - the fewer, the better, and as a tiebreaker whether the cost is lower.
+Whether shrinkage is improving or not is dictated by both the number of decision stages needed to build a test case - the fewer, the better, and as a tiebreaker whether the cost is lower in comparison with the previously failing test case.
 
-The cost of a test case is the sum of individual costs from each case factory invocation - this is the modulus of the difference between the input used to drive the case factory and the maximally shrunk input. Choices are always zero cost, so this measures how well the contributions from case factories have been shrunk down to the preferred values.
+The cost of a test case is the sum of the contributions from each case factory invocation - each contribution is the square of the difference between the input used to drive the case factory and the maximally shrunk input. Choices are always zero cost, so the cost measures how well the contributions from case factories have been shrunk down to the preferred values.
 
 
