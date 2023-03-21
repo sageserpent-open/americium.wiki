@@ -190,7 +190,7 @@ Also bear in mind this is as much levelled at the Java community as the Scala co
 
 In other words, put your efforts more into good testing first and coding style second. Having said that, the codebase has been refactored umpteen times and is definitely ripe for more improvement, so don't hold back if you really need to stir the pot.
 
-If you do decide to hack on the codebase, may I ask one thing - use the provided Scalaformat setup and stick to it, using auto-formatting. There is also a file for Java formatting using IntelliJ too. Getting pull requests that are largely format rewrites with a couple of subtle changes hidden within them and no supporting tests will not be expeditious. :grin: If it's any consolation, the auto-formatting isn't my favourite either, but the convenience of not faffing around correcting my lousy typing skills has long triumphed over any attachment I have to any particular code style. Prefer convenience and consistency of pull requests.
+If you do decide to hack on the codebase, may I ask that you use the provided Scalaformat setup and stick to it, using auto-formatting. There is also a file for Java formatting using IntelliJ too. Getting pull requests that are largely format rewrites with a couple of subtle changes hidden within them and no supporting tests will not be expeditious. :grin: If it's any consolation, the auto-formatting isn't my favourite either, but the convenience of not faffing around correcting my lousy typing skills has long triumphed over any attachment I have to any particular code style. Prefer convenience and consistency of pull requests.
 
 Happy hacking!
 
