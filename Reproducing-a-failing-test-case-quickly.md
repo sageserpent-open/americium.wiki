@@ -155,7 +155,7 @@ That failing test case looks nice and shrunk - so how do we debug this? We reall
 
 The exception from Americium (it's a `TrialsFactoring.TrialException` that wraps up the exception thrown by the test) tells us how - we re-execute or test with a JVM property setting of:
 ```
--D trials.recipeHash=b91fa06969da28bd58ca711b7b50ff75
+-Dtrials.recipeHash=b91fa06969da28bd58ca711b7b50ff75
 ```
 
 This will force Americium to go directly to the trial we're interested in, and we can get debugging. Of course, this only works if we run the _same test_ as when the recipe hash was generated. Other tests with different trials won't understand the recipe hash and will likely fault.
