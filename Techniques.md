@@ -336,5 +336,68 @@ trials.recipeHash=75462f61356dc6336a88b40dd7a4f2fa
 
 So the higgledy-piggledy permutation that gave us the first failing trial has been straightened out to a more tractable failing test case with just one pair of mapped values the wrong way around - 9 and 8. Much better!
 
+## Alternate Picking
+
+Put your guitar back down, we're talking about picking items between sequences to make a merged sequence. Suppose we have sequences of positive even, positive odd and negative numbers:
+
+```java
+final List<Integer> evens = Stream
+        .iterate(1, x -> 2 + x)
+        .limit(10)
+        .collect(Collectors.toList());
+
+final List<Integer> odds = Stream
+        .iterate(0, x -> 2 + x)
+        .limit(15)
+        .collect(Collectors.toList());
+
+final List<Integer> negatives = Stream
+        .iterate(-1, x -> x - 1)
+        .limit(7)
+        .collect(Collectors.toList());
+```
+
+Let's see what happens when we pick alternately, shrinking towards round-robin picking on failure:
+
+```java
+
+final Trials<List<Integer>> thingsThatShrinkToRoundRobinPicking =
+        api().pickAlternatelyFrom(true,
+                                  evens, odds, negatives);
+
+thingsThatShrinkToRoundRobinPicking
+        .withLimit(10)
+        .supplyTo(System.out::println);
+// [0, 1, 3, 5, 2, 4, 7, 9, -1, 11, 13, -2, 15, 6, -3, 17, -4, 19, -5, 8, -6, 10, 12, 14, -7, 16, 18, 20, 22, 24, 26, 28]
+// [0, 2, 1, 3, -1, 5, 7, -2, 4, -3, 6, 8, -4, 9, -5, -6, 10, 12, -7, 11, 13, 14, 16, 18, 15, 17, 19, 20, 22, 24, 26, 28]
+// [1, 0, 3, 2, 5, 7, 4, -1, 6, -2, 9, 11, 13, 15, 17, 19, -3, 8, 10, -4, -5, -6, -7, 12, 14, 16, 18, 20, 22, 24, 26, 28]
+// [0, -1, -2, 2, 4, -3, 1, 6, -4, 8, 3, 10, 12, 14, 16, 5, 18, 7, 20, 9, 11, 22, 24, -5, 13, -6, 26, -7, 28, 15, 17, 19]
+// [-1, 0, -2, 1, -3, -4, 2, 3, 4, 5, -5, 7, -6, 6, -7, 8, 10, 9, 12, 14, 11, 16, 18, 20, 22, 13, 24, 15, 17, 26, 19, 28]
+// [-1, 0, -2, 2, -3, 4, -4, -5, 6, -6, -7, 1, 3, 5, 8, 7, 10, 12, 14, 16, 9, 18, 11, 13, 15, 20, 17, 19, 22, 24, 26, 28]
+// [1, 3, -1, 5, 7, -2, -3, 9, 0, 11, 13, -4, 15, -5, -6, 17, 2, 19, 4, -7, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28]
+// [1, 3, 0, 2, 5, 4, 6, 7, 8, 9, 11, 10, 13, 12, 15, 14, -1, 16, -2, 17, -3, 19, 18, -4, 20, -5, 22, 24, -6, 26, -7, 28]
+// [0, 2, -1, -2, -3, 4, 1, -4, 6, 8, -5, -6, 10, -7, 12, 3, 5, 14, 7, 9, 16, 18, 11, 20, 22, 13, 24, 15, 26, 17, 19, 28]
+// [0, 1, -1, 3, -2, 5, -3, 7, -4, 9, -5, 11, 2, -6, 4, 6, -7, 8, 13, 15, 17, 10, 19, 12, 14, 16, 18, 20, 22, 24, 26, 28]
+
+thingsThatShrinkToRoundRobinPicking.withLimit(10).supplyTo(sequence -> {
+    System.out.println(sequence);
+    throw new RuntimeException();
+});
+// [0, 1, 3, 5, 2, 4, 7, 9, -1, 11, 13, -2, 15, 6, -3, 17, -4, 19, -5, 8, -6, 10, 12, 14, -7, 16, 18, 20, 22, 24, 26, 28]
+// [-1, 0, -2, 1, -3, -4, 2, 3, 4, 5, -5, 7, -6, 6, -7, 8, 10, 9, 12, 14, 11, 16, 18, 20, 22, 13, 24, 15, 17, 26, 19, 28]
+// [-1, 0, 1, -2, 3, -3, 2, 5, 4, 7, -4, 6, -5, 9, -6, -7, 11, 8, 13, 15, 10, 17, 12, 19, 14, 16, 18, 20, 22, 24, 26, 28]
+// [-1, 0, 1, -2, 2, -3, 3, 4, 5, 6, -4, 7, 8, -5, 9, -6, 10, 11, 13, -7, 12, 15, 14, 17, 16, 19, 18, 20, 22, 24, 26, 28]
+// [0, -1, 2, 1, -2, 4, 3, -3, 6, -4, 5, 8, 7, -5, 10, 9, -6, 12, -7, 11, 14, 16, 13, 18, 15, 20, 17, 22, 19, 24, 26, 28]
+// [1, 0, -1, 3, 2, -2, 5, 4, -3, 6, 7, -4, 9, 8, -5, 11, 10, -6, 12, 13, -7, 15, 14, 17, 16, 19, 18, 20, 22, 24, 26, 28]
+// [1, 0, -1, 3, 2, -2, 5, 4, -3, 6, 7, -4, 9, 8, -5, 11, 10, -6, 13, 12, 15, 14, -7, 17, 16, 19, 18, 20, 22, 24, 26, 28]
+// [1, 0, -1, 3, 2, -2, 5, 4, -3, 6, 7, -4, 8, 9, -5, 10, 11, -6, 12, 13, 14, 15, -7, 16, 17, 18, 19, 20, 22, 24, 26, 28]
+// [1, 0, -1, 3, 2, -2, 5, 4, -3, 6, 7, -4, 8, 9, -5, 10, 11, -6, 12, 13, -7, 14, 15, 16, 17, 18, 19, 20, 22, 24, 26, 28]
+// [1, 0, -1, 3, 2, -2, 5, 4, -3, 7, 6, -4, 9, 8, -5, 11, 10, -6, 13, 12, -7, 15, 14, 17, 16, 19, 18, 20, 22, 24, 26, 28]
+```
+
+The trials resulting from `TrialsApi.pickAlternatelyFrom` yield cases that are merges of the three sequences, respecting the order of the elements in each sequence, but alternating between them in a manner that varies from case to case.
+
+Failures cause shrinkage towards a round-robin merge of the three sequences, so we see their elements interleaved in the maximally shrunk case. All of the sequences will be drained regardless of length, so we see a trailing section just from the even number sequence.
+
 ***
 Next topic: [The competition...](https://github.com/sageserpent-open/americium/wiki/The-competition)
