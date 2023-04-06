@@ -271,7 +271,7 @@ If we use 0, then the original failing test case is the one Americium will throw
 
 For the ultimate in shrinkage control, we have:
 
-```<trials instance>.withLimit(10).withShrinkageAttemptsLimit(<shrinkage stop>).supplyTo(<test lambda>);```
+```<trials instance>.withLimit(10).withShrinkageStop(<shrinkage stop>).supplyTo(<test lambda>);```
 
 It works in a similar fashion to the callback provided to `.withStrategy`, and both can be used in conjunction. Consult the `ShrinkageStop` interface's Javadoc.
 
