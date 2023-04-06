@@ -399,5 +399,45 @@ The trials resulting from `TrialsApi.pickAlternatelyFrom` yield cases that are m
 
 Failures cause shrinkage towards a round-robin merge of the three sequences, so we see their elements interleaved in the maximally shrunk case. All of the sequences will be drained regardless of length, so we see a trailing section just from the even number sequence.
 
+Let's change the first argument to `TrialsApi.pickAlternatelyFrom` to be false:
+
+```java
+final Trials<List<Integer>> thingsThatShrinkToConcatenation =
+        api().pickAlternatelyFrom(false,
+                                  evens, odds, negatives);
+
+thingsThatShrinkToConcatenation.withLimit(10).supplyTo(System.out::println);
+// [0, 2, -1, 1, -2, 4, -3, 3, 5, -4, 6, -5, 8, 10, 12, 14, -6, 16, -7, 18, 20, 22, 7, 24, 26, 9, 11, 28, 13, 15, 17, 19]
+// [-1, -2, 1, 0, 3, 5, 2, 7, -3, 9, 11, -4, 4, 6, 13, 8, 10, -5, -6, 15, 12, 17, -7, 14, 19, 16, 18, 20, 22, 24, 26, 28]
+// [0, 1, -1, 3, 5, -2, 7, 9, 2, -3, 11, 4, -4, 6, 8, 10, -5, -6, 12, -7, 13, 14, 15, 16, 17, 18, 19, 20, 22, 24, 26, 28]
+// [1, 3, 0, 2, 5, -1, 4, 7, 6, 9, 8, 11, 10, -2, 12, 13, 15, 17, 14, 16, 19, -3, 18, -4, -5, 20, 22, 24, -6, -7, 26, 28]
+// [0, 1, 3, 2, 5, 7, 4, -1, 6, -2, -3, -4, 9, 11, 13, 8, 15, 10, 17, 12, 19, -5, -6, 14, -7, 16, 18, 20, 22, 24, 26, 28]
+// [0, 1, 2, 3, 4, -1, 6, -2, 5, 7, -3, 9, 8, 11, 13, 15, -4, 10, 17, 19, 12, 14, -5, -6, -7, 16, 18, 20, 22, 24, 26, 28]
+// [0, 1, -1, 3, 2, 5, 7, 4, -2, -3, 6, -4, 9, -5, -6, 11, -7, 8, 10, 12, 13, 15, 14, 16, 18, 17, 20, 19, 22, 24, 26, 28]
+// [0, 1, 2, 3, 4, 6, 5, 8, 10, 7, 12, -1, 14, -2, 16, -3, -4, 9, -5, 11, 13, -6, -7, 15, 18, 17, 20, 19, 22, 24, 26, 28]
+// [1, 3, -1, 5, 0, 7, 2, -2, 9, 11, -3, -4, 13, -5, 15, -6, 17, -7, 19, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28]
+// [1, 3, 5, 0, -1, 2, 4, 6, -2, 8, -3, 10, -4, 12, -5, 14, -6, -7, 16, 7, 9, 18, 20, 11, 22, 24, 26, 28, 13, 15, 17, 19]
+
+thingsThatShrinkToConcatenation.withLimit(10).supplyTo(sequence -> {
+    System.out.println(sequence);
+    throw new RuntimeException();
+// [0, 2, -1, 1, -2, 4, -3, 3, 5, -4, 6, -5, 8, 10, 12, 14, -6, 16, -7, 18, 20, 22, 7, 24, 26, 9, 11, 28, 13, 15, 17, 19]
+// [0, 1, 3, 2, 5, 7, 4, -1, 6, -2, -3, -4, 9, 11, 13, 8, 15, 10, 17, 12, 19, -5, -6, 14, -7, 16, 18, 20, 22, 24, 26, 28]
+// [1, 3, -1, 5, 0, 7, 2, -2, 9, 11, -3, -4, 13, -5, 15, -6, 17, -7, 19, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28]
+// [1, 3, 5, 0, -1, 2, 4, 6, -2, 8, -3, 10, -4, 12, -5, 14, -6, -7, 16, 7, 9, 18, 20, 11, 22, 24, 26, 28, 13, 15, 17, 19]
+// [0, -1, -2, 2, -3, -4, 4, -5, -6, -7, 6, 1, 8, 10, 12, 14, 16, 18, 3, 5, 7, 9, 20, 22, 11, 13, 15, 24, 17, 26, 19, 28]
+// [0, 2, 1, -1, 3, 5, -2, -3, -4, 7, -5, 9, 11, 13, 15, -6, -7, 17, 19, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28]
+// [1, 3, 5, 0, 7, 9, 11, 13, 15, 2, 4, 17, 19, 6, -1, -2, 8, -3, -4, -5, -6, -7, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28]
+// [1, 3, 5, 0, 7, 9, 11, 13, 15, 2, 4, 17, 19, 6, 8, 10, -1, 12, 14, 16, 18, 20, 22, 24, 26, 28, -2, -3, -4, -5, -6, -7]
+// [1, 3, 5, 0, 7, 9, 11, 13, 15, 17, 19, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, -1, -2, -3, -4, -5, -6, -7]
+// [1, 3, 5, 0, 2, 4, 6, 8, 10, 12, 14, 7, 9, 11, 13, 15, 17, 19, 16, 18, 20, 22, 24, 26, 28, -1, -2, -3, -4, -5, -6, -7]
+// [1, 3, 5, 7, 9, 11, 13, 15, 17, 19, -1, -2, -3, -4, -5, -6, -7, 0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28]
+// [1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, -1, -2, -3, -4, -5, -6, -7]
+```
+
+We have changed the first argument to `TrialsApi.pickAlternatelyFrom` to be false. This doesn't significantly affect how cases are generated in the absence of failures - again, they are just merges of the three sequences that respect each sequence's element order.
+
+However, failures cause shrinkage towards sequential drainage of the sequences, which at maximal shrinkage is their concatenation.
+
 ***
 Next topic: [The competition...](https://github.com/sageserpent-open/americium/wiki/The-competition)
