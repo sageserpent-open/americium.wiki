@@ -8,6 +8,8 @@ If you want to speak Americium it's expected that you'll do so with a Scalacheck
 
 First off, _there is no `Arbitrary` analogue_. `Gen[+T]` becomes `Trials[+T]`. Easy.
 
+(Actually, there is something called `Factory` specifically for automatic derivation; that is a bit like `Arbitrary`. We'll get to that in a bit...)
+
 ### Getting a `Gen`
 
 This is nearly always explicit (we'll cover auto-derivation in a bit).
