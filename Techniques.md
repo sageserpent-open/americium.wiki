@@ -341,12 +341,12 @@ So the higgledy-piggledy permutation that gave us the first failing trial has be
 Put your guitar back down, we're talking about picking items between sequences to make a merged sequence. Suppose we have sequences of positive even, positive odd and negative numbers:
 
 ```java
-final List<Integer> evens = Stream
+final List<Integer> odds = Stream
         .iterate(1, x -> 2 + x)
         .limit(10)
         .collect(Collectors.toList());
 
-final List<Integer> odds = Stream
+final List<Integer> evens = Stream
         .iterate(0, x -> 2 + x)
         .limit(15)
         .collect(Collectors.toList());
@@ -363,7 +363,7 @@ Let's see what happens when we pick alternately, shrinking towards round-robin p
 
 final Trials<List<Integer>> thingsThatShrinkToRoundRobinPicking =
         api().pickAlternatelyFrom(true,
-                                  evens, odds, negatives);
+                                  odds, evens, negatives);
 
 thingsThatShrinkToRoundRobinPicking
         .withLimit(10)
@@ -404,7 +404,7 @@ Let's change the first argument to `TrialsApi.pickAlternatelyFrom` to be false:
 ```java
 final Trials<List<Integer>> thingsThatShrinkToConcatenation =
         api().pickAlternatelyFrom(false,
-                                  evens, odds, negatives);
+                                  odds, evens, negatives);
 
 thingsThatShrinkToConcatenation.withLimit(10).supplyTo(System.out::println);
 // [0, 2, -1, 1, -2, 4, -3, 3, 5, -4, 6, -5, 8, 10, 12, 14, -6, 16, -7, 18, 20, 22, 7, 24, 26, 9, 11, 28, 13, 15, 17, 19]
