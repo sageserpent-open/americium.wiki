@@ -169,7 +169,7 @@ Expected: not a string containing "are"
      but: was "gare"
 ```
 
-Aha! So Americium works in cycles - the strategy's time limit is applied to each cycle. The first cycle is the default one, if no failing trial is encountered then that's it. Otherwise Americium starts shrinking; each succeeding cycle represents an attempt by Americium to produce a failing trial at a new level of shrinkage - we see above that in this case all but the last one yielded a failure.
+Aha! So Americium works in cycles - the strategy's time limit is applied to each cycle. The first cycle is the default one, if no failing trial is encountered then that's it. Otherwise Americium starts shrinking; each succeeding cycle represents an attempt by Americium to produce a failing trial at a new level of shrinkage - we see above that in this case all but the last two yielded a failure.
 
 In general, we can call `.withStrategy` with any callback that takes a `CaseSupplyCycle` - that tells us where we've got to overall - and returns a `CasesLimitStrategy` - this controls how long Americium will persevere with next cycle.
 
