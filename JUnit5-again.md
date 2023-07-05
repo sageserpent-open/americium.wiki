@@ -1,6 +1,6 @@
 # _Strongly typed test supply_
 
-The JUnit5 integration discussed before is great if you're used to JUnit5's `@ParameterizedTest` annotation, but if you've used Scalacheck, you may be a little put off by the _stringly_ typed code that has is forced on us by Java annotation's - to wire up the supplier of test cases, we have to specify the *name* of a field in the test class.
+The JUnit5 integration discussed before is great if you're used to JUnit5's `@ParameterizedTest` annotation, but if you've used Scalacheck, you may be a little put off by the _stringly_ typed code that has is forced on us by Java annotations - to wire up the supplier of test cases, we have to specify the *name* of a field in the test class.
 
 Who knows what actual test cases might be supplied, or even if the field has been renamed in the meantime? Sure, we'll see a runtime error with some diagnostic, but...
 
