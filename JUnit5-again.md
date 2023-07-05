@@ -87,7 +87,7 @@ class DemonstrateJUnit5Integration{
 
 This time we can't use the Scala type alias so we see `Iterator<DynamicTest>` in all of its glory, and revel in it because Scala developers are just namby-pamby purists anyway.
 
-Again, there are overloads of `JUnit5.dynamicTests`, and these work both with ganged trials and trails of tuples.
+Again, there are overloads of `JUnit5.dynamicTests`, and these work both with ganged trials and trials of tuples.
 
 ***
 Next topic: [Design and Implementation...](https://github.com/sageserpent-open/americium/wiki/Design-and-Implementation)
