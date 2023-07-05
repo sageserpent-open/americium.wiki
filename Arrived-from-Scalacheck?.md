@@ -38,7 +38,7 @@ Instead of using the companion object `Gen`, either import `Trials.api` or use a
 
 ### `Gen` as a monad
 
-`Trials` is a monad too, with a stack-safe implementation. It has a typeclass instance for Cats' `Monad`. So you can `map`, `flatMap`, `filter` and `mapFilter` till you drop.
+`Trials` is a monad too, with a stack-safe implementation. It has a typeclass instance for Cats' `Monad`. So you can `map`, `flatMap`, `filter` and `mapFilter` till you drop. There is even `withFilter` so you can enjoy the full-fat for-comprehension flavour.
 
 ### Plugging in test lambdas
 
