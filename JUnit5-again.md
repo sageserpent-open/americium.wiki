@@ -61,5 +61,7 @@ The rest of the code looks much the same - only instead of a call to `supplyTo` 
 
 Those eagle-eyed readers will note the use of an assertion - this is pulled in by `import com.eed3si9n.expecty.Expecty.assert`, although the standard `Predef.assert` would also do. Try both out and see the difference!
 
+The method `dynamicTests` is overloaded so that trials instances can be ganged together to supply multi-argument parameterised tests. This technique also works with trials whose test cases are tuple types too.
+
 ***
 Next topic: [Design and Implementation...](https://github.com/sageserpent-open/americium/wiki/Design-and-Implementation)
