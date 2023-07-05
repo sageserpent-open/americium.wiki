@@ -55,3 +55,6 @@ class DemonstrateJUnit5Integration {
 }
 ```
 
+
+***
+Next topic: [Design and Implementation...](https://github.com/sageserpent-open/americium/wiki/Design-and-Implementation)
