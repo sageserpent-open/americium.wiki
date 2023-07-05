@@ -63,5 +63,29 @@ Those eagle-eyed readers will note the use of an assertion - this is pulled in b
 
 The method `dynamicTests` is overloaded so that trials instances can be ganged together to supply multi-argument parameterised tests. This technique also works with trials whose test cases are tuple types too.
 
+Note that the `Trials` instance in the example is the _Scala_ form, even though we are using JUnit5.
+
+Java folk have not been neglected: there is a module class `com.sageserpent.americium.java.junit5.JUnit5` that provides a similar experience, only this time we do use the _Java_ from of `Trials`. Here's an example taken from the Javadoc for `JUnit5.dynamicTests`:
+
+```java
+
+class DemonstrateJUnit5Integration{
+     @TestFactory
+     Iterator<DynamicTest> dynamicTestsExample() {
+         final TrialsScaffolding.SupplyToSyntax<Integer> supplier =
+                 Trials.api().integers().withLimit(10);
+
+         return JUnit5.dynamicTests(
+                 supplier,
+                 // The parameterised test: it just prints out the test case...
+                 testCase -> {
+                     System.out.format("Test case %d\n", testCase);
+                 });
+     }
+}
+```
+
+This time we can't use the Scala type alias so we see `Iterator<DynamicTest>` in all of its glory, and revel in it because Scala developers are just namby-pamby purists anyway.
+
 ***
 Next topic: [Design and Implementation...](https://github.com/sageserpent-open/americium/wiki/Design-and-Implementation)
