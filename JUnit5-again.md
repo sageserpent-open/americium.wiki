@@ -55,7 +55,7 @@ class DemonstrateJUnit5Integration {
 }
 ```
 
-What's changed? For one thing, we have a test method that is decorated with JUnit5's `@TestFactory` annotation, this expects the method to yield some kind of Java abstraction of a series of `DynamicContext` instances. To avoid having to pollute your nice Scala test code with the names of coarse and ill-mannered Java types, there is a Scala type alias `DynamicTests` (note the change of name and plural) that is pulled in from the `import com.sageserpent.americium.junit5.*` import.
+What's changed? For one thing, we have a test method that is decorated with JUnit5's `@TestFactory` annotation, this expects the method to yield some kind of Java abstraction of a series of `DynamicTest` instances. To avoid having to pollute your nice Scala test code with the names of coarse and ill-mannered Java types, there is a Scala type alias `DynamicTests` (note the plural) that is pulled in from the `import com.sageserpent.americium.junit5.*` import.
 
 The rest of the code looks much the same - only instead of a call to `supplyTo` we see a call to `dynamicTests`, also pulled in via that import. This packages up our parameterised test and supply into something that JUnit5 can use, the rub being that we have used a type-checked call to connect the supplier and the parameterised test.
 
