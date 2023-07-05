@@ -50,6 +50,10 @@ Topics:
 
   _Welcome to Americium - learn the local language_
 
+* [[JUnit5 again]]
+
+  _Strongly typed test supply_
+
 * [[Design and Implementation]]
 
   _Yes, do pay attention to the man behind the curtain_
