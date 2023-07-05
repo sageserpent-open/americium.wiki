@@ -8,7 +8,7 @@ Now, the support for parameterised testing in JUnit5 out of the box is nice, but
 
 It does generalise test setup and teardown to work with each test run, and it looks cool though to see lots of test runs in IntelliJ...
 
-Not be outdone, Americium offers an _optional_ integration with JUnit5 that expresses the trials framework in a similar fashion to `@ParameterizedTest` - this includes the support for generalising setup and teardown and the funky IDE integration.
+Not to be outdone, Americium offers an _optional_ integration with JUnit5 that expresses the trials framework in a similar fashion to `@ParameterizedTest` - this includes the support for generalising setup and teardown and the funky IDE integration.
 
 ## @TrialsTest
 
