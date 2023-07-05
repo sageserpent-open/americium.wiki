@@ -89,4 +89,4 @@ As with Scalacheck-Shapeless, you will probably need to supply a few of your own
 As a guide, here are the built-in implicit definitions for [Scala 2.13](https://github.com/sageserpent-open/americium/blob/c53549899b4929c1403bad4cb79d3b3e7af75f94/src/main/scala-2.13/com/sageserpent/americium/Factory.scala#L21) and [Scala 3](https://github.com/sageserpent-open/americium/blob/c53549899b4929c1403bad4cb79d3b3e7af75f94/src/main/scala-3/com/sageserpent/americium/Factory.scala#L18).
 
 ***
-Next topic: [Design and Implementation...](https://github.com/sageserpent-open/americium/wiki/Design-and-Implementation)
+Next topic: [JUnit5 again...](https://github.com/sageserpent-open/americium/wiki/JUnit5-again)
