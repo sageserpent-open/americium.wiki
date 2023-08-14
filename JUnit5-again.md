@@ -65,7 +65,7 @@ The method `dynamicTests` is overloaded so that trials instances can be ganged t
 
 Note that the `Trials` instance in the example is the _Scala_ form, even though we are using JUnit5.
 
-Java folk have not been neglected: there is a module class `com.sageserpent.americium.java.junit5.JUnit5` that provides a similar experience, only this time we do use the _Java_ from of `Trials`. Here's an example taken from the Javadoc for `JUnit5.dynamicTests`:
+Java folk have not been neglected: there is a module class `com.sageserpent.americium.java.junit5.JUnit5` that provides a similar experience, only this time we do use the _Java_ form of `Trials`. Here's an example taken from the Javadoc for `JUnit5.dynamicTests`:
 
 ```java
 
