@@ -338,7 +338,7 @@ So the higgledy-piggledy permutation that gave us the first failing trial has be
 
 ## Alternate Picking
 
-Put your guitar back down, we're talking about picking items between sequences to make a merged sequence. Suppose we have sequences of positive even, positive odd and negative numbers:
+Put your guitar back down, we're talking about picking items between sequences to make a merged sequence. Suppose we have sequences of positive odd, positive even and negative numbers:
 
 ```java
 final List<Integer> odds = Stream
