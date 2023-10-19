@@ -426,7 +426,7 @@ thingsThatShrinkToConcatenation.withLimit(10).supplyTo(sequence -> {
 // [1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, -1, -2, -3, -4, -5, -6, -7]
 ```
 
-We have changed the first argument to `TrialsApi.pickAlternatelyFrom` to be false. This doesn't significantly affect how cases are generated in the absence of failures - again, they are just merges of the three sequences that respect each sequence's element order.
+This doesn't significantly affect how cases are generated in the absence of failures - again, they are just merges of the three sequences that respect each sequence's element order.
 
 However, failures cause shrinkage towards sequential drainage of the sequences, which at maximal shrinkage is their concatenation.
 
