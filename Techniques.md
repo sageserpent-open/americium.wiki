@@ -180,6 +180,8 @@ Group: Group-0, maximum depth: 2, members: ([Participant-5, Group: Group-1, maxi
 Group: Group-0, maximum depth: 2, members: ([Group: Group-2, maximum depth: 1, members: ([]), Participant-1])
 ```
 
+See how within each test case, the integer ids yielded by `TrialsApi.uniqueIds` are all different. They are nevertheless repeatable and if a test case fails, reproducable with the same values. The uniqueness only holds *within* a given test case - we won't see any 'creep' of values from one test case to another, specific values can and will reappear across unrelated test cases.
+
 ## Permutations
 
 A common pattern in property-based testing to to take an expected output that is correct by construction, then demolish it and use the resulting pieces as input to the test.
