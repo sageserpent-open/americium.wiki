@@ -129,7 +129,7 @@ Each call to the interpreter builds a state transforming operation that is parke
 
 This interpreter is folded through `Trials.generation` which plays out whatever monadic operations where set up by client code into an  instance of `State`, using the interpreter to translate these operations into corresponding ones in `State`.
 
-The resulting instance of `State` is then run on a `DecisionStages` to apply the state transformations and yield a test case as the result. Easy! Only what does `DecisionStages` means? What does the interpreter do for each denoted bit of magic?
+The resulting instance of `State` is then run on a `DecisionStages` to apply the state transformations and yield a test case as the result. Easy! Only what does `DecisionStages` mean? What does the interpreter do for each denoted bit of magic?
 
 Cast your eyes around and you will see the interpreter is embedded in [`TrialsImplementation.reproduce`](https://github.com/sageserpent-open/americium/blob/c53549899b4929c1403bad4cb79d3b3e7af75f94/src/main/scala/com/sageserpent/americium/TrialsImplementation.scala#L68), which is an overload shadowing the implementation of `Trials.reproduce`. That second method takes a recipe, parses it into a `DecisionStages` and then delegates to the overload with the interpreter, so we realise that `DecisionStages` encodes a test case, presumably as a list of `Decision` instances.
 
