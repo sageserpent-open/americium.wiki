@@ -131,7 +131,7 @@ api().delay(() -> api().only(UUID.randomUUID())).map(UUID::toString)
 
 That gives us unique names, but they are unreadable - our tiny human minds prefer simple readable things like small integers! The lack of repeatability between runs due to using `UUID` is also annoying.
 
-We do this using `TrialsApi.uniqueIds`:
+Behold `TrialsApi.uniqueIds`:
 
 ```java
 class Module {
@@ -180,7 +180,7 @@ Group: Group-0, maximum depth: 2, members: ([Participant-5, Group: Group-1, maxi
 Group: Group-0, maximum depth: 2, members: ([Group: Group-2, maximum depth: 1, members: ([]), Participant-1])
 ```
 
-See how within each test case, the integer ids yielded by `TrialsApi.uniqueIds` are all different. They are nevertheless repeatable and if a test case fails, reproducable with the same values. The uniqueness only holds *within* a given test case - we won't see any 'creep' of values from one test case to another, specific values can and will reappear across unrelated test cases.
+See how within each test case, the integer ids yielded by `TrialsApi.uniqueIds` are all different. They are nevertheless repeatable and if a test case fails, reproducable with the same values. The uniqueness only holds *within* a given test case - we won't see any 'creep' of ids from one test case to another, specific ids can and will reappear across unrelated test cases.
 
 ## Permutations
 
