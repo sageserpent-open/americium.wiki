@@ -62,7 +62,7 @@ There is a trick to encourage duplication of values in collections:
                                     numberOfChoices)));
 ```
 
-What we are doing here is to make choices of integer values in the outer flat-map sequence, then inject a _specific_ group of choices into the inner flat-map. That inner flat-map then builds a list whose elements are taken from just that group, so there is a high probability of duplication, as we are taking building a list with `numberOfChoices` elements out of `numberOfChoices` choices.
+What we are doing here is to make choices of integer values in the outer flat-map sequence, then inject a _specific_ group of choices into the inner flat-map. That inner flat-map then builds a list whose elements are taken from just that group, so there is a high probability of duplication; we are building a list with `numberOfChoices` elements, each of these elements has a value belonging to the same pool of size `numberOfChoices` - so unless all the element choices conspire to avoid each other, we'll see the same value get picked twice or maybe more.
 
 Pushing the limit up to a modest 30 yields:
 
