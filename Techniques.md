@@ -430,5 +430,137 @@ This doesn't significantly affect how cases are generated in the absence of fail
 
 However, failures cause shrinkage towards sequential drainage of the sequences, which at maximal shrinkage is their concatenation.
 
+## Complexity Budgeting
+
+Let's build test cases that are trees. This is useful for job interviewing, where the idea is to pressure a candidate into sweating over a puzzle that bears no relation to what we really want them to do, but does provide a convenient excuse for not hiring if the panel doesn't instinctively like them.
+
+They present a tree structure in Scala:
+
+```scala
+import scala.collection.immutable.SortedMap
+import cats.instances.map._
+import cats.kernel.Monoid
+import cats.syntax.monoid
+
+sealed trait Tree {
+  def maximumDepth: Int
+
+  def depthFrequencies: SortedMap[Int, Int]
+}
+
+case class Leaf(value: Int) extends Tree {
+  override def maximumDepth: Int = 1
+
+  override def depthFrequencies: SortedMap[Int, Int] = SortedMap(1 -> 1)
+}
+
+case class Branching(subtrees: List[Tree]) extends Tree {
+  require(subtrees.nonEmpty)
+
+  override def maximumDepth: Int =
+    1 + subtrees.map(_.maximumDepth).max
+
+  override def depthFrequencies: SortedMap[Int, Int] = subtrees
+    .map(_.depthFrequencies)
+    // INTERVIEW BONUS QUESTION: what does this line mean?
+    .reduce[SortedMap[Int, Int]](Monoid.combine)
+    .map { case (value, frequency) => (1 + value) -> frequency }
+}
+```
+
+We feel puzzled and anxious. The question is, how would we write a smoke test for such a thing?
+
+Let's try this:
+
+```scala
+def trees: Trials[Tree] = api.alternate(
+  api.uniqueIds.map(Leaf.apply),
+  api
+    .integers(1, 5)
+    .flatMap(numberOfSubtrees =>
+      trees.listsOfSize(numberOfSubtrees).map(Branching.apply)
+    )
+)
+
+trees.withLimit(10).supplyTo { tree =>
+  println(
+    s"Tree: $tree,\nmaximum depth: ${tree.maximumDepth} with depth frequencies: ${tree.depthFrequencies}\n"
+  )
+}
+```
+
+That didn't work very well...
+
+```
+Tree: Leaf(0),
+maximum depth: 1 with depth frequencies: TreeMap(1 -> 1)
+
+Tree: Branching(List(Branching(List(Leaf(3), Branching(List(Leaf(2), Leaf(1))))), Leaf(0))),
+maximum depth: 4 with depth frequencies: TreeMap(2 -> 1, 3 -> 1, 4 -> 2)
+
+Tree: Branching(List(Leaf(2), Leaf(1), Leaf(0))),
+maximum depth: 2 with depth frequencies: TreeMap(2 -> 3)
+
+Tree: Branching(List(Leaf(1), Leaf(0))),
+maximum depth: 2 with depth frequencies: TreeMap(2 -> 2)
+```
+
+It seems the generation ran out of steam early, so we just got a few stunted trees. Part of the problem is that it is too easy to recurse to very deep levels of complexity, and this breaches the default complexity limit, so very few cases actually get generated. Those that do have very low complexity, hence their lack of size.
+
+An interviewer sighs and writes something down, pausing to consult their mobile device inscrutably. Could we do better?
+
+We redouble our efforts, and this time we get this...
+
+```scala
+def statelyTrees: Trials[Tree] = api.complexities.flatMap(complexity =>
+  api.alternateWithWeights(
+    complexity -> api.uniqueIds.map(Leaf.apply),
+    2 -> api
+      .integers(1, 5)
+      .flatMap(numberOfSubtrees =>
+        statelyTrees.listsOfSize(numberOfSubtrees).map(Branching.apply)
+      )
+  )
+)
+
+statelyTrees.withLimit(10).supplyTo { tree =>
+  println(
+    s"stately tree: $tree,\nmaximum depth: ${tree.maximumDepth} with depth frequencies: ${tree.depthFrequencies}\n"
+  )
+}
+```
+
+This yields:
+
+```
+stately tree: Branching(List(Leaf(19), Branching(List(Leaf(18), Branching(List(Leaf(17), Leaf(16), Leaf(15))), Branching(List(Branching(List(Leaf(14), Leaf(13))), Branching(List(Leaf(12))), Branching(List(Leaf(11), Leaf(10), Leaf(9), Branching(List(Leaf(8), Leaf(7), Leaf(6), Leaf(5))), Leaf(4))), Leaf(3), Leaf(2))), Leaf(1))), Branching(List(Leaf(0))))),
+maximum depth: 6 with depth frequencies: TreeMap(2 -> 1, 3 -> 3, 4 -> 5, 5 -> 7, 6 -> 4)
+
+stately tree: Branching(List(Leaf(1), Leaf(0))),
+maximum depth: 2 with depth frequencies: TreeMap(2 -> 2)
+
+stately tree: Branching(List(Branching(List(Leaf(2), Leaf(1))), Leaf(0))),
+maximum depth: 3 with depth frequencies: TreeMap(2 -> 1, 3 -> 2)
+
+stately tree: Branching(List(Branching(List(Leaf(14), Branching(List(Branching(List(Leaf(13), Leaf(12))), Leaf(11))))), Branching(List(Leaf(10), Leaf(9))), Branching(List(Leaf(8), Branching(List(Branching(List(Leaf(7), Leaf(6), Leaf(5))), Leaf(4), Branching(List(Leaf(3))), Leaf(2))), Leaf(1))), Leaf(0))),
+maximum depth: 5 with depth frequencies: TreeMap(2 -> 1, 3 -> 5, 4 -> 3, 5 -> 6)
+
+stately tree: Branching(List(Leaf(1), Leaf(0))),
+maximum depth: 2 with depth frequencies: TreeMap(2 -> 2)
+
+stately tree: Branching(List(Leaf(31), Branching(List(Leaf(30), Leaf(29), Leaf(28), Leaf(27))), Branching(List(Leaf(26), Branching(List(Branching(List(Leaf(25), Leaf(24), Leaf(23), Leaf(22))), Leaf(21), Branching(List(Leaf(20), Leaf(19), Branching(List(Leaf(18), Branching(List(Leaf(17))), Leaf(16))))), Leaf(15), Branching(List(Leaf(14), Branching(List(Leaf(13), Leaf(12), Leaf(11), Leaf(10))))))), Leaf(9))), Branching(List(Leaf(8), Branching(List(Branching(List(Leaf(7))), Branching(List(Leaf(6), Leaf(5), Leaf(4), Leaf(3), Leaf(2))), Branching(List(Leaf(1))), Leaf(0))))))),
+maximum depth: 7 with depth frequencies: TreeMap(2 -> 1, 3 -> 7, 4 -> 3, 5 -> 14, 6 -> 6, 7 -> 1)
+
+etc...
+```
+
+That's more like it, looks like an offer might be on its way. No, the interviewer didn't understand the technique, and has got in a huff. Bad luck, try somewhere else...
+
+What's going on here down to the alternation between a leaf node and further branching in `statelyTrees`. The terminating leaf node alternative is weighted by the complexity of its calling context, whereas the branching gets a fixed weight.
+
+This means that to start with, branching is favoured, which deepens the potential tree being built.
+
+Now as the recursion deepens through calls to `statelyTrees`, the complexity retrieved by `api.complexities` goes up, so as the potential tree gets deeper, the alternation swings round to favour leaves over branching. This stops runaway recursion and keeps the test cases below the default complexity limit.
+
 ***
 Next topic: [The competition...](https://github.com/sageserpent-open/americium/wiki/The-competition)
