@@ -556,7 +556,7 @@ etc...
 
 That's more like it, looks like an offer might be on its way. No, the interviewer didn't understand the technique, and has got in a huff. Bad luck, try somewhere else...
 
-What's going on here down to the alternation between a leaf node and further branching in `statelyTrees`. The terminating leaf node alternative is weighted by the complexity of its calling context, whereas the branching gets a fixed weight.
+What's going on here is driven by the alternation between a leaf node and further branching in `statelyTrees`. The terminating leaf node alternative is weighted by the complexity of its calling context, whereas the branching gets a fixed weight.
 
 This means that to start with, branching is favoured, which deepens the potential tree being built.
 
