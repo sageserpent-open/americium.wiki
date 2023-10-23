@@ -91,7 +91,7 @@ See how the important numbers from 1 to 10 were all covered, but we had some gen
 Finally, alternation is handy when we want to mix in some special case value, often a sentinel value, into the trials. This is like alternating between some trials and a choice of one value, but there is shorthand for this that is better:
 
 ```java
-final Trials<Integer> anyOldNumberOfBytes = api().integers();
+final Trials<Integer> anyOldNumberOfBytes = api().nonNegativeIntegers();
 
 final Trials<Integer> noBytesSentinel = api().only(-1);
 
