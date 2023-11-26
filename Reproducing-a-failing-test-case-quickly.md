@@ -153,7 +153,7 @@ trials.recipe="[{\"ChoiceOf\":{\"index\":1}},{\"FactoryInputOf\":{\"input\":0}},
 
 That failing test case looks nice and shrunk - so how do we debug this? We really don't want to sit in the debugger ploughing through all the initial test failures (there are plenty of them), not to mention all the other trials that succeeded before we start analysing the final maximally shrunk test case's trial - we just want to run a single trial for that maximally shrunk case straightaway and get to debugging _that_.
 
-The exception from Americium (it's a `TrialsFactoring.TrialException` that wraps up the exception thrown by the test) tells us how - we re-execute or test with a JVM property setting of:
+The exception from Americium (it's a `TrialsFactoring.TrialException` that wraps up the exception thrown by the test) tells us how - we re-execute our test with a JVM property setting of:
 ```
 -Dtrials.recipeHash=b91fa06969da28bd58ca711b7b50ff75
 ```
