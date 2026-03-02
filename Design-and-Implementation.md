@@ -16,7 +16,7 @@ Sources are organised in typical Maven / SBT directory roots - thus published co
 
 There is a similar hierarchy under `.src/test`.
 
-## Artifacts (Since 1.26.0)
+## Artifacts (From 2.0.0)
 
 Americium is published as three separate artifacts:
 
