@@ -8,19 +8,47 @@ Perhaps you'd like to work on this project yourself? Let's have a chat about wha
 
 ## Building, Directory Layout and Releases
 
-Americium is built as an SBT project, using cross-platform support to target Scala 2.13 and Scala 3. The `sbt-release` plugin is used to publish a library JAR to Sonatype, using a manual release process. As mentioned in [`build.sbt`](https://github.com/sageserpent-open/americium/blob/aab8e67bb2404f4eaadac5adf8d2303c59f7e38c/build.sbt#L32), the support for cross-building from `sbt-release` is disabled; SBT's built-in cross-building is used instead.
+Americium is built as an SBT project, using cross-platform support to target Scala 2.13 and Scala 3. The [gha-scala-library-release-workflow](https://github.com/guardian/gha-scala-library-release-workflow is used to publish a library JAR to Sonatype, running as a manually-triggered CI action on GitHub. 
+
+This workflow drives the `release` task in SBT, supplied by the plugin `sbt-release`. As mentioned in [`build.sbt`](https://github.com/sageserpent-open/americium/blob/ad4d2f3d09f527441973d262c18b66e86631f124/build.sbt#L184), the support for cross-building from `sbt-release` is disabled; SBT's built-in cross-building is used instead.
 
 Sources are organised in typical Maven / SBT directory roots - thus published code sits in `./src/main/scala` for cross-platform shared Scala sources, `./src/main/scala-2.13` for sources specific to Scala 2.13, `./src/main/scala-3`for sources specific to Scala 3 and `./src/main/java` for Java code.
 
 There is a similar hierarchy under `.src/test`.
 
-Packages are fairly sparse, we have:
+## Artifacts (Since 1.26.0)
 
-* `com.sageserpent.americium` (Scala client APIs, API implementations and their tests.)
-* `com.sageserpent.americium.java` (Java client APIs, forwarding implementations, annotations, JUnit integration and some additional tests specific to the Java client APIs.)
-* `com.sageserpent.americium.examples` (Example tests showing use of the Scala client APIs.)
-* `com.sageserpent.americium.java.examples` (Example tests showing use of the Java client APIs).
-* `com.sageserpent.americium.generation` (Low level support for test case generation).
+Americium is published as three separate artifacts:
+
+### 1. `americium` (Core Framework)
+The core framework for generating test cases with integrated shrinkage.
+
+**Packages:**
+- `com.sageserpent.americium` - Scala client APIs, API implementations and their tests
+- `com.sageserpent.americium.java` - Java client APIs, forwarding implementations, and additional tests
+- `com.sageserpent.americium.examples` - Example tests (Scala)
+- `com.sageserpent.americium.java.examples` - Example tests (Java)
+- `com.sageserpent.americium.generation` - Low-level support for test case generation
+- `com.sageserpent.americium.storage` - Storage for recipe reproduction
+
+### 2. `americium-junit5` (JUnit5 Integration)
+Deep integration with JUnit5, allowing individual replay of test cases.
+
+**Packages:**
+- `com.sageserpent.americium.junit5` - Scala JUnit5 integration API
+  - Annotations: `@TrialsTest`, `@ConfiguredTrialsTest`
+  - Extension methods: `dynamicTests`
+  - Type aliases: `DynamicTests`
+- `com.sageserpent.americium.junit5.java` - Java JUnit5 integration API
+  - Module-style class: `JUnit5`
+- `com.sageserpent.americium.junit5.storage` - JUnit5 replay storage
+  - `JUnit5ReplayStorage` - File-based storage for test replay
+
+### 3. `americium-utilities` (Utility Libraries)
+Handy utilities used by Americium that may be useful outside a testing context.
+
+**Packages:**
+- `com.sageserpent.americium.utilities` - General utilities
 
 **NOTE:** there is an asymmetry in that the Scala client APIs do not have a `.scala` sub-package, they were for historical reasons taken to be default as they were implemented first.
 
