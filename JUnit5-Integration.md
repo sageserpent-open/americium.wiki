@@ -15,6 +15,19 @@ Not to be outdone, Americium offers an _optional_ integration with JUnit5 that e
 > libraryDependencies += "com.sageserpent" %% "americium-junit5" % "x.y.z"
 > ```
 
+> **Package Information**
+>
+> **Java users:** Import from `com.sageserpent.americium.junit5`
+> ```java
+> import com.sageserpent.americium.junit5.TrialsTest;
+> import com.sageserpent.americium.junit5.ConfiguredTrialsTest;
+> ```
+>
+> **Scala users:** Import from `com.sageserpent.americium.junit5`
+> ```scala
+> import com.sageserpent.americium.junit5.*
+> ```
+
 ## @TrialsTest
 
 Remember the `Tiers` example? Let's integrate this with JUnit5:
@@ -188,19 +201,6 @@ We also see the final test failure with the maximally shrunk case and a way of r
 For more flexibility in configuration, there is another test annotation, `@ConfiguredTrialsTest` that works with instances of `SupplyToSyntax` instead of `Trials`. Its use is pretty much the same as for `@TrialsTest`, only you use `.withStrategy` etc to configure your `SupplyToSyntax` instance to be just so.
 
 You can only refer to one instance of `SupplyToSyntax`, so if you want to use multiple trials, gang them together first with `.and` and then call `.withStrategy` or `withLimit`.
-
-> **Package Information**
->
-> **Java users:** Import from `com.sageserpent.americium.junit5`
-> ```java
-> import com.sageserpent.americium.junit5.TrialsTest;
-> import com.sageserpent.americium.junit5.ConfiguredTrialsTest;
-> ```
->
-> **Scala users:** Import from `com.sageserpent.americium.junit5`
-> ```scala
-> import com.sageserpent.americium.junit5.*
-> ```
 
 ***
 Next topic: [Techniques...](https://github.com/sageserpent-open/americium/wiki/Techniques)
