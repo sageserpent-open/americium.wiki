@@ -8,7 +8,7 @@ Perhaps you'd like to work on this project yourself? Let's have a chat about wha
 
 ## Building, Directory Layout and Releases
 
-Americium is built as an SBT project, using cross-platform support to target Scala 2.13 and Scala 3. The [gha-scala-library-release-workflow](https://github.com/guardian/gha-scala-library-release-workflow is used to publish a library JAR to Sonatype, running as a manually-triggered CI action on GitHub. 
+Americium is built as an SBT project, using cross-platform support to target Scala 2.13 and Scala 3. The [gha-scala-library-release-workflow](https://github.com/guardian/gha-scala-library-release-workflow) is used to publish a library JAR to Sonatype, running as a manually-triggered CI action on GitHub. 
 
 This workflow drives the `release` task in SBT, supplied by the plugin `sbt-release`. As mentioned in [`build.sbt`](https://github.com/sageserpent-open/americium/blob/ad4d2f3d09f527441973d262c18b66e86631f124/build.sbt#L184), the support for cross-building from `sbt-release` is disabled; SBT's built-in cross-building is used instead.
 
@@ -54,7 +54,7 @@ Handy utilities used by Americium that may be useful outside a testing context.
 
 **NOTE:** sources in the `.java` sub-package may be written in Java or Scala, even though they target Java clients.
 
-Releases are made manually off branch `master` and after each release is published to Sonatype, the branch `checkTheLibrary` takes a merge *from* `master`, deleting all non-test sources in the merge and updating its version of `built.sbt` to reference the published version of Americium. This allows the same test suite to be used to validate the published artefacts. Branch `checkTheLibrary` should *never* be merged back into `master`, as that would delete all of the non-test sources - it plays constant catch-up with `master` instead.
+Releases are triggered manually off branch `master` via GitHub and after each release is published to Sonatype, the branch `checkTheLibrary` takes a merge *from* `master`, deleting all non-test sources in the merge and updating its version of `built.sbt` to reference the published version of Americium. This allows the same test suite to be used to validate the published artefacts. Branch `checkTheLibrary` should *never* be merged back into `master`, as that would delete all of the non-test sources - it plays constant catch-up with `master` instead.
 
 ## `TrialsApi`
 
