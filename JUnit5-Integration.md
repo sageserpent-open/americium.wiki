@@ -10,11 +10,18 @@ It does generalise test setup and teardown to work with each test run, and it lo
 
 Not to be outdone, Americium offers an _optional_ integration with JUnit5 that expresses the trials framework in a similar fashion to `@ParameterizedTest` - this includes the support for generalising setup and teardown and the funky IDE integration.
 
+> **Artifact Required:** The JUnit5 integration features described on this page are provided by the separate `americium-junit5` artifact (since version 1.26.0). Add this dependency to your project:
+> ```scala
+> libraryDependencies += "com.sageserpent" %% "americium-junit5" % "x.y.z"
+> ```
+
 ## @TrialsTest
 
 Remember the `Tiers` example? Let's integrate this with JUnit5:
 
 ```java
+import com.sageserpent.americium.junit5.TrialsTest;
+
 public class TiersTest {
     private final static Trials<ImmutableList<Integer>> queryValueLists = api()
             .integers(-1000, 1000)
@@ -181,6 +188,19 @@ We also see the final test failure with the maximally shrunk case and a way of r
 For more flexibility in configuration, there is another test annotation, `@ConfiguredTrialsTest` that works with instances of `SupplyToSyntax` instead of `Trials`. Its use is pretty much the same as for `@TrialsTest`, only you use `.withStrategy` etc to configure your `SupplyToSyntax` instance to be just so.
 
 You can only refer to one instance of `SupplyToSyntax`, so if you want to use multiple trials, gang them together first with `.and` and then call `.withStrategy` or `withLimit`.
+
+> **Package Information**
+>
+> **Java users:** Import from `com.sageserpent.americium.junit5`
+> ```java
+> import com.sageserpent.americium.junit5.TrialsTest;
+> import com.sageserpent.americium.junit5.ConfiguredTrialsTest;
+> ```
+>
+> **Scala users:** Import from `com.sageserpent.americium.junit5`
+> ```scala
+> import com.sageserpent.americium.junit5.*
+> ```
 
 ***
 Next topic: [Techniques...](https://github.com/sageserpent-open/americium/wiki/Techniques)
