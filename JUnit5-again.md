@@ -69,6 +69,11 @@ Java folk have not been neglected: there is a module class `com.sageserpent.amer
 
 ```java
 
+import org.junit.jupiter.api.TestFactory;
+import org.junit.jupiter.api.DynamicTest;
+import com.sageserpent.americium.junit5.java.JUnit5;
+import java.util.Iterator;
+
 class DemonstrateJUnit5Integration{
      @TestFactory
      Iterator<DynamicTest> dynamicTestsExample() {
