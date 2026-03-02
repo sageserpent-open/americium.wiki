@@ -35,8 +35,8 @@ The core framework for generating test cases with integrated shrinkage.
 Deep integration with JUnit5, allowing individual replay of test cases.
 
 **Packages:**
-- `com.sageserpent.americium.junit5` - Scala advanced JUnit5 integration via the `dynamicTests` syntax extension
-- `com.sageserpent.americium.junit5.java` - Java basic JUnit5 integration via annotations and advanced integration via the module-style class `JUnit5`
+- `com.sageserpent.americium.junit5` - tight JUnit5 integration via `dynamicTests` (Scala)
+- `com.sageserpent.americium.junit5.java` - loose JUnit5 integration via annotations and tight integration via `JUnit5` (Java)
 - `com.sageserpent.americium.junit5.storage` - Storage for JUnit5 replay
 
 ### 3. `americium-utilities` (Utility Libraries)
